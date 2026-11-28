@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI GONG PAY | Vouchers & E-Wallets</title>
+  <style>
+    :root {
+      --bg-primary: #09090b;
+      --bg-secondary: #121216;
+      --bg-card: #17171d;
+      --bg-input: #0e0e12;
+      --text-primary: #f8f7f4;
+      --text-muted: #a1a1aa;
+      --gold-main: #eab308;
+      --gold-bright: #fde047;
+      --gold-dark: #a16207;
+      --border-gold: rgba(234, 179, 8, 0.35);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.55);
+      --pill-bg: rgba(234, 179, 8, 0.12);
+    }
+
+    html[data-theme="light"] {
+      --bg-primary: #faf8f3;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-input: #f5f3ee;
+      --text-primary: #18181b;
+      --text-muted: #52525b;
+      --gold-main: #ca8a04;
+      --gold-bright: #a16207;
+      --gold-dark: #854d0e;
+      --border-gold: rgba(202, 138, 4, 0.35);
+      --shadow-card: 0 10px 28px rgba(133, 77, 14, 0.08);
+      --pill-bg: rgba(202, 138, 4, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai",
+        "Noto Sans SC", "Noto Sans", sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border-gold);
+      background: var(--bg-secondary);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .lang-group, .theme-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-pill.active, .btn-pill:hover {
+      background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--gold-main);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover, .nav-links a.active-link {
+      color: var(--gold-main);
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 12px auto 56px;
+      padding: 0 20px;
+    }
+
+    .top-bar-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .bal-badge {
+      background: var(--pill-bg);
+      border: 1px solid var(--gold-main);
+      color: var(--gold-main);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .cat-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-tab {
+      padding: 9px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .cat-tab.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-main), var(--gold-dark));
+      color: #111111;
+      border-color: transparent;
+    }
+
+    .search-input {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 14px;
+      min-width: 240px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .v-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .v-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      color: var(--gold-main);
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .v-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .v-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .v-price {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold-main);
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-main), var(--gold-dark));
+      color: #111111;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .redeem-box {
+      margin-top: 24px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--gold-main);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      display: none;
+    }
+
+    .code-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .voucher-code {
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--pill-bg);
+      border: 1px solid var(--gold-main);
+      font-family: monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-main);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="lang-group">
+      <span>🌐</span>
+      <button class="btn-pill active" data-lang="th" onclick="setLang('th')">ไทย</button>
+      <button class="btn-pill" data-lang="en" onclick="setLang('en')">EN</button>
+      <button class="btn-pill" data-lang="vi" onclick="setLang('vi')">Tiếng Việt</button>
+      <button class="btn-pill" data-lang="zh" onclick="setLang('zh')">中文</button>
+    </div>
+    <div class="theme-group">
+      <button class="btn-pill active" id="btn-dark" onclick="setTheme('dark')">🖤 Gold & Black</button>
+      <button class="btn-pill" id="btn-light" onclick="setTheme('light')">🤍 Gold & White</button>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">AI GONG PAY</a>
+    <nav class="nav-links">
+      <a href="index.html" data-i18n="nav_home">หน้าหลัก</a>
+      <a href="wallet.html" data-i18n="nav_wallet">กระเป๋า USDT</a>
+      <a href="vouchers.html" class="active-link" data-i18n="nav_vouchers">Vouchers</a>
+      <a href="esim-numbers.html" data-i18n="nav_esim">eSIM & OTP</a>
+      <a href="ai-concierge.html" data-i18n="nav_ai">AI Concierge</a>
+      <a href="affiliate.html" data-i18n="nav_aff">แนะนำเพื่อน 2 ชั้น</a>
+      <a href="profile.html" data-i18n="nav_profile">บัญชีของฉัน</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="top-bar-info">
+      <div>
+        <h1 style="font-size:24px;" data-i18n="page_title">TH & Asia Vouchers, E-Wallets & Top-Ups</h1>
+        <p style="font-size:13px; color:var(--text-muted);" data-i18n="page_sub">
+          แลก USDT เป็นรหัส TrueMoney, ShopeePay, Grab, Trip.com, Agoda, Starbucks, Lazada, เติมเน็ต และเกม
+        </p>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <span class="bal-badge" id="bal-txt">0.00 USDT</span>
+        <a href="wallet.html" class="btn-pill active" data-i18n="btn_topup">+ เติม USDT</a>
+      </div>
+    </div>
+
+    <div class="controls-row">
+      <div class="cat-tabs">
+        <button class="cat-tab active" data-cat="all" onclick="filterCat('all')" data-i18n="cat_all">ทั้งหมด</button>
+        <button class="cat-tab" data-cat="wallet_data" onclick="filterCat('wallet_data')" data-i18n="cat_wd">อีวอลเล็ต & เติมเน็ต</button>
+        <button class="cat-tab" data-cat="travel_cafe" onclick="filterCat('travel_cafe')" data-i18n="cat_tc">ท่องเที่ยว & คาเฟ่</button>
+        <button class="cat-tab" data-cat="shop_game" onclick="filterCat('shop_game')" data-i18n="cat_sg">ช้อปปิ้ง & เกม</button>
+      </div>
+      <input type="text" id="search-input" class="search-input" oninput="renderVouchers()" placeholder="ค้นหา TrueMoney, Grab, Trip.com, Starbucks..." />
+    </div>
+
+    <div class="grid-3" id="vouchers-grid"></div>
+
+    <section class="redeem-box" id="redeem-box">
+      <h2 id="red-title" style="color:var(--gold-main);"></h2>
+      <p id="red-desc" style="font-size:13px; color:var(--text-muted);"></p>
+      <div class="code-row">
+        <span class="voucher-code" id="red-code"></span>
+        <button class="btn-pill active" onclick="copyVoucher()" data-i18n="btn_copy">คัดลอกรหัส</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const vouchers = [
+      { id: "tm-500", cat: "wallet_data", name: "TrueMoney Voucher 500 THB", desc: "ใช้จ่ายร้านค้า, ปั๊มน้ำมัน, อเมซอน, 7-Eleven & โอนผ่านแอป", price: 15.20, margin: 0.60 },
+      { id: "sp-500", cat: "wallet_data", name: "ShopeePay Voucher 500 THB", desc: "เติมเข้า ShopeePay สำหรับสแกนจ่ายหน้าร้านและช้อปออนไลน์", price: 15.20, margin: 0.60 },
+      { id: "net-th-10d", cat: "wallet_data", name: "Thailand Mobile Data Top-Up (30GB)", desc: "แพ็กเกจเน็ตมือถือในไทย ใช้งานลื่นไหลทั้งเดินทางและทำงาน", price: 9.50, margin: 0.50 },
+      { id: "grab-20", cat: "travel_cafe", name: "Grab Gift Voucher ($20 Equiv.)", desc: "ใช้เรียก GrabCar, GrabBike และสั่ง GrabFood ในไทย/อาเซียน", price: 21.00, margin: 0.90 },
+      { id: "trip-50", cat: "travel_cafe", name: "Trip.com Travel E-Gift Card ($50)", desc: "จองเที่ยวบิน โรงแรม และบัตรเข้าชมทั่วโลกบน Trip.com", price: 52.00, margin: 1.80 },
+      { id: "agoda-30", cat: "travel_cafe", name: "Agoda Accommodation Voucher ($30)", desc: "ใช้จองที่พักและโรงแรมบน Agoda ได้ทั่วโลก", price: 31.50, margin: 1.20 },
+      { id: "sbux-15", cat: "travel_cafe", name: "Starbucks E-Card ($15 Equiv.)", desc: "ใช้ซื้อเครื่องดื่มและขนมที่ร้าน Starbucks ที่ร่วมรายการ", price: 16.00, margin: 0.70 },
+      { id: "laz-20", cat: "shop_game", name: "Lazada E-Voucher ($20 Equiv.)", desc: "ใช้ช้อปปิ้งสินค้าบน Lazada ในภูมิภาคเอเชียตะวันออกเฉียงใต้", price: 21.00, margin: 0.85 },
+      { id: "game-10", cat: "shop_game", name: "Gaming Top-Up Code ($10)", desc: "รหัสเติมเกมและไอเทมดิจิทัลยอดนิยม", price: 10.60, margin: 0.50 }
+    ];
+
+    let activeCat = "all";
+
+    const i18n = {
+      th: {
+        nav_home: "หน้าหลัก",
+        nav_wallet: "กระเป๋า USDT",
+        nav_vouchers: "Vouchers",
+        nav_esim: "eSIM & OTP",
+        nav_ai: "AI Concierge",
+        nav_aff: "แนะนำเพื่อน 2 ชั้น",
+        nav_profile: "บัญชีของฉัน",
+        page_title: "TH & Asia Vouchers, E-Wallets & Top-Ups",
+        page_sub: "แลก USDT เป็นรหัส TrueMoney, ShopeePay, Grab, Trip.com, Agoda, Starbucks, Lazada, เติมเน็ต และเกม",
+        btn_topup: "+ เติม USDT",
+        cat_all: "ทั้งหมด",
+        cat_wd: "อีวอลเล็ต & เติมเน็ต",
+        cat_tc: "ท่องเที่ยว & คาเฟ่",
+        cat_sg: "ช้อปปิ้ง & เกม",
+        buy_btn: "แลกด้วย USDT ทันที",
+        btn_copy: "คัดลอกรหัส"
+      },
+      en: {
+        nav_home: "Home",
+        nav_wallet: "USDT Wallet",
+        nav_vouchers: "Vouchers",
+        nav_esim: "eSIM & OTP",
+        nav_ai: "AI Concierge",
+        nav_aff: "2-Tier Partner",
+        nav_profile: "My Account",
+        page_title: "TH & Asia Vouchers, E-Wallets & Top-Ups",
+        page_sub: "Redeem USDT for TrueMoney, ShopeePay, Grab, Trip.com, Agoda, Starbucks, Lazada, Data & Games.",
+        btn_topup: "+ Top Up USDT",
+        cat_all: "All",
+        cat_wd: "Wallets & Data",
+        cat_tc: "Travel & Cafe",
+        cat_sg: "Shopping & Games",
+        buy_btn: "Redeem with USDT",
+        btn_copy: "Copy Code"
+      },
+      vi: {
+        nav_home: "Trang chủ",
+        nav_wallet: "Ví USDT",
+        nav_vouchers: "Voucher",
+        nav_esim: "eSIM & OTP",
+        nav_ai: "Trợ lý AI",
+        nav_aff: "Hoa hồng 2 tầng",
+        nav_profile: "Tài khoản",
+        page_title: "Voucher Thái - Châu Á, Ví & Nạp Tiền",
+        page_sub: "Đổi USDT lấy mã TrueMoney, ShopeePay, Grab, Trip.com, Agoda, Starbucks, Lazada, Data & Game.",
+        btn_topup: "+ Nạp USDT",
+        cat_all: "Tất cả",
+        cat_wd: "Ví & Data",
+        cat_tc: "Du lịch & Cafe",
+        cat_sg: "Mua sắm & Game",
+        buy_btn: "Đổi bằng USDT",
+        btn_copy: "Sao chép mã"
+      },
+      zh: {
+        nav_home: "首页",
+        nav_wallet: "USDT 钱包",
+        nav_vouchers: "礼品卡",
+        nav_esim: "eSIM 与 OTP",
+        nav_ai: "AI 助手",
+        nav_aff: "二级推广",
+        nav_profile: "我的账户",
+        page_title: "泰亚礼品卡、电子钱包与充值",
+        page_sub: "使用 USDT 兑换 TrueMoney、ShopeePay、Grab、Trip.com、Agoda、星巴克、Lazada、流量与游戏点卡。",
+        btn_topup: "+ 充值 USDT",
+        cat_all: "全部",
+        cat_wd: "钱包与流量",
+        cat_tc: "出行与咖啡",
+        cat_sg: "购物与游戏",
+        buy_btn: "使用 USDT 兑换",
+        btn_copy: "复制卡密"
+      }
+    };
+
+    function getBal() {
+      return parseFloat(localStorage.getItem("aigong_usdt_balance") || "0");
+    }
+
+    function updateBalUI() {
+      document.getElementById("bal-txt").textContent = `${getBal().toFixed(2)} USDT`;
+    }
+
+    function filterCat(cat) {
+      activeCat = cat;
+      document.querySelectorAll(".cat-tab").forEach((b) => b.classList.toggle("active", b.dataset.cat === cat));
+      renderVouchers();
+    }
+
+    function renderVouchers() {
+      const lang = localStorage.getItem("aigong_lang") || "th";
+      const dict = i18n[lang] || i18n.th;
+      const q = (document.getElementById("search-input").value || "").toLowerCase().trim();
+      const grid = document.getElementById("vouchers-grid");
+
+      const filtered = vouchers.filter((v) => {
+        const matchCat = activeCat === "all" || v.cat === activeCat;
+        const matchQ = !q || v.name.toLowerCase().includes(q) || v.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      grid.innerHTML = filtered
+        .map(
+          (v) => `
+          <div class="v-card">
+            <div>
+              <span class="v-tag">INSTANT DIGITAL CODE</span>
+              <div class="v-title">${v.name}</div>
+              <div class="v-desc">${v.desc}</div>
+            </div>
+            <div>
+              <div class="v-price" style="margin-bottom:10px;">$${v.price.toFixed(2)} USDT</div>
+              <button class="btn-gold" onclick="redeemVoucher('${v.id}')">${dict.buy_btn}</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function redeemVoucher(id) {
+      const v = vouchers.find((x) => x.id === id);
+      if (!v) return;
+      const bal = getBal();
+      if (bal < v.price) {
+        alert("ยอด USDT ไม่เพียงพอ กรุณาเติมเงินที่หน้ากระเป๋า USDT (USDT Wallet) ก่อนครับ");
+        window.location.href = "wallet.html";
+        return;
+      }
+
+      const nextBal = bal - v.price;
+      localStorage.setItem("aigong_usdt_balance", nextBal.toFixed(2));
+      updateBalUI();
+
+      // Track 2-tier affiliate rewards from net profit (20% Tier 1, 10% Tier 2)
+      const tier1Add = v.margin * 0.20;
+      const tier2Add = v.margin * 0.10;
+      const aff = JSON.parse(localStorage.getItem("aigong_aff_stats") || '{"t1":0,"t2":0,"orders":0}');
+      aff.t1 = Number((aff.t1 + tier1Add).toFixed(4));
+      aff.t2 = Number((aff.t2 + tier2Add).toFixed(4));
+      aff.orders += 1;
+      localStorage.setItem("aigong_aff_stats", JSON.stringify(aff));
+
+      const code = `AIGONG-${Math.random().toString(36).substring(2, 6).toUpperCase()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+
+      const orders = JSON.parse(localStorage.getItem("aigong_orders") || "[]");
+      orders.unshift({
+        type: "VOUCHER",
+        title: v.name,
+        code,
+        amount: v.price.toFixed(2),
+        time: new Date().toLocaleString()
+      });
+      localStorage.setItem("aigong_orders", JSON.stringify(orders));
+
+      const box = document.getElementById("redeem-box");
+      box.style.display = "block";
+      document.getElementById("red-title").textContent = v.name;
+      document.getElementById("red-desc").textContent = `Redeemed for $${v.price.toFixed(2)} USDT • Ready to use`;
+      document.getElementById("red-code").textContent = code;
+      box.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function copyVoucher() {
+      const code = document.getElementById("red-code").textContent;
+      navigator.clipboard?.writeText(code);
+      alert("Copied: " + code);
+    }
+
+    function setLang(lang) {
+      localStorage.setItem("aigong_lang", lang);
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+      const dict = i18n[lang] || i18n.th;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      renderVouchers();
+    }
+
+    function setTheme(theme) {
+      localStorage.setItem("aigong_theme", theme);
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("btn-dark").classList.toggle("active", theme === "dark");
+      document.getElementById("btn-light").classList.toggle("active", theme === "light");
+    }
+
+    updateBalUI();
+    setTheme(localStorage.getItem("aigong_theme") || "dark");
+    setLang(localStorage.getItem("aigong_lang") || "th");
+  </script>
+</body>
+</html>
