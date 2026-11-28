@@ -8,9 +8,9 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
     body {
-      font-family: 'Prompt', 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      font-family: 'Prompt', 'Plus Jakarta Sans', sans-serif;
       background-color: #070709;
       color: #F5F5F7;
     }
@@ -40,13 +40,13 @@
       </a>
 
       <div class="flex items-center gap-1 bg-white/5 border border-white/10 rounded-xl p-1 text-[11px] flex-wrap">
-        <button onclick="setHomeLang('th')" id="hlang-th" class="px-2.5 py-1 rounded-lg gold-gradient text-black font-bold">ไทย</button>
-        <button onclick="setHomeLang('en')" id="hlang-en" class="px-2.5 py-1 rounded-lg text-gray-300 hover:text-white">อังกฤษ</button>
-        <button onclick="setHomeLang('zh')" id="hlang-zh" class="px-2.5 py-1 rounded-lg text-gray-300 hover:text-white">จีน</button>
-        <button onclick="setHomeLang('ja')" id="hlang-ja" class="px-2.5 py-1 rounded-lg text-gray-300 hover:text-white">ญี่ปุ่น</button>
-        <button onclick="setHomeLang('ko')" id="hlang-ko" class="px-2.5 py-1 rounded-lg text-gray-300 hover:text-white">เกาหลี</button>
-        <button onclick="setHomeLang('vi')" id="hlang-vi" class="px-2.5 py-1 rounded-lg text-gray-300 hover:text-white">เวียดนาม</button>
-        <button onclick="setHomeLang('hi')" id="hlang-hi" class="px-2.5 py-1 rounded-lg text-gray-300 hover:text-white">ฮินดี</button>
+        <button type="button" onclick="setHomeLang('th')" id="hlang-th" class="px-2.5 py-1 rounded-lg gold-gradient text-black font-bold">ไทย</button>
+        <button type="button" onclick="setHomeLang('en')" id="hlang-en" class="px-2.5 py-1 rounded-lg text-gray-300 hover:text-white">อังกฤษ</button>
+        <button type="button" onclick="setHomeLang('zh')" id="hlang-zh" class="px-2.5 py-1 rounded-lg text-gray-300 hover:text-white">จีน</button>
+        <button type="button" onclick="setHomeLang('ja')" id="hlang-ja" class="px-2.5 py-1 rounded-lg text-gray-300 hover:text-white">ญี่ปุ่น</button>
+        <button type="button" onclick="setHomeLang('ko')" id="hlang-ko" class="px-2.5 py-1 rounded-lg text-gray-300 hover:text-white">เกาหลี</button>
+        <button type="button" onclick="setHomeLang('vi')" id="hlang-vi" class="px-2.5 py-1 rounded-lg text-gray-300 hover:text-white">เวียดนาม</button>
+        <button type="button" onclick="setHomeLang('hi')" id="hlang-hi" class="px-2.5 py-1 rounded-lg text-gray-300 hover:text-white">ฮินดี</button>
       </div>
 
       <div class="flex items-center gap-2 text-xs sm:text-sm" id="navAuthArea">
@@ -70,7 +70,7 @@
         </h1>
 
         <p id="heroSubtitle" class="text-sm sm:text-base text-gray-300 leading-relaxed">
-          ครบจบในที่เดียว ทั้งเรียกรถ สั่งอาหาร ร้านสะดวกซื้อ เติมน้ำมัน วอเชอร์สตรีมมิ่ง และเน็ตต่างประเทศ eSIM ครอบคลุม 🇹🇭 ไทย • 🇨🇳 จีน • 🇻🇳 เวียดนาม • 🇯🇵 ญี่ปุ่น • 🇰🇷 เกาหลี • 🇮🇳 อินเดีย และทั่วโลก
+          ครบจบในที่เดียว ทั้ง Cafe Amazon, Starbucks, Central, TikTok, ช้อปปิ้งไทย-จีน (Taobao, 1688, Pinduoduo, JD, Shopee), เรียกรถ สั่งอาหาร และเน็ตต่างประเทศ eSIM
         </p>
 
         <div class="flex flex-wrap gap-3 pt-2">
@@ -90,7 +90,7 @@
     <section class="space-y-4">
       <div class="flex items-end justify-between">
         <div>
-          <span id="secSubLabel" class="text-xs uppercase tracking-widest text-yellow-400 font-semibold">Global Lifestyle &amp; Dining</span>
+          <span id="secSubLabel" class="text-xs uppercase tracking-widest text-yellow-400 font-semibold">Global Lifestyle &amp; Shopping</span>
           <h2 id="secTitle" class="text-xl sm:text-2xl font-bold text-white mt-0.5">เลือกบริการตามประเทศและหมวดหมู่</h2>
         </div>
         <a href="vouchers.html" id="viewAllLink" class="text-xs text-yellow-400 hover:underline">ดูทั้งหมด →</a>
@@ -100,13 +100,13 @@
         <a href="vouchers.html?cat=thai" class="glass-card rounded-2xl p-4 hover:border-emerald-400 transition space-y-1.5">
           <span class="text-2xl">🇹🇭</span>
           <h3 id="catThaiTitle" class="font-bold text-white text-sm sm:text-base">ประเทศไทย</h3>
-          <p class="text-xs text-gray-400">LINE MAN, Grab, 7-Eleven, ปตท., โลตัส, บิ๊กซี, Shopee</p>
+          <p class="text-xs text-gray-400">Amazon, Starbucks, Central, TikTok TH, 7-Eleven, Grab, LINE MAN</p>
         </a>
 
         <a href="vouchers.html?cat=china" class="glass-card rounded-2xl p-4 hover:border-sky-400 transition space-y-1.5">
           <span class="text-2xl">🇨🇳</span>
-          <h3 id="catChinaTitle" class="font-bold text-white text-sm sm:text-base">ประเทศจีน</h3>
-          <p class="text-xs text-gray-400">Alipay, WeChat Pay, Didi, Meituan, Taobao, 1688</p>
+          <h3 id="catChinaTitle" class="font-bold text-white text-sm sm:text-base">ประเทศจีน &amp; ช้อปจีน</h3>
+          <p class="text-xs text-gray-400">Taobao, 1688, Pinduoduo, JD, Douyin/TikTok CN, Alipay, WeChat</p>
         </a>
 
         <a href="vouchers.html?cat=vietnam" class="glass-card rounded-2xl p-4 hover:border-red-400 transition space-y-1.5">
@@ -118,7 +118,7 @@
         <a href="vouchers.html?cat=japan" class="glass-card rounded-2xl p-4 hover:border-rose-400 transition space-y-1.5">
           <span class="text-2xl">🇯🇵</span>
           <h3 id="catJapanTitle" class="font-bold text-white text-sm sm:text-base">ญี่ปุ่น</h3>
-          <p class="text-xs text-gray-400">Sukiya, Yoshinoya, Uber Eats JP, GO Taxi</p>
+          <p class="text-xs text-gray-400">Starbucks JP, Sukiya, Yoshinoya, Uber Eats JP, GO Taxi</p>
         </a>
 
         <a href="vouchers.html?cat=korea" class="glass-card rounded-2xl p-4 hover:border-indigo-400 transition space-y-1.5">
@@ -178,20 +178,20 @@
           <p class="text-xs font-bold text-yellow-300">✦ AI GONG CONCIERGE</p>
           <p id="conciergeSub" class="text-[11px] text-gray-400">ผู้ช่วยแนะนำแอป วอเชอร์ &amp; eSIM ทั่วโลก</p>
         </div>
-        <button onclick="toggleConcierge()" class="text-gray-400 hover:text-white text-sm">✕</button>
+        <button type="button" onclick="toggleConcierge()" class="text-gray-400 hover:text-white text-sm">✕</button>
       </div>
 
       <div id="conciergeMessages" class="h-52 overflow-y-auto space-y-2 text-xs pr-1">
         <div id="conciergeWelcome" class="bg-white/5 rounded-xl p-2.5 text-gray-200">
-          สวัสดีครับ! ผมคือ <strong>AI Concierge</strong> อยากเดินทางไปประเทศไหน หรือต้องการเติมแอปอะไร เลือกหัวข้อด้านล่างหรือพิมพ์ถามได้เลยครับ
+          สวัสดีครับ! ผมคือ <strong>AI Concierge</strong> อยากช้อปปิ้งไทย-จีน แบรนด์ Amazon/Starbucks/Central/TikTok หรือซื้อ eSIM กดถามได้เลยครับ
         </div>
       </div>
 
       <div class="flex flex-wrap gap-1.5 text-[11px]">
-        <button onclick="askConcierge('ไปจีนต้องใช้อะไรบ้าง')" class="px-2 py-1 rounded-lg bg-yellow-500/15 text-yellow-300">🇨🇳 เตรียมตัวไปจีน</button>
-        <button onclick="askConcierge('ไปเวียดนามใช้อะไร')" class="px-2 py-1 rounded-lg bg-yellow-500/15 text-yellow-300">🇻🇳 แอปในเวียดนาม</button>
-        <button onclick="askConcierge('วิธีเติมเงินเข้ากระเป๋า')" class="px-2 py-1 rounded-lg bg-yellow-500/15 text-yellow-300">💳 วิธีฝาก USDT</button>
-        <button onclick="askConcierge('ค่าคอมมิชชันแนะนำเพื่อน')" class="px-2 py-1 rounded-lg bg-yellow-500/15 text-yellow-300">🎁 ค่าคอม 2 ชั้น</button>
+        <button type="button" onclick="askConcierge('ช้อปปิ้งจีน Taobao 1688')" class="px-2 py-1 rounded-lg bg-yellow-500/15 text-yellow-300">ช้อปปิ้งจีน</button>
+        <button type="button" onclick="askConcierge('วอเชอร์ Amazon Starbucks Central TikTok')" class="px-2 py-1 rounded-lg bg-yellow-500/15 text-yellow-300">Amazon/Starbucks/Central</button>
+        <button type="button" onclick="askConcierge('วิธีเติมเงินเข้ากระเป๋า')" class="px-2 py-1 rounded-lg bg-yellow-500/15 text-yellow-300">วิธีฝาก USDT</button>
+        <button type="button" onclick="askConcierge('ค่าคอมมิชชันแนะนำเพื่อน')" class="px-2 py-1 rounded-lg bg-yellow-500/15 text-yellow-300">ค่าคอม 2 ชั้น</button>
       </div>
 
       <form onsubmit="submitConcierge(event)" class="flex gap-1.5">
@@ -200,7 +200,7 @@
       </form>
     </div>
 
-    <button onclick="toggleConcierge()" class="ml-auto flex items-center gap-2 px-4 py-3 rounded-full gold-gradient text-black font-bold text-xs shadow-lg">
+    <button type="button" onclick="toggleConcierge()" class="ml-auto flex items-center gap-2 px-4 py-3 rounded-full gold-gradient text-black font-bold text-xs shadow-lg">
       <span>✦ AI Concierge</span>
     </button>
   </div>
@@ -223,7 +223,7 @@
         founderRemain: 👎 => `เหลือสิทธิ์สมัครฟรีอีก ${n.toLocaleString()} ที่นั่ง จาก 1,000 คนแรก!`,
         founderFull: 'สิทธิ์ Founder 1,000 คนแรกเต็มแล้ว (ค่าเปิดใช้งาน $5 ตลอดชีพ)',
         heroTitle: 'ใช้จ่ายคริปโต <span class="gold-text">USDT / USDC</span><br/>ในชีวิตจริงและการเดินทางทั่วเอเชีย',
-        heroSubtitle: 'ครบจบในที่เดียว ทั้งเรียกรถ สั่งอาหาร ร้านสะดวกซื้อ เติมน้ำมัน วอเชอร์สตรีมมิ่ง และเน็ตต่างประเทศ eSIM ครอบคลุม 🇹🇭 ไทย • 🇨🇳 จีน • 🇻🇳 เวียดนาม • 🇯🇵 ญี่ปุ่น • 🇰🇷 เกาหลี • 🇮🇳 อินเดีย และทั่วโลก',
+        heroSubtitle: 'ครบจบในที่เดียว ทั้ง Cafe Amazon, Starbucks, Central, TikTok, ช้อปปิ้งไทย-จีน (Taobao, 1688, Pinduoduo, JD, Shopee), เรียกรถ สั่งอาหาร และเน็ตต่างประเทศ eSIM',
         primaryBtn: 'สมัครสมาชิกฟรี (1,000 คนแรก)',
         vouchersBtn: 'ดูวอเชอร์ & แอปทั้งหมด',
         esimBtn: '✈️ ซื้อเน็ตต่างประเทศ eSIM',
@@ -232,7 +232,7 @@
         secTitle: 'เลือกบริการตามประเทศและหมวดหมู่',
         viewAll: 'ดูทั้งหมด →',
         catThai: 'ประเทศไทย',
-        catChina: 'ประเทศจีน',
+        catChina: 'ประเทศจีน & ช้อปจีน',
         catVietnam: 'เวียดนาม',
         catJapan: 'ญี่ปุ่น',
         catKorea: 'เกาหลีใต้',
@@ -245,7 +245,7 @@
         affTitle: 'แนะนำเพื่อนรับค่าคอมมิชชัน 2 ชั้น',
         affList: '<li>• <strong class="text-emerald-400">ชั้นที่ 1 (Direct Referral):</strong> รับคอมมิชชันทันที <strong class="text-white">20%</strong></li><li>• <strong class="text-emerald-400">ชั้นที่ 2 (Sub-Referral):</strong> รับคอมมิชชันต่อเนื่อง <strong class="text-white">10%</strong></li><li>• รับลิงก์แนะนำส่วนตัวได้ทันทีในหน้า <a href="profile.html" class="text-yellow-300 underline">บัญชีฉัน (Profile)</a></li>',
         conciergeSub: 'ผู้ช่วยแนะนำแอป วอเชอร์ & eSIM ทั่วโลก',
-        conciergeWelcome: 'สวัสดีครับ! ผมคือ <strong>AI Concierge</strong> อยากเดินทางไปประเทศไหน หรือต้องการเติมแอปอะไร เลือกหัวข้อด้านล่างหรือพิมพ์ถามได้เลยครับ',
+        conciergeWelcome: 'สวัสดีครับ! ผมคือ <strong>AI Concierge</strong> อยากช้อปปิ้งไทย-จีน แบรนด์ Amazon/Starbucks/Central/TikTok หรือซื้อ eSIM กดถามได้เลยครับ',
         conciergePlaceholder: 'พิมพ์คำถามที่นี่...',
         sendBtn: 'ส่ง',
         mHome: 'หน้าหลัก',
@@ -259,7 +259,7 @@
         founderRemain: 👎 => `${n.toLocaleString()} free Founder spots left out of 1,000!`,
         founderFull: 'First 1,000 Founder spots full ($5 lifetime activation applies)',
         heroTitle: 'Spend <span class="gold-text">USDT / USDC</span><br/>Across Daily Life &amp; Asian Travel',
-        heroSubtitle: 'Rides, food delivery, convenience stores, fuel, streaming vouchers, and instant Travel eSIM across Thailand, China, Vietnam, Japan, Korea, India &amp; Global.',
+        heroSubtitle: 'Cafe Amazon, Starbucks, Central, TikTok, Thai & China shopping (Taobao, 1688, Pinduoduo, JD, Shopee), rides, dining &amp; Travel eSIM.',
         primaryBtn: 'Join Free (First 1,000)',
         vouchersBtn: 'Explore All Vouchers & Apps',
         esimBtn: '✈️ Buy Travel eSIM',
@@ -268,7 +268,7 @@
         secTitle: 'Choose Services by Country & Category',
         viewAll: 'View All →',
         catThai: 'Thailand',
-        catChina: 'China',
+        catChina: 'China & Shopping',
         catVietnam: 'Vietnam',
         catJapan: 'Japan',
         catKorea: 'South Korea',
@@ -281,7 +281,7 @@
         affTitle: '2-Tier Affiliate Commission',
         affList: '<li>• <strong class="text-emerald-400">Tier 1 (Direct Referral):</strong> Instant <strong class="text-white">20%</strong> commission</li><li>• <strong class="text-emerald-400">Tier 2 (Sub-Referral):</strong> Ongoing <strong class="text-white">10%</strong> commission</li><li>• Get your referral link in <a href="profile.html" class="text-yellow-300 underline">My Profile</a></li>',
         conciergeSub: 'Global Vouchers, Lifestyle Apps & eSIM Assistant',
-        conciergeWelcome: 'Hello! I am <strong>AI Concierge</strong>. Where are you traveling or which app voucher do you need? Ask below!',
+        conciergeWelcome: 'Hello! I am <strong>AI Concierge</strong>. Ask about Thai/China shopping, Amazon, Starbucks, Central, TikTok or eSIM!',
         conciergePlaceholder: 'Type your question...',
         sendBtn: 'Send',
         mHome: 'Home',
@@ -294,8 +294,8 @@
         founderLoading: '前 1,000 名免费开通终身会员（正在查询名额...）',
         founderRemain: 👎 => `前 1,000 名免费创始名额还剩 ${n.toLocaleString()} 个！`,
         founderFull: '前 1,000 名免费名额已满（终身激活费 $5）',
-        heroTitle: '使用 <span class="gold-text">USDT / USDC</span><br/>畅享亚洲出行与全球生活服务',
-        heroSubtitle: '涵盖打车、外卖、便利店、加油、流媒体礼券及免翻墙国际 eSIM，支持泰国、中国、越南、日本、韩国、印度及全球。',
+        heroTitle: '使用 <span class="gold-text">USDT / USDC</span><br/>畅享中泰购物、生活礼券与出行',
+        heroSubtitle: '涵盖 Amazon、Starbucks、Central、TikTok/抖音、中泰电商（淘宝、1688、拼多多、京东、Shopee）及免翻墙 eSIM。',
         primaryBtn: '免费加入（前 1,000 名）',
         vouchersBtn: '查看全部礼券与应用',
         esimBtn: '✈️ 购买国际 eSIM',
@@ -303,8 +303,8 @@
         loginBtn: '登录 / 注册',
         secTitle: '按国家与类别选择服务',
         viewAll: '查看全部 →',
-        catThai: '泰国',
-        catChina: '中国',
+        catThai: '泰国生活与购物',
+        catChina: '中国电商与支付',
         catVietnam: '越南',
         catJapan: '日本',
         catKorea: '韩国',
@@ -316,8 +316,8 @@
         memList: '<li>• <strong class="text-yellow-300">前 1,000 名用户：</strong> 免费开通终身使用（$0）</li><li>• <strong class="text-white">第 1,001 名起：</strong> 仅需一次性终身激活费 <strong class="text-yellow-300">$5 USDT / USDC</strong></li><li>• 支持 <strong class="text-white">EVM（BEP20 / Polygon / Arbitrum / Base）</strong> 与 <strong class="text-white">TRON（TRC20）</strong></li>',
         affTitle: '二级推广佣金计划',
         affList: '<li>• <strong class="text-emerald-400">一级推荐：</strong> 即时获得 <strong class="text-white">20%</strong> 佣金</li><li>• <strong class="text-emerald-400">二级推荐：</strong> 持续获得 <strong class="text-white">10%</strong> 佣金</li><li>• 前往 <a href="profile.html" class="text-yellow-300 underline">个人中心</a> 获取专属邀请链接</li>',
-        conciergeSub: '全球礼券、生活服务与 eSIM 智能向导',
-        conciergeWelcome: '您好！我是 <strong>AI Concierge</strong>。您计划前往哪个国家或需要充值哪类应用？欢迎随时提问！',
+        conciergeSub: '全球礼券、中泰购物与 eSIM 智能向导',
+        conciergeWelcome: '您好！我是 <strong>AI Concierge</strong>。想了解中泰购物、Amazon、Starbucks、Central、TikTok 或 eSIM 随时提问！',
         conciergePlaceholder: '请输入您的问题...',
         sendBtn: '发送',
         mHome: '首页',
@@ -331,7 +331,7 @@
         founderRemain: 👎 => `先着1,000名の無料枠は残り ${n.toLocaleString()} 名です！`,
         founderFull: '先着1,000名枠は満員です（永久利用 $5）',
         heroTitle: '<span class="gold-text">USDT / USDC</span> を<br/>アジア旅行と毎日の支払いに',
-        heroSubtitle: '配車・フードデリバリー・コンビニ・外食バウチャー・海外eSIMまで、タイ・中国・ベトナム・日本・韓国・インドに対応。',
+        heroSubtitle: 'Amazon、Starbucks、Central、TikTok、タイ・中国ショッピング（Taobao、1688、Pinduoduo、JD、Shopee）や海外eSIMに対応。',
         primaryBtn: '無料登録（先着1,000名）',
         vouchersBtn: 'すべてのバウチャーを見る',
         esimBtn: '✈️ 海外旅行用 eSIM を購入',
@@ -340,7 +340,7 @@
         secTitle: '国・カテゴリーからサービスを選ぶ',
         viewAll: 'すべて見る →',
         catThai: 'タイ',
-        catChina: '中国',
+        catChina: '中国・ショッピング',
         catVietnam: 'ベトナム',
         catJapan: '日本',
         catKorea: '韓国',
@@ -352,8 +352,8 @@
         memList: '<li>• <strong class="text-yellow-300">先着1,000名様：</strong> 永久無料で利用可能（$0）</li><li>• <strong class="text-white">1,001名様以降：</strong> 永久アクティベーション費用 <strong class="text-yellow-300">$5 USDT / USDC</strong></li><li>• <strong class="text-white">EVM（BEP20 / Polygon / Arbitrum / Base）</strong> および <strong class="text-white">TRON（TRC20）</strong> 対応</li>',
         affTitle: '2段階アフィリエイト報酬',
         affList: '<li>• <strong class="text-emerald-400">第1階層：</strong> すぐに <strong class="text-white">20%</strong> の報酬を獲得</li><li>• <strong class="text-emerald-400">第2階層：</strong> 継続して <strong class="text-white">10%</strong> の報酬を獲得</li><li>• <a href="profile.html" class="text-yellow-300 underline">マイページ</a> から紹介リンクを確認できます</li>',
-        conciergeSub: '海外バウチャー・生活アプリ・eSIM アシスタント',
-        conciergeWelcome: 'こんにちは！<strong>AI Concierge</strong> です。どの国へのご旅行やどのアプリをご希望ですか？お気軽にご質問ください。',
+        conciergeSub: '海外バウチャー・ショッピング・eSIM アシスタント',
+        conciergeWelcome: 'こんにちは！<strong>AI Concierge</strong> です。ショッピング、バウチャー、eSIMについてお気軽にご質問ください。',
         conciergePlaceholder: '質問を入力してください...',
         sendBtn: '送信',
         mHome: 'ホーム',
@@ -367,7 +367,7 @@
         founderRemain: 👎 => `선착순 1,000명 무료 혜택 ${n.toLocaleString()}자리 남았습니다!`,
         founderFull: '선착순 1,000명 마감 (평생 활성화 $5 적용)',
         heroTitle: '<span class="gold-text">USDT / USDC</span> 로<br/>아시아 여행과 일상을 한 번에',
-        heroSubtitle: '택시 호출, 배달 앱, 편의점, 바우처, 해외 여행용 eSIM까지 태국·중국·베트남·일본·한국·인도 완벽 지원.',
+        heroSubtitle: 'Amazon, Starbucks, Central, TikTok, 태국·중국 쇼핑(Taobao, 1688, Pinduoduo, JD, Shopee) 및 여행 eSIM 지원.',
         primaryBtn: '무료 가입 (선착순 1,000명)',
         vouchersBtn: '전체 바우처 및 앱 보기',
         esimBtn: '✈️ 해외 여행 eSIM 구매',
@@ -376,7 +376,7 @@
         secTitle: '국가 및 카테고리별 서비스 선택',
         viewAll: '전체 보기 →',
         catThai: '태국',
-        catChina: '중국',
+        catChina: '중국 및 쇼핑',
         catVietnam: '베트남',
         catJapan: '일본',
         catKorea: '대한민국',
@@ -388,8 +388,8 @@
         memList: '<li>• <strong class="text-yellow-300">선착순 1,000명:</strong> 평생 무료 활성화 ($0)</li><li>• <strong class="text-white">1,001번째 회원부터:</strong> 평생 1회 활성화 비용 <strong class="text-yellow-300">$5 USDT / USDC</strong></li><li>• <strong class="text-white">EVM (BEP20 / Polygon / Arbitrum / Base)</strong> 및 <strong class="text-white">TRON (TRC20)</strong> 지원</li>',
         affTitle: '2단계 추천 리워드 프로그램',
         affList: '<li>• <strong class="text-emerald-400">1단계 추천:</strong> 즉시 <strong class="text-white">20%</strong> 커미션 지급</li><li>• <strong class="text-emerald-400">2단계 추천:</strong> 지속 <strong class="text-white">10%</strong> 커미션 지급</li><li>• <a href="profile.html" class="text-yellow-300 underline">내 프로필</a> 에서 추천 링크를 확인하세요</li>',
-        conciergeSub: '글로벌 바우처·라이프스타일 앱·eSIM 안내',
-        conciergeWelcome: '안녕하세요! <strong>AI Concierge</strong> 입니다. 어느 나라로 여행하시거나 어떤 앱 바우처가 필요하신가요?',
+        conciergeSub: '글로벌 바우처·쇼핑·eSIM 안내',
+        conciergeWelcome: '안녕하세요! <strong>AI Concierge</strong> 입니다. 쇼핑, 바우처 또는 eSIM에 대해 질문해 주세요.',
         conciergePlaceholder: '질문을 입력하세요...',
         sendBtn: '전송',
         mHome: '홈',
@@ -403,7 +403,7 @@
         founderRemain: 👎 => `Còn ${n.toLocaleString()} suất miễn phí trong số 1.000 thành viên đầu tiên!`,
         founderFull: 'Đã hết 1.000 suất miễn phí (phí kích hoạt trọn đời $5)',
         heroTitle: 'Chi tiêu <span class="gold-text">USDT / USDC</span><br/>cho đời sống &amp; du lịch châu Á',
-        heroSubtitle: 'Đặt xe, giao đồ ăn, cửa hàng tiện lợi, voucher giải trí và eSIM du lịch quốc tế tại Thái Lan, Trung Quốc, Việt Nam, Nhật Bản, Hàn Quốc, Ấn Độ &amp; toàn cầu.',
+        heroSubtitle: 'Hỗ trợ Amazon, Starbucks, Central, TikTok, mua sắm Thái - Trung (Taobao, 1688, Pinduoduo, JD, Shopee) và eSIM du lịch.',
         primaryBtn: 'Đăng ký miễn phí (1.000 đầu tiên)',
         vouchersBtn: 'Xem tất cả Voucher & Ứng dụng',
         esimBtn: '✈️ Mua eSIM du lịch quốc tế',
@@ -412,7 +412,7 @@
         secTitle: 'Chọn dịch vụ theo quốc gia & danh mục',
         viewAll: 'Xem tất cả →',
         catThai: 'Thái Lan',
-        catChina: 'Trung Quốc',
+        catChina: 'Trung Quốc & Mua sắm',
         catVietnam: 'Việt Nam',
         catJapan: 'Nhật Bản',
         catKorea: 'Hàn Quốc',
@@ -424,8 +424,8 @@
         memList: '<li>• <strong class="text-yellow-300">1.000 người đầu tiên:</strong> Kích hoạt miễn phí trọn đời ($0)</li><li>• <strong class="text-white">Từ thành viên thứ 1.001:</strong> Phí kích hoạt một lần trọn đời chỉ <strong class="text-yellow-300">$5 USDT / USDC</strong></li><li>• Hỗ trợ <strong class="text-white">EVM (BEP20 / Polygon / Arbitrum / Base)</strong> &amp; <strong class="text-white">TRON (TRC20)</strong></li>',
         affTitle: 'Chương trình hoa hồng 2 tầng',
         affList: '<li>• <strong class="text-emerald-400">Tầng 1 (Giới thiệu trực tiếp):</strong> Nhận ngay <strong class="text-white">20%</strong> hoa hồng</li><li>• <strong class="text-emerald-400">Tầng 2 (Giới thiệu gián tiếp):</strong> Nhận tiếp <strong class="text-white">10%</strong> hoa hồng</li><li>• Lấy link giới thiệu tại mục <a href="profile.html" class="text-yellow-300 underline">Tài khoản của tôi</a></li>',
-        conciergeSub: 'Trợ lý Voucher, Ứng dụng & eSIM toàn cầu',
-        conciergeWelcome: 'Xin chào! Tôi là <strong>AI Concierge</strong>. Bạn sắp đi nước nào hoặc cần nạp ứng dụng gì? Hãy hỏi tôi nhé!',
+        conciergeSub: 'Trợ lý Voucher, Mua sắm & eSIM toàn cầu',
+        conciergeWelcome: 'Xin chào! Tôi là <strong>AI Concierge</strong>. Hãy hỏi tôi về mua sắm Thái - Trung, voucher hoặc eSIM nhé!',
         conciergePlaceholder: 'Nhập câu hỏi tại đây...',
         sendBtn: 'Gửi',
         mHome: 'Trang chủ',
@@ -439,7 +439,7 @@
         founderRemain: 👎 => `पहले 1,000 में से ${n.toLocaleString()} निःशुल्क स्थान शेष हैं!`,
         founderFull: 'पहले 1,000 निःशुल्क स्थान पूर्ण ($5 आजीवन सक्रियण शुल्क)',
         heroTitle: '<span class="gold-text">USDT / USDC</span> का उपयोग करें<br/>एशिया यात्रा और रोज़मर्रा की सेवाओं में',
-        heroSubtitle: 'राइड, फूड डिलीवरी, शॉपिंग वाउचर और ट्रैवल eSIM — थाईलैंड, चीन, वियतनाम, जापान, कोरिया और भारत में उपलब्ध।',
+        heroSubtitle: 'Amazon, Starbucks, Central, TikTok, थाईलैंड और चीन शॉपिंग (Taobao, 1688, Pinduoduo, JD, Shopee) और ट्रैवल eSIM उपलब्ध।',
         primaryBtn: 'निःशुल्क जुड़ें (पहले 1,000)',
         vouchersBtn: 'सभी वाउचर और ऐप्स देखें',
         esimBtn: '✈️ ट्रैवल eSIM खरीदें',
@@ -448,7 +448,7 @@
         secTitle: 'देश और श्रेणी के अनुसार सेवा चुनें',
         viewAll: 'सभी देखें →',
         catThai: 'थाईलैंड',
-        catChina: 'चीन',
+        catChina: 'चीन और शॉपिंग',
         catVietnam: 'वियतनाम',
         catJapan: 'जापान',
         catKorea: 'दक्षिण कोरिया',
@@ -460,8 +460,8 @@
         memList: '<li>• <strong class="text-yellow-300">पहले 1,000 सदस्य:</strong> आजीवन निःशुल्क सक्रियण ($0)</li><li>• <strong class="text-white">1,001वें सदस्य से आगे:</strong> एक बार का आजीवन सक्रियण शुल्क केवल <strong class="text-yellow-300">$5 USDT / USDC</strong></li><li>• <strong class="text-white">EVM (BEP20 / Polygon / Arbitrum / Base)</strong> और <strong class="text-white">TRON (TRC20)</strong> समर्थित</li>',
         affTitle: '2-स्तरीय एफिलिएट कमीशन',
         affList: '<li>• <strong class="text-emerald-400">स्तर 1 (प्रत्यक्ष रेफरल):</strong> तुरंत <strong class="text-white">20%</strong> कमीशन</li><li>• <strong class="text-emerald-400">स्तर 2 (द्वितीय रेफरल):</strong> निरंतर <strong class="text-white">10%</strong> कमीशन</li><li>• <a href="profile.html" class="text-yellow-300 underline">मेरी प्रोफ़ाइल</a> से अपना रेफरल लिंक लें</li>',
-        conciergeSub: 'ग्लोबल वाउचर, लाइफस्टाइल ऐप्स और eSIM सहायक',
-        conciergeWelcome: 'नमस्ते! मैं <strong>AI Concierge</strong> हूँ। आप किस देश की यात्रा कर रहे हैं या किस ऐप का वाउचर चाहिए?',
+        conciergeSub: 'ग्लोबल वाउचर, शॉपिंग और eSIM सहायक',
+        conciergeWelcome: 'नमस्ते! मैं <strong>AI Concierge</strong> हूँ। शॉपिंग, वाउचर या eSIM के बारे में पूछें।',
         conciergePlaceholder: 'अपना प्रश्न यहाँ लिखें...',
         sendBtn: 'भेजें',
         mHome: 'होम',
@@ -552,15 +552,15 @@
       const box = document.getElementById('conciergeMessages');
       box.innerHTML += `<div class="bg-yellow-500/20 text-yellow-200 rounded-xl p-2.5 ml-6">${question}</div>`;
 
-      let reply = 'สามารถดูบริการทั้งหมดได้ที่หน้า "วอเชอร์ & แอปทั้งหมด" หรือหน้า "eSIM" ได้เลยครับ';
-      if (question.includes('จีน')) {
-        reply = 'สำหรับเดินทางไปจีน แนะนำ 3 อย่างครับ: 1) ซื้อ <strong>China + HK eSIM</strong> (เล่น LINE/Google ได้ไม่ต้องเปิด VPN) 2) เติมยอด <strong>Alipay / WeChat Pay</strong> 3) ใช้ <strong>Didi</strong> เรียกรถ และ <strong>Trip.com</strong> จองรถไฟความเร็วสูงครับ';
-      } else if (question.includes('เวียดนาม')) {
-        reply = 'ในเวียดนาม แนะนำ <strong>Vietnam 5G eSIM</strong>, เรียกรถไฟฟ้า <strong>Xanh SM (VinFast)</strong> หรือ <strong>Grab Vietnam</strong> และเติมเงิน <strong>MoMo / ZaloPay</strong> สำหรับสแกนจ่ายร้านค้าครับ';
+      let reply = 'กดเข้าไปที่ "ดูวอเชอร์ & แอปทั้งหมด" เพื่อเลือกหมวดไทย จีน เวียดนาม ญี่ปุ่น เกาหลี อินเดีย หรือสากลได้เลยครับ';
+      if (question.includes('จีน') || question.includes('Taobao') || question.includes('1688')) {
+        reply = 'หมวดจีนและช้อปปิ้งจีนมีทั้ง <strong>Taobao, 1688, Pinduoduo, JD.com, Douyin/TikTok CN, Alipay และ WeChat Pay</strong> กดดูได้ในหน้าบริการทั้งหมดครับ';
+      } else if (question.includes('Amazon') || question.includes('Starbucks') || question.includes('Central') || question.includes('TikTok')) {
+        reply = 'เพิ่ม <strong>Cafe Amazon, Starbucks, Central และ TikTok (ทั้งไทยและจีน)</strong> ไว้ในหน้าบริการทั้งหมดเรียบร้อยแล้วครับ';
       } else if (question.includes('ฝาก') || question.includes('เติมเงิน')) {
-        reply = 'ไปที่หน้า <strong>กระเป๋าเงิน (Wallet)</strong> คัดลอกเลขกระเป๋า EVM (BEP20/Polygon/Arbitrum/Base) หรือ TRON (TRC20) โอน USDT/USDC แล้วกรอกเลข TxID เพื่อยืนยันได้เลยครับ';
+        reply = 'ไปที่หน้า <strong>กระเป๋า USDT</strong> คัดลอกเลขกระเป๋า EVM (BEP20/Polygon/Arbitrum/Base) หรือ TRON (TRC20) โอน USDT/USDC แล้วกรอกเลข TxID เพื่อยืนยันได้เลยครับ';
       } else if (question.includes('คอม')) {
-        reply = 'สมาชิกทุกท่านรับลิงก์แนะนำส่วนตัวในหน้า <strong>บัญชีฉัน (Profile)</strong> รับค่าคอมมิชชัน <strong>20% ชั้นที่ 1</strong> และ <strong>10% ชั้นที่ 2</strong> ครับ';
+        reply = 'แนะนำเพื่อนรับค่าคอมมิชชัน <strong>20% ชั้นที่ 1</strong> และ <strong>10% ชั้นที่ 2</strong> ดูลิงก์ส่วนตัวได้ที่หน้า <strong>บัญชีฉัน</strong> ครับ';
       }
 
       box.innerHTML += `<div class="bg-white/5 text-gray-200 rounded-xl p-2.5 mr-4">${reply}</div>`;
@@ -577,25 +577,30 @@
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
-      const sb = getSupabase();
-      const { count } = await sb.from('profiles').select('*', { count: 'exact', head: true });
-      const used = Number(count || 0);
-      founderRemainCount = Math.max(0, 1000 - used);
-      renderFounderText();
+      try {
+        const sb = getSupabase();
+        const { count } = await sb.from('profiles').select('*', { count: 'exact', head: true });
+        const used = Number(count || 0);
+        founderRemainCount = Math.max(0, 1000 - used);
+        renderFounderText();
 
-      const sessionData = await getCurrentUserProfile();
-      if (sessionData?.user) {
-        const isAdmin = (sessionData.user.email || '').toLowerCase() === 'kimhyujin@hotmail.com';
-        document.getElementById('navAuthArea').innerHTML = `
-          ${isAdmin ? '<a href="admin.html" class="px-3 py-1.5 rounded-lg bg-red-500/20 border border-red-500/40 text-red-300 font-bold">Admin</a>' : ''}
-          <a href="wallet.html" class="px-3 py-1.5 rounded-lg bg-yellow-500/15 border border-yellow-500/40 text-yellow-300 font-semibold">กระเป๋า USDT</a>
-          <a href="profile.html" class="px-3 py-1.5 rounded-lg gold-gradient text-black font-bold">บัญชีฉัน</a>
-        `;
-        const heroBtn = document.getElementById('heroPrimaryBtn');
-        if (heroBtn) {
-          heroBtn.href = 'profile.html';
-          heroBtn.textContent = 'ไปยังบัญชีของฉัน & ลิงก์แนะนำ';
+        const sessionData = await getCurrentUserProfile();
+        if (sessionData?.user) {
+          const isAdmin = (sessionData.user.email || '').toLowerCase() === 'kimhyujin@hotmail.com';
+          document.getElementById('navAuthArea').innerHTML = `
+            ${isAdmin ? '<a href="admin.html" class="px-3 py-1.5 rounded-lg bg-red-500/20 border border-red-500/40 text-red-300 font-bold">Admin</a>' : ''}
+            <a href="wallet.html" class="px-3 py-1.5 rounded-lg bg-yellow-500/15 border border-yellow-500/40 text-yellow-300 font-semibold">กระเป๋า USDT</a>
+            <a href="profile.html" class="px-3 py-1.5 rounded-lg gold-gradient text-black font-bold">บัญชีฉัน</a>
+          `;
+          const heroBtn = document.getElementById('heroPrimaryBtn');
+          if (heroBtn) {
+            heroBtn.href = 'profile.html';
+            heroBtn.textContent = 'ไปยังบัญชีของฉัน & ลิงก์แนะนำ';
+          }
         }
+      } catch (err) {
+        founderRemainCount = 1000;
+        renderFounderText();
       }
     });
   </script>
