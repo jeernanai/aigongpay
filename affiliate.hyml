@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI GONG PAY | 2-Tier Affiliate Program</title>
+  <style>
+    :root {
+      --bg-primary: #09090b;
+      --bg-secondary: #121216;
+      --bg-card: #17171d;
+      --bg-input: #0e0e12;
+      --text-primary: #f8f7f4;
+      --text-muted: #a1a1aa;
+      --gold-main: #eab308;
+      --gold-bright: #fde047;
+      --gold-dark: #a16207;
+      --border-gold: rgba(234, 179, 8, 0.35);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.55);
+      --pill-bg: rgba(234, 179, 8, 0.12);
+    }
+
+    html[data-theme="light"] {
+      --bg-primary: #faf8f3;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-input: #f5f3ee;
+      --text-primary: #18181b;
+      --text-muted: #52525b;
+      --gold-main: #ca8a04;
+      --gold-bright: #a16207;
+      --gold-dark: #854d0e;
+      --border-gold: rgba(202, 138, 4, 0.35);
+      --shadow-card: 0 10px 28px rgba(133, 77, 14, 0.08);
+      --pill-bg: rgba(202, 138, 4, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai",
+        "Noto Sans SC", "Noto Sans", sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border-gold);
+      background: var(--bg-secondary);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .lang-group, .theme-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-pill.active, .btn-pill:hover {
+      background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--gold-main);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover, .nav-links a.active-link {
+      color: var(--gold-main);
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 12px auto 56px;
+      padding: 0 20px;
+    }
+
+    .hero-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--gold-main);
+    }
+
+    .ref-link-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .ref-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-family: monospace;
+    }
+
+    .btn-gold {
+      padding: 11px 18px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-main), var(--gold-dark));
+      color: #111111;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .calc-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    .calc-result {
+      background: var(--pill-bg);
+      border: 1px solid var(--gold-main);
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="lang-group">
+      <span>🌐</span>
+      <button class="btn-pill active" data-lang="th" onclick="setLang('th')">ไทย</button>
+      <button class="btn-pill" data-lang="en" onclick="setLang('en')">EN</button>
+      <button class="btn-pill" data-lang="vi" onclick="setLang('vi')">Tiếng Việt</button>
+      <button class="btn-pill" data-lang="zh" onclick="setLang('zh')">中文</button>
+    </div>
+    <div class="theme-group">
+      <button class="btn-pill active" id="btn-dark" onclick="setTheme('dark')">🖤 Gold & Black</button>
+      <button class="btn-pill" id="btn-light" onclick="setTheme('light')">🤍 Gold & White</button>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">AI GONG PAY</a>
+    <nav class="nav-links">
+      <a href="index.html" data-i18n="nav_home">หน้าหลัก</a>
+      <a href="wallet.html" data-i18n="nav_wallet">กระเป๋า USDT</a>
+      <a href="vouchers.html" data-i18n="nav_vouchers">Vouchers</a>
+      <a href="esim-numbers.html" data-i18n="nav_esim">eSIM & OTP</a>
+      <a href="ai-concierge.html" data-i18n="nav_ai">AI Concierge</a>
+      <a href="affiliate.html" class="active-link" data-i18n="nav_aff">แนะนำเพื่อน 2 ชั้น</a>
+      <a href="profile.html" data-i18n="nav_profile">บัญชีของฉัน</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero-box">
+      <h1 style="font-size:24px; margin-bottom:6px;" data-i18n="aff_title">2-Tier Net Profit Affiliate Hub</h1>
+      <p style="font-size:13px; color:var(--text-muted);" data-i18n="aff_sub">
+        รับส่วนแบ่ง <strong>20% (ชั้น 1)</strong> และ <strong>10% (ชั้น 2)</strong> จากกำไรสุทธิของทุกคำสั่งซื้อ Vouchers, eSIM และบริการดิจิทัลอย่างยั่งยืน
+      </p>
+
+      <div class="ref-link-row">
+        <input type="text" id="ref-link" class="ref-input" readonly />
+        <button class="btn-gold" onclick="copyRef()" data-i18n="btn_copy_ref">คัดลอกลิงก์แนะนำ</button>
+      </div>
+    </section>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label" data-i18n="s_t1">รายได้ชั้นที่ 1 (20% กำไรสุทธิ)</div>
+        <div class="stat-val" id="stat-t1">0.0000 USDT</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" data-i18n="s_t2">รายได้ชั้นที่ 2 (10% กำไรสุทธิ)</div>
+        <div class="stat-val" id="stat-t2">0.0000 USDT</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" data-i18n="s_orders">คำสั่งซื้อที่นับรางวัลแล้ว</div>
+        <div class="stat-val" id="stat-orders">0 Orders</div>
+      </div>
+    </div>
+
+    <section class="calc-panel">
+      <h2 style="font-size:19px;" data-i18n="calc_title">เครื่องคำนวณจำลองส่วนแบ่งกำไร 2 ชั้น</h2>
+      <div class="calc-grid">
+        <div class="form-group">
+          <label data-i18n="lbl_profit">กำไรสุทธิรวมจากสายงาน (USDT)</label>
+          <input type="number" id="sim-profit" class="form-control" value="500" min="0" step="10" oninput="calcSim()" />
+        </div>
+        <div class="form-group">
+          <label data-i18n="lbl_split_t1">สัดส่วนกำไรชั้น 1 (20%)</label>
+          <input type="text" id="sim-t1-share" class="form-control" readonly />
+        </div>
+        <div class="form-group">
+          <label data-i18n="lbl_split_t2">สัดส่วนกำไรชั้น 2 (10%)</label>
+          <input type="text" id="sim-t2-share" class="form-control" readonly />
+        </div>
+      </div>
+      <div class="calc-result" id="calc-summary"></div>
+    </section>
+  </main>
+
+  <script>
+    const i18n = {
+      th: {
+        nav_home: "หน้าหลัก",
+        nav_wallet: "กระเป๋า USDT",
+        nav_vouchers: "Vouchers",
+        nav_esim: "eSIM & OTP",
+        nav_ai: "AI Concierge",
+        nav_aff: "แนะนำเพื่อน 2 ชั้น",
+        nav_profile: "บัญชีของฉัน",
+        aff_title: "โปรแกรมแนะนำเพื่อน 2 ชั้น (2-Tier Profit Share)",
+        aff_sub: 'รับส่วนแบ่ง <strong>20% (ชั้น 1)</strong> และ <strong>10% (ชั้น 2)</strong> จากกำไรสุทธิของทุกคำสั่งซื้อ Vouchers, eSIM และบริการดิจิทัลอย่างยั่งยืน',
+        btn_copy_ref: "คัดลอกลิงก์แนะนำ",
+        s_t1: "รายได้ชั้นที่ 1 (20% กำไรสุทธิ)",
+        s_t2: "รายได้ชั้นที่ 2 (10% กำไรสุทธิ)",
+        s_orders: "คำสั่งซื้อที่นับรางวัลแล้ว",
+        calc_title: "เครื่องคำนวณจำลองส่วนแบ่งกำไร 2 ชั้น",
+        lbl_profit: "กำไรสุทธิรวมจากสายงาน (USDT)",
+        lbl_split_t1: "ส่วนแบ่งชั้น 1 (20%)",
+        lbl_split_t2: "ส่วนแบ่งชั้น 2 (10%)"
+      },
+      en: {
+        nav_home: "Home",
+        nav_wallet: "USDT Wallet",
+        nav_vouchers: "Vouchers",
+        nav_esim: "eSIM & OTP",
+        nav_ai: "AI Concierge",
+        nav_aff: "2-Tier Partner",
+        nav_profile: "My Account",
+        aff_title: "2-Tier Net Profit Affiliate Hub",
+        aff_sub: 'Earn <strong>20% (Tier 1)</strong> and <strong>10% (Tier 2)</strong> from net profits on Vouchers, eSIMs, and digital utilities.',
+        btn_copy_ref: "Copy Referral Link",
+        s_t1: "Tier 1 Earnings (20% Net Profit)",
+        s_t2: "Tier 2 Earnings (10% Net Profit)",
+        s_orders: "Tracked Rewarded Orders",
+        calc_title: "2-Tier Net Profit Simulator",
+        lbl_profit: "Total Network Net Profit (USDT)",
+        lbl_split_t1: "Tier 1 Share (20%)",
+        lbl_split_t2: "Tier 2 Share (10%)"
+      },
+      vi: {
+        nav_home: "Trang chủ",
+        nav_wallet: "Ví USDT",
+        nav_vouchers: "Voucher",
+        nav_esim: "eSIM & OTP",
+        nav_ai: "Trợ lý AI",
+        nav_aff: "Hoa hồng 2 tầng",
+        nav_profile: "Tài khoản",
+        aff_title: "Chương Trình Liên Kết 2 Tầng",
+        aff_sub: 'Nhận <strong>20% (Tầng 1)</strong> và <strong>10% (Tầng 2)</strong> từ lợi nhuận ròng của các đơn hàng Voucher, eSIM và tiện ích số.',
+        btn_copy_ref: "Sao chép liên kết",
+        s_t1: "Thu nhập Tầng 1 (20% lợi nhuận ròng)",
+        s_t2: "Thu nhập Tầng 2 (10% lợi nhuận ròng)",
+        s_orders: "Đơn hàng đã tính thưởng",
+        calc_title: "Mô Phỏng Chia Lợi Nhuận Ròng 2 Tầng",
+        lbl_profit: "Tổng lợi nhuận ròng hệ thống (USDT)",
+        lbl_split_t1: "Phần Tầng 1 (20%)",
+        lbl_split_t2: "Phần Tầng 2 (10%)"
+      },
+      zh: {
+        nav_home: "首页",
+        nav_wallet: "USDT 钱包",
+        nav_vouchers: "礼品卡",
+        nav_esim: "eSIM 与 OTP",
+        nav_ai: "AI 助手",
+        nav_aff: "二级推广",
+        nav_profile: "我的账户",
+        aff_title: "二级净利润推广中心",
+        aff_sub: '礼品卡、eSIM 及数字服务订单净利润的 <strong>20%（一级）</strong> 与 <strong>10%（二级）</strong> 自动分润。',
+        btn_copy_ref: "复制推广链接",
+        s_t1: "一级返佣（净利润 20%）",
+        s_t2: "二级返佣（净利润 10%）",
+        s_orders: "已计提订单数",
+        calc_title: "二级净利润分润模拟器",
+        lbl_profit: "团队净利润总额 (USDT)",
+        lbl_split_t1: "一级分成 (20%)",
+        lbl_split_t2: "二级分成 (10%)"
+      }
+    };
+
+    function initRefLink() {
+      const user = JSON.parse(localStorage.getItem("aigong_user") || "null");
+      const code = (user?.name || "AIGONG888")
+        .toUpperCase()
+        .replace(/[^A-Z0-9]/g, "")
+        .slice(0, 10) || "AIGONG888";
+      const base = window.location.href.split("?")[0].replace("affiliate.html", "auth.html");
+      document.getElementById("ref-link").value = `${base}?ref=${code}`;
+    }
+
+    function copyRef() {
+      const val = document.getElementById("ref-link").value;
+      navigator.clipboard?.writeText(val);
+      alert("Copied: " + val);
+    }
+
+    function renderStats() {
+      const aff = JSON.parse(localStorage.getItem("aigong_aff_stats") || '{"t1":0,"t2":0,"orders":0}');
+      document.getElementById("stat-t1").textContent = `${Number(aff.t1 || 0).toFixed(4)} USDT`;
+      document.getElementById("stat-t2").textContent = `${Number(aff.t2 || 0).toFixed(4)} USDT`;
+      document.getElementById("stat-orders").textContent = `${aff.orders || 0} Orders`;
+    }
+
+    function calcSim() {
+      const p = Math.max(0, parseFloat(document.getElementById("sim-profit").value || "0"));
+      const t1 = p * 0.20;
+      const t2 = p * 0.10;
+      document.getElementById("sim-t1-share").value = `${t1.toFixed(2)} USDT`;
+      document.getElementById("sim-t2-share").value = `${t2.toFixed(2)} USDT`;
+      document.getElementById("calc-summary").innerHTML =
+        `จากกำไรสุทธิ <strong>${p.toFixed(2)} USDT</strong> → ชั้น 1 ได้ <strong>${t1.toFixed(2)} USDT</strong> • ชั้น 2 ได้ <strong>${t2.toFixed(2)} USDT</strong> • ระบบคงเหลือ <strong>${(p - t1 - t2).toFixed(2)} USDT</strong>`;
+    }
+
+    function setLang(lang) {
+      localStorage.setItem("aigong_lang", lang);
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+      const dict = i18n[lang] || i18n.th;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+    }
+
+    function setTheme(theme) {
+      localStorage.setItem("aigong_theme", theme);
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("btn-dark").classList.toggle("active", theme === "dark");
+      document.getElementById("btn-light").classList.toggle("active", theme === "light");
+    }
+
+    initRefLink();
+    renderStats();
+    calcSim();
+    setTheme(localStorage.getItem("aigong_theme") || "dark");
+    setLang(localStorage.getItem("aigong_lang") || "th");
+  </script>
+</body>
+</html>
