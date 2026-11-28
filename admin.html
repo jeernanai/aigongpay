@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI GONG PAY — Admin Command Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+      background-color: #070709;
+      color: #F5F5F7;
+    }
+    .font-luxury { font-family: 'Cinzel', serif; }
+    .gold-gradient {
+      background: linear-gradient(135deg, #F6E27A 0%, #D4AF37 50%, #AA771C 100%);
+    }
+    .gold-text {
+      background: linear-gradient(135deg, #FFF3B0 0%, #D4AF37 55%, #B8860B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-card {
+      background: rgba(18, 18, 22, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      backdrop-filter: blur(16px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between pb-10">
+
+  <!-- Navbar -->
+  <header class="w-full border-b border-yellow-600/20 bg-black/85 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full gold-gradient flex items-center justify-center text-black font-bold text-lg">G</div>
+        <div>
+          <span class="font-luxury text-lg font-bold tracking-wider gold-text">AI GONG PAY</span>
+          <span class="ml-2 text-[10px] px-2 py-0.5 rounded bg-yellow-500/20 text-yellow-300 font-bold uppercase">Admin</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-2 text-xs sm:text-sm">
+        <a href="profile.html" class="px-3 py-1.5 rounded-lg border border-white/15 text-gray-300 hover:border-yellow-500">บัญชีฉัน</a>
+        <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-red-500/15 border border-red-500/30 text-red-300">ออกจากระบบ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl w-full mx-auto px-4 py-8 space-y-6">
+
+    <!-- Access Guard -->
+    <div id="accessDeniedBox" class="hidden glass-card rounded-2xl p-8 text-center space-y-3 max-w-lg mx-auto my-12">
+      <p class="text-xs uppercase tracking-widest text-red-400 font-bold">Restricted Area</p>
+      <h1 class="text-2xl font-bold text-white">หน้านี้สำหรับผู้ดูแลระบบเท่านั้น</h1>
+      <p id="accessDeniedDetail" class="text-xs sm:text-sm text-gray-400">
+        อนุญาตเฉพาะบัญชีผู้ดูแลระบบ <span class="text-yellow-300 font-semibold">kimhyujin@hotmail.com</span> เท่านั้นครับ
+      </p>
+      <div class="pt-2 flex justify-center gap-3">
+        <a href="auth.html" class="px-4 py-2.5 rounded-xl gold-gradient text-black font-bold text-xs">ไปหน้าเข้าสู่ระบบ</a>
+        <a href="index.html" class="px-4 py-2.5 rounded-xl border border-white/15 text-gray-300 text-xs">กลับหน้าหลัก</a>
+      </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminPanel" class="hidden space-y-6">
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-yellow-400 font-semibold">Sole Administrator Control</span>
+          <h1 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">แผงควบคุมแอดมิน AI GONG PAY</h1>
+          <p class="text-xs text-gray-400 mt-0.5">ผู้ดูแลระบบ: <span class="text-yellow-300">kimhyujin@hotmail.com</span></p>
+        </div>
+        <button onclick="refreshAllAdminData()" class="px-4 py-2.5 rounded-xl gold-gradient text-black font-bold text-xs self-start sm:self-auto">
+          ↻ รีเฟรชข้อมูลทั้งหมด
+        </button>
+      </div>
+
+      <div id="adminNotice" class="hidden p-3.5 rounded-xl text-xs sm:text-sm"></div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-[11px] uppercase text-gray-400">สมาชิกทั้งหมด</p>
+          <p id="statTotalUsers" class="text-2xl sm:text-3xl font-bold text-white mt-1">0</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-[11px] uppercase text-emerald-400">Founder / Active</p>
+          <p id="statActiveUsers" class="text-2xl sm:text-3xl font-bold text-emerald-400 mt-1">0</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-[11px] uppercase text-yellow-400">รายการรออนุมัติ</p>
+          <p id="statPendingTx" class="text-2xl sm:text-3xl font-bold text-yellow-300 mt-1">0</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <p class="text-[11px] uppercase text-sky-400">ยอดรายการที่อนุมัติแล้ว</p>
+          <p id="statApprovedVolume" class="text-2xl sm:text-3xl font-bold text-sky-300 mt-1">$0.00</p>
+        </div>
+      </div>
+
+      <!-- Transactions Queue -->
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-bold text-white">รายการฝากเงิน / เปิดบัญชี / สั่งซื้อบริการ</h2>
+          <div class="flex gap-2 text-xs">
+            <button onclick="setTxFilter('pending')" id="filter-pending" class="px-3 py-1.5 rounded-lg gold-gradient text-black font-bold">รออนุมัติ</button>
+            <button onclick="setTxFilter('all')" id="filter-all" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-gray-300">ทั้งหมด</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-white/10 text-gray-400 text-xs">
+                <th class="py-2.5 pr-3">ประเภท</th>
+                <th class="py-2.5 px-3">ยอดเงิน</th>
+                <th class="py-2.5 px-3">เครือข่าย / TxID</th>
+                <th class="py-2.5 px-3">รายละเอียด</th>
+                <th class="py-2.5 px-3">สถานะ</th>
+                <th class="py-2.5 pl-3 text-right">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="adminTxBody" class="divide-y divide-white/5">
+              <tr><td colspan="6" class="py-6 text-center text-gray-400 text-xs">กำลังโหลดข้อมูล...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Members Table -->
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <h2 class="text-lg font-bold text-white">รายชื่อสมาชิก &amp; ยอดคงเหลือ</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-white/10 text-gray-400 text-xs">
+                <th class="py-2.5 pr-3">อีเมล / ชื่อ</th>
+                <th class="py-2.5 px-3">รหัสแนะนำ</th>
+                <th class="py-2.5 px-3">สิทธิ์</th>
+                <th class="py-2.5 px-3">ยอดกระเป๋า</th>
+                <th class="py-2.5 pl-3 text-right">คอมมิชชันสะสม</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersBody" class="divide-y divide-white/5">
+              <tr><td colspan="5" class="py-6 text-center text-gray-400 text-xs">กำลังโหลดรายชื่อสมาชิก...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    const ADMIN_EMAIL = 'kimhyujin@hotmail.com';
+    let allTransactions = [];
+    let allProfiles = [];
+    let txFilter = 'pending';
+
+    function showNotice(msg, isError = false) {
+      const box = document.getElementById('adminNotice');
+      box.textContent = msg;
+      box.className = isError
+        ? 'p-3.5 rounded-xl text-xs sm:text-sm bg-red-950/80 border border-red-500/40 text-red-200'
+        : 'p-3.5 rounded-xl text-xs sm:text-sm bg-emerald-950/80 border border-emerald-500/40 text-emerald-200';
+      box.classList.remove('hidden');
+    }
+
+    function setTxFilter(mode) {
+      txFilter = mode;
+      document.getElementById('filter-pending').className = mode === 'pending'
+        ? 'px-3 py-1.5 rounded-lg gold-gradient text-black font-bold'
+        : 'px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-gray-300';
+      document.getElementById('filter-all').className = mode === 'all'
+        ? 'px-3 py-1.5 rounded-lg gold-gradient text-black font-bold'
+        : 'px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-gray-300';
+      renderTransactionsTable();
+    }
+
+    function renderStats() {
+      const totalUsers = allProfiles.length;
+      const activeUsers = allProfiles.filter((u) => u.is_founder || u.is_active).length;
+      const pendingTx = allTransactions.filter((t) => (t.status || 'pending') === 'pending').length;
+      const approvedVolume = allTransactions
+        .filter((t) => ['approved', 'completed'].includes((t.status || '').toLowerCase()))
+        .reduce((sum, t) => sum + Number(t.amount || 0), 0);
+
+      document.getElementById('statTotalUsers').textContent = totalUsers;
+      document.getElementById('statActiveUsers').textContent = activeUsers;
+      document.getElementById('statPendingTx').textContent = pendingTx;
+      document.getElementById('statApprovedVolume').textContent = '$' + approvedVolume.toFixed(2);
+    }
+
+    function renderTransactionsTable() {
+      const tbody = document.getElementById('adminTxBody');
+      const rows = txFilter === 'pending'
+        ? allTransactions.filter((t) => (t.status || 'pending') === 'pending')
+        : allTransactions;
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-gray-400 text-xs">ไม่มีรายการในหมวดนี้ครับ</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((tx) => {
+        const isPending = (tx.status || 'pending') === 'pending';
+        const statusBadge = tx.status === 'approved' || tx.status === 'completed'
+          ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300">อนุมัติแล้ว</span>'
+          : tx.status === 'rejected'
+          ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-500/20 text-red-300">ปฏิเสธ</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-yellow-500/20 text-yellow-300">รออนุมัติ</span>';
+
+        return `
+          <tr>
+            <td class="py-3 pr-3 font-semibold text-white">${tx.type || '-'}</td>
+            <td class="py-3 px-3 font-bold text-yellow-300">$${Number(tx.amount || 0).toFixed(2)}</td>
+            <td class="py-3 px-3 text-xs text-gray-300 max-w-[180px] truncate">${tx.network || '-'}<br><span class="text-gray-500">${tx.tx_hash || ''}</span></td>
+            <td class="py-3 px-3 text-xs text-gray-300 max-w-[220px] truncate">${tx.note || '-'}</td>
+            <td class="py-3 px-3">${statusBadge}</td>
+            <td class="py-3 pl-3 text-right whitespace-nowrap">
+              ${isPending ? `
+                <button onclick="handleApproveTx('${tx.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-400 text-black font-bold text-xs mr-1">อนุมัติ</button>
+                <button onclick="handleRejectTx('${tx.id}')" class="px-2.5 py-1 rounded-lg bg-red-500/20 border border-red-500/40 text-red-300 font-bold text-xs">ปฏิเสธ</button>
+              ` : '<span class="text-xs text-gray-500">ดำเนินการแล้ว</span>'}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderUsersTable() {
+      const tbody = document.getElementById('adminUsersBody');
+      if (!allProfiles.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-gray-400 text-xs">ยังไม่มีข้อมูลสมาชิก</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = allProfiles.map((u) => {
+        const badge = u.is_founder
+          ? '<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-yellow-500/20 text-yellow-300">Founder</span>'
+          : u.is_active
+          ? '<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/20 text-emerald-300">Active</span>'
+          : '<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-white/10 text-gray-400">Pending</span>';
+
+        return `
+          <tr>
+            <td class="py-3 pr-3 text-white font-medium">${u.email || u.full_name || u.id}</td>
+            <td class="py-3 px-3 text-xs text-yellow-300 font-mono">${u.referral_code || '-'}</td>
+            <td class="py-3 px-3">${badge}</td>
+            <td class="py-3 px-3 font-semibold text-white">$${Number(u.balance || 0).toFixed(2)}</td>
+            <td class="py-3 pl-3 text-right font-semibold text-emerald-400">$${Number(u.commission_earned || 0).toFixed(2)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function handleApproveTx(txId) {
+      const sb = getSupabase();
+      const tx = allTransactions.find((t) => String(t.id) === String(txId));
+      if (!tx) return;
+
+      // พยายามเรียก SQL RPC function ก่อน ถ้าไม่มีให้ fallback อัปเดตตารางตรง
+      const { error: rpcErr } = await sb.rpc('approve_transaction', { tx_id: tx.id });
+
+      if (rpcErr) {
+        const { error: updErr } = await sb
+          .from('transactions')
+          .update({ status: 'approved' })
+          .eq('id', tx.id);
+
+        if (updErr) {
+          showNotice('อนุมัติไม่สำเร็จ: ' + updErr.message, true);
+          return;
+        }
+
+        const targetProfile = allProfiles.find((p) => p.id === tx.user_id);
+        if (targetProfile) {
+          if (tx.type === 'deposit') {
+            const newBal = Number(targetProfile.balance || 0) + Number(tx.amount || 0);
+            await sb.from('profiles').update({ balance: newBal }).eq('id', targetProfile.id);
+          } else if (tx.type === 'activation') {
+            await sb.from('profiles').update({ is_active: true }).eq('id', targetProfile.id);
+          }
+        }
+      }
+
+      showNotice(`อนุมัติรายการ $${Number(tx.amount || 0).toFixed(2)} เรียบร้อยแล้วครับ`);
+      await refreshAllAdminData();
+    }
+
+    async function handleRejectTx(txId) {
+      const sb = getSupabase();
+      const { error } = await sb
+        .from('transactions')
+        .update({ status: 'rejected' })
+        .eq('id', txId);
+
+      if (error) {
+        showNotice('ปฏิเสธรสยการไม่สำเร็จ: ' + error.message, true);
+      } else {
+        showNotice('ปฏิเสธรสยการเรียบร้อยแล้วครับ');
+        await refreshAllAdminData();
+      }
+    }
+
+    async function refreshAllAdminData() {
+      const sb = getSupabase();
+      const [txRes, profRes] = await Promise.all([
+        sb.from('transactions').select('*').order('created_at', { ascending: false }).limit(100),
+        sb.from('profiles').select('*').order('created_at', { ascending: false }).limit(200)
+      ]);
+
+      allTransactions = txRes.data || [];
+      allProfiles = profRes.data || [];
+      renderStats();
+      renderTransactionsTable();
+      renderUsersTable();
+    }
+
+    async function logoutAdmin() {
+      const sb = getSupabase();
+      await sb.auth.signOut();
+      window.location.href = 'auth.html';
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const sessionData = await getCurrentUserProfile();
+      const userEmail = (sessionData?.user?.email || '').toLowerCase();
+
+      if (!sessionData?.user || userEmail !== ADMIN_EMAIL.toLowerCase()) {
+        document.getElementById('accessDeniedBox').classList.remove('hidden');
+        if (userEmail) {
+          document.getElementById('accessDeniedDetail').innerHTML =
+            `คุณล็อกอินด้วยอีเมล <span class="text-white font-semibold">${userEmail}</span> ซึ่งไม่ใช่ผู้ดูแลระบบ <span class="text-yellow-300">${ADMIN_EMAIL}</span> ครับ`;
+        }
+        return;
+      }
+
+      document.getElementById('adminPanel').classList.remove('hidden');
+      await refreshAllAdminData();
+    });
+  </script>
+</body>
+</html>
