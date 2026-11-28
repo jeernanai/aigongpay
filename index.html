@@ -8,9 +8,9 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
     body {
-      font-family: 'Plus Jakarta Sans', 'Prompt', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      font-family: 'Prompt', 'Plus Jakarta Sans', sans-serif;
       background-color: #070709;
       color: #F5F5F7;
     }
@@ -40,13 +40,13 @@
       </a>
 
       <div class="flex items-center gap-1 bg-white/5 border border-white/10 rounded-xl p-1 text-[11px] flex-wrap">
-        <button onclick="setHomeLang('th')" id="hlang-th" class="px-2 py-1 rounded-lg gold-gradient text-black font-bold">ไทย</button>
-        <button onclick="setHomeLang('en')" id="hlang-en" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">EN</button>
-        <button onclick="setHomeLang('zh')" id="hlang-zh" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">中文</button>
-        <button onclick="setHomeLang('ja')" id="hlang-ja" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">日本語</button>
-        <button onclick="setHomeLang('ko')" id="hlang-ko" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">한국어</button>
-        <button onclick="setHomeLang('vi')" id="hlang-vi" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">VI</button>
-        <button onclick="setHomeLang('hi')" id="hlang-hi" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">हिन्दी</button>
+        <button onclick="setHomeLang('th')" id="hlang-th" class="px-2.5 py-1 rounded-lg gold-gradient text-black font-bold">ไทย</button>
+        <button onclick="setHomeLang('en')" id="hlang-en" class="px-2.5 py-1 rounded-lg text-gray-300 hover:text-white">อังกฤษ</button>
+        <button onclick="setHomeLang('zh')" id="hlang-zh" class="px-2.5 py-1 rounded-lg text-gray-300 hover:text-white">จีน</button>
+        <button onclick="setHomeLang('ja')" id="hlang-ja" class="px-2.5 py-1 rounded-lg text-gray-300 hover:text-white">ญี่ปุ่น</button>
+        <button onclick="setHomeLang('ko')" id="hlang-ko" class="px-2.5 py-1 rounded-lg text-gray-300 hover:text-white">เกาหลี</button>
+        <button onclick="setHomeLang('vi')" id="hlang-vi" class="px-2.5 py-1 rounded-lg text-gray-300 hover:text-white">เวียดนาม</button>
+        <button onclick="setHomeLang('hi')" id="hlang-hi" class="px-2.5 py-1 rounded-lg text-gray-300 hover:text-white">ฮินดี</button>
       </div>
 
       <div class="flex items-center gap-2 text-xs sm:text-sm" id="navAuthArea">
@@ -111,25 +111,25 @@
 
         <a href="vouchers.html?cat=vietnam" class="glass-card rounded-2xl p-4 hover:border-red-400 transition space-y-1.5">
           <span class="text-2xl">🇻🇳</span>
-          <h3 class="font-bold text-white text-sm sm:text-base">เวียดนาม (Tiếng Việt)</h3>
+          <h3 class="font-bold text-white text-sm sm:text-base">เวียดนาม</h3>
           <p class="text-xs text-gray-400">Grab VN, Xanh SM (VinFast), Be, MoMo, ZaloPay</p>
         </a>
 
         <a href="vouchers.html?cat=japan" class="glass-card rounded-2xl p-4 hover:border-rose-400 transition space-y-1.5">
           <span class="text-2xl">🇯🇵</span>
-          <h3 class="font-bold text-white text-sm sm:text-base">ญี่ปุ่น (日本語)</h3>
+          <h3 class="font-bold text-white text-sm sm:text-base">ญี่ปุ่น</h3>
           <p class="text-xs text-gray-400">Sukiya, Yoshinoya, Uber Eats JP, GO Taxi</p>
         </a>
 
         <a href="vouchers.html?cat=korea" class="glass-card rounded-2xl p-4 hover:border-indigo-400 transition space-y-1.5">
           <span class="text-2xl">🇰🇷</span>
-          <h3 class="font-bold text-white text-sm sm:text-base">เกาหลีใต้ (한국어)</h3>
+          <h3 class="font-bold text-white text-sm sm:text-base">เกาหลีใต้</h3>
           <p class="text-xs text-gray-400">Baedal Minjok, Kakao T, Olive Young, CU/GS25</p>
         </a>
 
         <a href="vouchers.html?cat=india" class="glass-card rounded-2xl p-4 hover:border-orange-400 transition space-y-1.5">
           <span class="text-2xl">🇮🇳</span>
-          <h3 class="font-bold text-white text-sm sm:text-base">อินเดีย (हिन्दी)</h3>
+          <h3 class="font-bold text-white text-sm sm:text-base">อินเดีย</h3>
           <p class="text-xs text-gray-400">Zomato, Swiggy, Ola Cabs, Uber India, Flipkart</p>
         </a>
 
@@ -256,8 +256,8 @@
         const b = document.getElementById('hlang-' + l);
         if (!b) return;
         b.className = l === lang
-          ? 'px-2 py-1 rounded-lg gold-gradient text-black font-bold'
-          : 'px-2 py-1 rounded-lg text-gray-300 hover:text-white';
+          ? 'px-2.5 py-1 rounded-lg gold-gradient text-black font-bold'
+          : 'px-2.5 py-1 rounded-lg text-gray-300 hover:text-white';
       });
       const d = HOME_I18N[lang] || HOME_I18N.th;
       document.getElementById('heroTitle').innerHTML = d.heroTitle;
