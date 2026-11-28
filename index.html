@@ -49,7 +49,8 @@
       </div>
 
       <div class="flex items-center gap-2 text-xs sm:text-sm" id="navAuthArea">
-        <a href="auth.html" id="navLoginBtn" class="px-4 py-2 rounded-xl gold-gradient text-black font-bold">เข้าสู่ระบบ / สมัครฟรี</a>
+        <a href="wallet.html" class="px-3.5 py-2 rounded-xl border border-yellow-500/40 text-yellow-300 font-semibold hover:bg-yellow-500/10">กระเป๋า USDT</a>
+        <a href="auth.html" id="navLoginBtn" class="px-4 py-2 rounded-xl gold-gradient text-black font-bold">เข้าสู่ระบบ / สมัคร</a>
       </div>
     </div>
   </header>
@@ -76,7 +77,7 @@
             สมัครสมาชิกฟรี (1,000 คนแรก)
           </a>
           <a href="vouchers.html" class="px-6 py-3.5 rounded-xl bg-white/5 border border-yellow-500/40 text-yellow-300 font-semibold text-sm hover:bg-yellow-500/10">
-            ดูวอเชอร์ &amp; แอปทั้งหมด (39 บริการ)
+            ดูวอเชอร์ &amp; แอปทั้งหมด
           </a>
           <a href="esim.html" class="px-6 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white font-semibold text-sm hover:border-yellow-500">
             ✈️ ซื้อเน็ตต่างประเทศ eSIM
@@ -215,32 +216,32 @@
       th: {
         heroTitle: 'ใช้จ่ายคริปโต <span class="gold-text">USDT / USDC</span><br/>ในชีวิตจริงและการเดินทางทั่วเอเชีย',
         heroSubtitle: 'ครบจบในที่เดียว ทั้งเรียกรถ สั่งอาหาร ร้านสะดวกซื้อ เติมน้ำมัน วอเชอร์สตรีมมิ่ง และเน็ตต่างประเทศ eSIM ครอบคลุม 🇹🇭 ไทย • 🇨🇳 จีน • 🇻🇳 เวียดนาม • 🇯🇵 ญี่ปุ่น • 🇰🇷 เกาหลี • 🇮🇳 อินเดีย และทั่วโลก',
-        loginBtn: 'เข้าสู่ระบบ / สมัครฟรี'
+        loginBtn: 'เข้าสู่ระบบ / สมัคร'
       },
       en: {
         heroTitle: 'Spend <span class="gold-text">USDT / USDC</span><br/>Across Daily Life &amp; Asian Travel',
         heroSubtitle: 'Rides, food delivery, convenience stores, fuel, streaming vouchers, and instant Travel eSIM across Thailand, China, Vietnam, Japan, Korea, India &amp; Global.',
-        loginBtn: 'Sign In / Join Free'
+        loginBtn: 'Sign In / Join'
       },
       zh: {
         heroTitle: '使用 <span class="gold-text">USDT / USDC</span><br/>畅享亚洲出行与全球生活服务',
         heroSubtitle: '涵盖打车、外卖、便利店、加油、流媒体礼券及免翻墙国际 eSIM，支持泰国、中国、越南、日本、韩国、印度及全球。',
-        loginBtn: '登录 / 免费注册'
+        loginBtn: '登录 / 注册'
       },
       ja: {
         heroTitle: '<span class="gold-text">USDT / USDC</span> を<br/>アジア旅行と毎日の支払いに',
         heroSubtitle: '配車・フードデリバリー・コンビニ・外食バウチャー・海外eSIMまで、タイ・中国・ベトナム・日本・韓国・インドに対応。',
-        loginBtn: 'ログイン / 無料登録'
+        loginBtn: 'ログイン / 登録'
       },
       ko: {
         heroTitle: '<span class="gold-text">USDT / USDC</span> 로<br/>아시아 여행과 일상을 한 번에',
         heroSubtitle: '택시 호출, 배달 앱, 편의점, 바우처, 해외 여행용 eSIM까지 태국·중국·베트남·일본·한국·인도 완벽 지원.',
-        loginBtn: '로그인 / 무료가입'
+        loginBtn: '로그인 / 가입'
       },
       hi: {
         heroTitle: '<span class="gold-text">USDT / USDC</span> का उपयोग करें<br/>एशिया यात्रा और रोज़मर्रा की सेवाओं में',
         heroSubtitle: 'राइड, फूड डिलीवरी, शॉपिंग वाउचर और ट्रैवल eSIM — थाईलैंड, चीन, वियतनाम, जापान, कोरिया और भारत में उपलब्ध।',
-        loginBtn: 'लॉगिन / निःशुल्क जुड़ें'
+        loginBtn: 'लॉगिन / जुड़ें'
       }
     };
 
@@ -306,7 +307,7 @@
         const isAdmin = (sessionData.user.email || '').toLowerCase() === 'kimhyujin@hotmail.com';
         document.getElementById('navAuthArea').innerHTML = `
           ${isAdmin ? '<a href="admin.html" class="px-3 py-1.5 rounded-lg bg-red-500/20 border border-red-500/40 text-red-300 font-bold">Admin</a>' : ''}
-          <a href="wallet.html" class="px-3 py-1.5 rounded-lg bg-yellow-500/15 border border-yellow-500/40 text-yellow-300 font-semibold">กระเป๋าเงิน</a>
+          <a href="wallet.html" class="px-3 py-1.5 rounded-lg bg-yellow-500/15 border border-yellow-500/40 text-yellow-300 font-semibold">กระเป๋า USDT</a>
           <a href="profile.html" class="px-3 py-1.5 rounded-lg gold-gradient text-black font-bold">บัญชีฉัน</a>
         `;
         const heroBtn = document.getElementById('heroPrimaryBtn');
