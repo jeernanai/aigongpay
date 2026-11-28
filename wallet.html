@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI GONG PAY | USDT Wallet & Top-Up</title>
+  <style>
+    :root {
+      --bg-primary: #09090b;
+      --bg-secondary: #121216;
+      --bg-card: #17171d;
+      --bg-input: #0e0e12;
+      --text-primary: #f8f7f4;
+      --text-muted: #a1a1aa;
+      --gold-main: #eab308;
+      --gold-bright: #fde047;
+      --gold-dark: #a16207;
+      --border-gold: rgba(234, 179, 8, 0.35);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.55);
+      --pill-bg: rgba(234, 179, 8, 0.12);
+    }
+
+    html[data-theme="light"] {
+      --bg-primary: #faf8f3;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-input: #f5f3ee;
+      --text-primary: #18181b;
+      --text-muted: #52525b;
+      --gold-main: #ca8a04;
+      --gold-bright: #a16207;
+      --gold-dark: #854d0e;
+      --border-gold: rgba(202, 138, 4, 0.35);
+      --shadow-card: 0 10px 28px rgba(133, 77, 14, 0.08);
+      --pill-bg: rgba(202, 138, 4, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai",
+        "Noto Sans SC", "Noto Sans", sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border-gold);
+      background: var(--bg-secondary);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .lang-group, .theme-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-pill.active, .btn-pill:hover {
+      background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--gold-main);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover, .nav-links a.active-link {
+      color: var(--gold-main);
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 12px auto 56px;
+      padding: 0 20px;
+    }
+
+    .wallet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 900px) {
+      .wallet-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .balance-card {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.16), rgba(161, 98, 7, 0.08));
+      border: 1px solid var(--gold-main);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .balance-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .balance-amount {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--gold-main);
+      letter-spacing: 0.5px;
+    }
+
+    .balance-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .btn-gold {
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-main), var(--gold-dark));
+      color: #111111;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(234, 179, 8, 0.25);
+    }
+
+    .btn-outline {
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-main);
+      background: transparent;
+      color: var(--gold-main);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: center;
+      display: inline-block;
+    }
+
+    .panel h2 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .panel-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .network-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .net-btn {
+      padding: 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .net-btn.active {
+      background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .preset-btn.active {
+      border-color: var(--gold-main);
+      background: var(--pill-bg);
+      color: var(--gold-main);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .deposit-box {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: var(--bg-input);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .qr-img {
+      width: 118px;
+      height: 118px;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 6px;
+    }
+
+    .addr-text {
+      font-family: monospace;
+      font-size: 12px;
+      word-break: break-all;
+      background: var(--bg-secondary);
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-gold);
+      margin: 6px 0 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    th {
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .badge-ok {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.15);
+      color: #22c55e;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .note-tip {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="lang-group">
+      <span>🌐</span>
+      <button class="btn-pill active" data-lang="th" onclick="setLang('th')">ไทย</button>
+      <button class="btn-pill" data-lang="en" onclick="setLang('en')">EN</button>
+      <button class="btn-pill" data-lang="vi" onclick="setLang('vi')">Tiếng Việt</button>
+      <button class="btn-pill" data-lang="zh" onclick="setLang('zh')">中文</button>
+    </div>
+    <div class="theme-group">
+      <button class="btn-pill active" id="btn-dark" onclick="setTheme('dark')">🖤 Gold & Black</button>
+      <button class="btn-pill" id="btn-light" onclick="setTheme('light')">🤍 Gold & White</button>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <a href="index.html" class="brand">AI GONG PAY</a>
+    <nav class="nav-links">
+      <a href="index.html" data-i18n="nav_home">หน้าหลัก</a>
+      <a href="wallet.html" class="active-link" data-i18n="nav_wallet">กระเป๋า USDT</a>
+      <a href="vouchers.html" data-i18n="nav_vouchers">Vouchers</a>
+      <a href="esim-numbers.html" data-i18n="nav_esim">eSIM & OTP</a>
+      <a href="ai-concierge.html" data-i18n="nav_ai">AI Concierge</a>
+      <a href="affiliate.html" data-i18n="nav_aff">2-Tier Partner</a>
+      <a href="profile.html" data-i18n="nav_profile">บัญชีของฉัน</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="wallet-grid">
+      <!-- Left: Balance & Quick Shortcuts -->
+      <section class="panel">
+        <div class="balance-card">
+          <div class="balance-label" data-i18n="bal_label">ยอดเงินคงเหลือในกระเป๋า (Available Balance)</div>
+          <div class="balance-amount" id="usdt-balance">0.00 USDT</div>
+          <div class="balance-sub" id="member-display">Guest Mode • AI GONG PAY</div>
+        </div>
+
+        <div class="quick-actions">
+          <a href="vouchers.html" class="btn-gold" style="text-align:center;" data-i18n="go_vouchers">ซื้อ Vouchers / วอลเล็ต</a>
+          <a href="esim-numbers.html" class="btn-outline" data-i18n="go_esim">ซื้อ eSIM & เบอร์ OTP</a>
+        </div>
+
+        <p class="note-tip" data-i18n="wallet_tip">
+          💡 ยอดคงเหลือใช้ชำระค่า Vouchers (TrueMoney, Grab, Trip.com, Starbucks), eSIM/เบอร์ OTP และเครดิตผู้ช่วย AI ได้ทันทีในที่เดียว
+        </p>
+      </section>
+
+      <!-- Right: Deposit USDT -->
+      <section class="panel">
+        <h2 data-i18n="dep_title">เติมเงิน USDT เข้ากระเป๋า</h2>
+        <p class="panel-desc" data-i18n="dep_desc">เลือกเครือข่ายและยอดเงินที่ต้องการเติมเพื่อสร้าง QR Code</p>
+
+        <div class="network-tabs">
+          <button class="net-btn active" data-net="TRC20" onclick="selectNetwork('TRC20')">TRON (TRC20)</button>
+          <button class="net-btn" data-net="BEP20" onclick="selectNetwork('BEP20')">BNB Chain (BEP20)</button>
+          <button class="net-btn" data-net="POLYGON" onclick="selectNetwork('POLYGON')">Polygon</button>
+        </div>
+
+        <div class="preset-row">
+          <button class="preset-btn" onclick="setAmount(10)">$10</button>
+          <button class="preset-btn active" onclick="setAmount(25)">$25</button>
+          <button class="preset-btn" onclick="setAmount(50)">$50</button>
+          <button class="preset-btn" onclick="setAmount(100)">$100</button>
+        </div>
+
+        <input type="number" id="dep-amount" class="form-control" value="25" min="1" step="0.01" />
+
+        <button class="btn-gold" style="width:100%;" onclick="generateDeposit()" data-i18n="btn_gen_qr">
+          สร้าง QR Code เติมเงิน USDT
+        </button>
+
+        <div class="deposit-box" id="deposit-box">
+          <img id="qr-preview" class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=TNPeeaaFB7K9cmo4uQpcU32zGK8G1NYqeL" alt="USDT QR Code" />
+          <div style="flex:1; min-width:200px;">
+            <div style="font-size:12px; color:var(--text-muted);">
+              <span data-i18n="net_lbl">เครือข่าย:</span> <strong id="active-net-lbl">TRC20</strong> • <strong id="active-amt-lbl">25 USDT</strong>
+            </div>
+            <div class="addr-text" id="wallet-address">TNPeeaaFB7K9cmo4uQpcU32zGK8G1NYqeL</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-pill" onclick="copyAddress()" data-i18n="btn_copy">คัดลอกที่อยู่</button>
+              <button class="btn-pill active" onclick="simulateConfirmTopup()" data-i18n="btn_sim_confirm">
+                ทดสอบยืนยันยอดเข้า (Demo)
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Transaction History -->
+    <section class="panel">
+      <h2 data-i18n="tx_title">ประวัติรายการล่าสุด (Recent Activity)</h2>
+      <div style="overflow-x:auto; margin-top:12px;">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="th_type">รายการ</th>
+              <th data-i18n="th_net">เครือข่าย / รายละเอียด</th>
+              <th data-i18n="th_amt">จำนวน</th>
+              <th data-i18n="th_status">สถานะ</th>
+            </tr>
+          </thead>
+          <tbody id="tx-body">
+            <tr>
+              <td>Welcome Bonus (Demo)</td>
+              <td>AI GONG PAY</td>
+              <td>+0.00 USDT</td>
+              <td><span class="badge-ok">READY</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const addresses = {
+      TRC20: "TNPeeaaFB7K9cmo4uQpcU32zGK8G1NYqeL",
+      BEP20: "0x742d35Cc6634C0532925a3b844Bc454e4438f44e",
+      POLYGON: "0x742d35Cc6634C0532925a3b844Bc454e4438f44e"
+    };
+
+    let currentNet = "TRC20";
+
+    const i18n = {
+      th: {
+        nav_home: "หน้าหลัก",
+        nav_wallet: "กระเป๋า USDT",
+        nav_vouchers: "Vouchers",
+        nav_esim: "eSIM & OTP",
+        nav_ai: "AI Concierge",
+        nav_aff: "แนะนำเพื่อน 2 ชั้น",
+        nav_profile: "บัญชีของฉัน",
+        bal_label: "ยอดเงินคงเหลือในกระเป๋า (Available Balance)",
+        go_vouchers: "ซื้อ Vouchers / วอลเล็ต",
+        go_esim: "ซื้อ eSIM & เบอร์ OTP",
+        wallet_tip: "💡 ยอดคงเหลือใช้ชำระค่า Vouchers (TrueMoney, Grab, Trip.com, Starbucks), eSIM/เบอร์ OTP และเครดิตผู้ช่วย AI ได้ทันทีในที่เดียว",
+        dep_title: "เติมเงิน USDT เข้ากระเป๋า",
+        dep_desc: "เลือกเครือข่ายและยอดเงินที่ต้องการเติมเพื่อสร้าง QR Code",
+        btn_gen_qr: "สร้าง QR Code เติมเงิน USDT",
+        net_lbl: "เครือข่าย:",
+        btn_copy: "คัดลอกที่อยู่",
+        btn_sim_confirm: "ทดสอบยืนยันยอดเข้า (Demo)",
+        tx_title: "ประวัติรายการล่าสุด",
+        th_type: "รายการ",
+        th_net: "เครือข่าย / รายละเอียด",
+        th_amt: "จำนวน",
+        th_status: "สถานะ"
+      },
+      en: {
+        nav_home: "Home",
+        nav_wallet: "USDT Wallet",
+        nav_vouchers: "Vouchers",
+        nav_esim: "eSIM & OTP",
+        nav_ai: "AI Concierge",
+        nav_aff: "2-Tier Partner",
+        nav_profile: "My Account",
+        bal_label: "Available USDT Balance",
+        go_vouchers: "Buy Vouchers / E-Wallet",
+        go_esim: "Buy eSIM & OTP",
+        wallet_tip: "💡 Use your balance for TH/Asia Vouchers, Global eSIM & OTP numbers, and AI Concierge credits under one account.",
+        dep_title: "Deposit USDT",
+        dep_desc: "Choose network and amount to generate deposit QR",
+        btn_gen_qr: "Generate Deposit QR",
+        net_lbl: "Network:",
+        btn_copy: "Copy Address",
+        btn_sim_confirm: "Simulate Confirmation (Demo)",
+        tx_title: "Recent Activity",
+        th_type: "Type",
+        th_net: "Network / Details",
+        th_amt: "Amount",
+        th_status: "Status"
+      },
+      vi: {
+        nav_home: "Trang chủ",
+        nav_wallet: "Ví USDT",
+        nav_vouchers: "Voucher",
+        nav_esim: "eSIM & OTP",
+        nav_ai: "Trợ lý AI",
+        nav_aff: "Hoa hồng 2 tầng",
+        nav_profile: "Tài khoản",
+        bal_label: "Số dư USDT khả dụng",
+        go_vouchers: "Mua Voucher / Ví",
+        go_esim: "Mua eSIM & OTP",
+        wallet_tip: "💡 Dùng số dư thanh toán Voucher, eSIM/số OTP và tín dụng Trợ lý AI nhanh chóng trên một tài khoản.",
+        dep_title: "Nạp USDT vào ví",
+        dep_desc: "Chọn mạng lưới và số tiền để tạo mã QR nạp",
+        btn_gen_qr: "Tạo mã QR nạp USDT",
+        net_lbl: "Mạng:",
+        btn_copy: "Sao chép địa chỉ",
+        btn_sim_confirm: "Giả lập xác nhận nạp (Demo)",
+        tx_title: "Lịch sử giao dịch",
+        th_type: "Loại",
+        th_net: "Mạng / Chi tiết",
+        th_amt: "Số tiền",
+        th_status: "Trạng thái"
+      },
+      zh: {
+        nav_home: "首页",
+        nav_wallet: "USDT 钱包",
+        nav_vouchers: "礼品卡",
+        nav_esim: "eSIM 与 OTP",
+        nav_ai: "AI 助手",
+        nav_aff: "二级推广",
+        nav_profile: "我的账户",
+        bal_label: "可用 USDT 余额",
+        go_vouchers: "购买礼品卡 / 钱包",
+        go_esim: "购买 eSIM 与 OTP",
+        wallet_tip: "💡 可用于兑换泰亚礼品卡/电子钱包、境外 eSIM 与接码及 AI 助手额度。",
+        dep_title: "充值 USDT",
+        dep_desc: "选择网络与充值金额生成收款二维码",
+        btn_gen_qr: "生成充值二维码",
+        net_lbl: "网络：",
+        btn_copy: "复制地址",
+        btn_sim_confirm: "模拟到账确认 (Demo)",
+        tx_title: "最近交易记录",
+        th_type: "类型",
+        th_net: "网络 / 详情",
+        th_amt: "金额",
+        th_status: "状态"
+      }
+    };
+
+    function getBalance() {
+      return parseFloat(localStorage.getItem("aigong_usdt_balance") || "0");
+    }
+
+    function setBalance(val) {
+      const fixed = Math.max(0, Number(val)).toFixed(2);
+      localStorage.setItem("aigong_usdt_balance", fixed);
+      document.getElementById("usdt-balance").textContent = `${fixed} USDT`;
+    }
+
+    function selectNetwork(net) {
+      currentNet = net;
+      document.querySelectorAll(".net-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.net === net);
+      });
+      generateDeposit();
+    }
+
+    function setAmount(amt) {
+      document.getElementById("dep-amount").value = amt;
+      document.querySelectorAll(".preset-btn").forEach((b) => {
+        b.classList.toggle("active", Number(b.textContent.replace("$", "")) === amt);
+      });
+      generateDeposit();
+    }
+
+    function generateDeposit() {
+      const amt = parseFloat(document.getElementById("dep-amount").value || "25").toFixed(2);
+      const addr = addresses[currentNet];
+      document.getElementById("active-net-lbl").textContent = currentNet;
+      document.getElementById("active-amt-lbl").textContent = `${amt} USDT`;
+      document.getElementById("wallet-address").textContent = addr;
+      document.getElementById("qr-preview").src =
+        `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(addr)}`;
+    }
+
+    function copyAddress() {
+      const addr = document.getElementById("wallet-address").textContent;
+      navigator.clipboard?.writeText(addr);
+      alert("Copied: " + addr);
+    }
+
+    function simulateConfirmTopup() {
+      const amt = parseFloat(document.getElementById("dep-amount").value || "0");
+      if (amt <= 0) return;
+      const newBal = getBalance() + amt;
+      setBalance(newBal);
+
+      const txBody = document.getElementById("tx-body");
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>Deposit USDT</td>
+        <td>${currentNet}</td>
+        <td>+${amt.toFixed(2)} USDT</td>
+        <td><span class="badge-ok">CONFIRMED</span></td>
+      `;
+      txBody.prepend(row);
+    }
+
+    function setLang(lang) {
+      localStorage.setItem("aigong_lang", lang);
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+      const dict = i18n[lang] || i18n.th;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+    }
+
+    function setTheme(theme) {
+      localStorage.setItem("aigong_theme", theme);
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("btn-dark").classList.toggle("active", theme === "dark");
+      document.getElementById("btn-light").classList.toggle("active", theme === "light");
+    }
+
+    const savedUser = JSON.parse(localStorage.getItem("aigong_user") || "null");
+    if (savedUser) {
+      document.getElementById("member-display").textContent = `${savedUser.name} (${savedUser.email})`;
+    }
+
+    setBalance(getBalance());
+    setTheme(localStorage.getItem("aigong_theme") || "dark");
+    setLang(localStorage.getItem("aigong_lang") || "th");
+    generateDeposit();
+  </script>
+</body>
+</html>
