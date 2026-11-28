@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI GONG PAY | AI Concierge</title>
+  <style>
+    :root {
+      --bg-primary: #09090b;
+      --bg-secondary: #121216;
+      --bg-card: #17171d;
+      --bg-input: #0e0e12;
+      --text-primary: #f8f7f4;
+      --text-muted: #a1a1aa;
+      --gold-main: #eab308;
+      --gold-bright: #fde047;
+      --gold-dark: #a16207;
+      --border-gold: rgba(234, 179, 8, 0.35);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.55);
+      --pill-bg: rgba(234, 179, 8, 0.12);
+      --bubble-ai: rgba(234, 179, 8, 0.12);
+      --bubble-user: #27272a;
+    }
+
+    html[data-theme="light"] {
+      --bg-primary: #faf8f3;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-input: #f5f3ee;
+      --text-primary: #18181b;
+      --text-muted: #52525b;
+      --gold-main: #ca8a04;
+      --gold-bright: #a16207;
+      --gold-dark: #854d0e;
+      --border-gold: rgba(202, 138, 4, 0.35);
+      --shadow-card: 0 10px 28px rgba(133, 77, 14, 0.08);
+      --pill-bg: rgba(202, 138, 4, 0.1);
+      --bubble-ai: rgba(202, 138, 4, 0.12);
+      --bubble-user: #e7e5e4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai",
+        "Noto Sans SC", "Noto Sans", sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border-gold);
+      background: var(--bg-secondary);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .lang-group, .theme-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-pill.active, .btn-pill:hover {
+      background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--gold-main);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover, .nav-links a.active-link {
+      color: var(--gold-main);
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 12px auto 56px;
+      padding: 0 20px;
+    }
+
+    .chat-layout {
+      display: grid;
+      grid-template-columns: 0.34fr 0.66fr;
+      gap: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .chat-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel h2 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .panel-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .credit-box {
+      background: var(--pill-bg);
+      border: 1px solid var(--gold-main);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .credit-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gold-main);
+    }
+
+    .quick-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .quick-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .quick-btn:hover {
+      border-color: var(--gold-main);
+      color: var(--gold-main);
+    }
+
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      height: 520px;
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-right: 4px;
+      margin-bottom: 14px;
+    }
+
+    .msg {
+      max-width: 84%;
+      padding: 12px 15px;
+      border-radius: 16px;
+      font-size: 14px;
+      white-space: pre-line;
+    }
+
+    .msg.ai {
+      align-self: flex-start;
+      background: var(--bubble-ai);
+      border: 1px solid var(--border-gold);
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--bubble-user);
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 10px;
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .btn-gold {
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-main), var(--gold-dark));
+      color: #111111;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-main);
+      color: var(--gold-main);
+      font-weight: 700;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="lang-group">
+      <span>🌐</span>
+      <button class="btn-pill active" data-lang="th" onclick="setLang('th')">ไทย</button>
+      <button class="btn-pill" data-lang="en" onclick="setLang('en')">EN</button>
+      <button class="btn-pill" data-lang="vi" onclick="setLang('vi')">Tiếng Việt</button>
+      <button class="btn-pill" data-lang="zh" onclick="setLang('zh')">中文</button>
+    </div>
+    <div class="theme-group">
+      <button class="btn-pill active" id="btn-dark" onclick="setTheme('dark')">🖤 Gold & Black</button>
+      <button class="btn-pill" id="btn-light" onclick="setTheme('light')">🤍 Gold & White</button>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">AI GONG PAY</a>
+    <nav class="nav-links">
+      <a href="index.html" data-i18n="nav_home">หน้าหลัก</a>
+      <a href="wallet.html" data-i18n="nav_wallet">กระเป๋า USDT</a>
+      <a href="vouchers.html" data-i18n="nav_vouchers">Vouchers</a>
+      <a href="esim-numbers.html" data-i18n="nav_esim">eSIM & OTP</a>
+      <a href="ai-concierge.html" class="active-link" data-i18n="nav_ai">AI Concierge</a>
+      <a href="affiliate.html" data-i18n="nav_aff">แนะนำเพื่อน 2 ชั้น</a>
+      <a href="profile.html" data-i18n="nav_profile">บัญชีของฉัน</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="chat-layout">
+      <aside class="panel">
+        <h2 data-i18n="side_title">AI GONG Concierge</h2>
+        <p class="panel-sub" data-i18n="side_sub">ผู้ช่วยอัจฉริยะ 4 ภาษา สำหรับสายคริปโตและการใช้จ่ายในเอเชีย</p>
+
+        <div class="credit-box">
+          <div style="font-size:12px; color:var(--text-muted);" data-i18n="credit_lbl">เครดิต AI คงเหลือ</div>
+          <div class="credit-val" id="ai-credits">50 Credits</div>
+        </div>
+
+        <div class="quick-list">
+          <button class="quick-btn" onclick="askPreset('th_pay')" data-i18n="q1">
+            💡 ใช้ USDT จ่าย ปตท., อเมซอน, สตาร์บัคส์, Agoda ยังไง?
+          </button>
+          <button class="quick-btn" onclick="askPreset('esim_info')" data-i18n="q2">
+            📱 ซื้อ eSIM และเบอร์รับ OTP ทำงานยังไง?
+          </button>
+          <button class="quick-btn" onclick="askPreset('aff_info')" data-i18n="q3">
+            🤝 ระบบแนะนำเพื่อน 2 ชั้น (20% + 10%) คิดยังไง?
+          </button>
+        </div>
+
+        <a href="vouchers.html" class="btn-outline" data-i18n="go_shop">ไปหน้า Vouchers & วอลเล็ต →</a>
+      </aside>
+
+      <section class="panel chat-box">
+        <div class="messages" id="messages"></div>
+        <form class="chat-form" onsubmit="sendMessage(event)">
+          <input
+            type="text"
+            id="chat-input"
+            class="chat-input"
+            placeholder="พิมพ์คำถามของคุณที่นี่..."
+            required
+          />
+          <button type="submit" class="btn-gold" data-i18n="btn_send">ส่งข้อความ</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const i18n = {
+      th: {
+        nav_home: "หน้าหลัก",
+        nav_wallet: "กระเป๋า USDT",
+        nav_vouchers: "Vouchers",
+        nav_esim: "eSIM & OTP",
+        nav_ai: "AI Concierge",
+        nav_aff: "แนะนำเพื่อน 2 ชั้น",
+        nav_profile: "บัญชีของฉัน",
+        side_title: "AI GONG Concierge",
+        side_sub: "ผู้ช่วยอัจฉริยะ 4 ภาษา สำหรับสายคริปโตและการใช้จ่ายในเอเชีย",
+        credit_lbl: "เครดิต AI คงเหลือ",
+        q1: "💡 ใช้ USDT จ่าย ปตท., อเมซอน, สตาร์บัคส์, Agoda ยังไง?",
+        q2: "📱 ซื้อ eSIM และเบอร์รับ OTP ทำงานยังไง?",
+        q3: "🤝 ระบบแนะนำเพื่อน 2 ชั้น (20% + 10%) คิดยังไง?",
+        go_shop: "ไปหน้า Vouchers & วอลเล็ต →",
+        btn_send: "ส่งข้อความ",
+        placeholder: "พิมพ์คำถามของคุณที่นี่...",
+        welcome: "สวัสดีครับ! ผมคือผู้ช่วย AI GONG PAY พร้อมช่วยแนะนำการใช้จ่ายด้วย USDT ในไทยและเอเชีย การเลือก eSIM/เบอร์ OTP และการคำนวณผลตอบแทน 2 ชั้นครับ"
+      },
+      en: {
+        nav_home: "Home",
+        nav_wallet: "USDT Wallet",
+        nav_vouchers: "Vouchers",
+        nav_esim: "eSIM & OTP",
+        nav_ai: "AI Concierge",
+        nav_aff: "2-Tier Partner",
+        nav_profile: "My Account",
+        side_title: "AI GONG Concierge",
+        side_sub: "4-language assistant for crypto utility and Asia spending",
+        credit_lbl: "Remaining AI Credits",
+        q1: "💡 How to spend USDT at PTT, Amazon Cafe, Starbucks, Agoda?",
+        q2: "📱 How do eSIM & Virtual OTP numbers work?",
+        q3: "🤝 How does the 2-Tier Affiliate (20% + 10%) work?",
+        go_shop: "Go to Vouchers & Wallet →",
+        btn_send: "Send",
+        placeholder: "Type your question here...",
+        welcome: "Welcome to AI GONG PAY! Ask me about spending USDT across Thailand & Asia, travel eSIMs/OTP numbers, or 2-tier partner rewards."
+      },
+      vi: {
+        nav_home: "Trang chủ",
+        nav_wallet: "Ví USDT",
+        nav_vouchers: "Voucher",
+        nav_esim: "eSIM & OTP",
+        nav_ai: "Trợ lý AI",
+        nav_aff: "Hoa hồng 2 tầng",
+        nav_profile: "Tài khoản",
+        side_title: "AI GONG Concierge",
+        side_sub: "Trợ lý AI 4 ngôn ngữ cho tiện ích Crypto & chi tiêu châu Á",
+        credit_lbl: "Tín dụng AI còn lại",
+        q1: "💡 Dùng USDT thanh toán PTT, Amazon Cafe, Starbucks, Agoda thế nào?",
+        q2: "📱 eSIM và số nhận OTP hoạt động ra sao?",
+        q3: "🤝 Cơ chế hoa hồng 2 tầng (20% + 10%) tính thế nào?",
+        go_shop: "Tới trang Voucher & Ví →",
+        btn_send: "Gửi",
+        placeholder: "Nhập câu hỏi của bạn...",
+        welcome: "Chào mừng đến với AI GONG PAY! Tôi có thể hỗ trợ cách chi tiêu USDT tại Thái Lan & châu Á, eSIM/OTP và hoa hồng 2 tầng."
+      },
+      zh: {
+        nav_home: "首页",
+        nav_wallet: "USDT 钱包",
+        nav_vouchers: "礼品卡",
+        nav_esim: "eSIM 与 OTP",
+        nav_ai: "AI 助手",
+        nav_aff: "二级推广",
+        nav_profile: "我的账户",
+        side_title: "AI GONG 礼宾助手",
+        side_sub: "支持四语种的加密消费与亚洲生活智能助手",
+        credit_lbl: "剩余 AI 积分",
+        q1: "💡 如何用 USDT 支付 PTT、亚马逊咖啡、星巴克、Agoda？",
+        q2: "📱 境外 eSIM 与接码虚拟号如何运作？",
+        q3: "🤝 二级推广奖励 (20% + 10%) 如何计算？",
+        go_shop: "前往礼品卡与钱包 →",
+        btn_send: "发送",
+        placeholder: "请输入您的问题...",
+        welcome: "欢迎来到 AI GONG PAY！我可以为您解答泰国及亚洲 USDT 消费指南、eSIM/接码号码与二级分润规则。"
+      }
+    };
+
+    const presetAnswers = {
+      th_pay: {
+        th: "สามารถแลก USDT เป็นรหัส Vouchers / E-Wallet บนหน้า Vouchers ได้เลยครับ:\n• Starbucks / Trip.com / Grab / Lazada / Shopee: รับรหัสไปกรอกหรือสแกนจ่ายได้ทันที\n• ปั๊ม ปตท., Café Amazon, 7-Eleven และ Agoda: แลกรหัสเติม TrueMoney / ShopeePay แล้วสแกนจ่ายผ่านแอปได้ทันทีครับ",
+        en: "You can redeem USDT for Vouchers & E-Wallets on the Vouchers page:\n• Starbucks, Trip.com, Grab, Lazada & Shopee: Redeem codes directly.\n• PTT Station, Café Amazon, 7-Eleven & Agoda: Top up TrueMoney / ShopeePay vouchers and scan to pay seamlessly.",
+        vi: "Bạn có thể đổi USDT lấy Voucher / Ví điện tử tại trang Voucher:\n• Starbucks, Trip.com, Grab, Lazada, Shopee: Sử dụng mã trực tiếp.\n• Trạm PTT, Café Amazon, 7-Eleven & Agoda: Nạp TrueMoney / ShopeePay và quét mã thanh toán.",
+        zh: "您可以在礼品卡页面使用 USDT 兑换对应卡券或电子钱包：\n• 星巴克、Trip.com、Grab、Lazada、Shopee：直接兑换使用。\n• PTT 加油站、亚马逊咖啡、7-Eleven 与 Agoda：兑换 TrueMoney / ShopeePay 后扫码支付。"
+      },
+      esim_info: {
+        th: "บนหน้า eSIM & OTP คุณสามารถเลือกแพ็กเกจอินเทอร์เน็ตต่างประเทศ (190+ ประเทศ รวมถึง Asia Multi-Country) และเบอร์เสมือนสำหรับรับรหัส OTP โดยจ่ายด้วย USDT และรับ QR Code หรือรหัสได้ทันทีครับ",
+        en: "On the eSIM & OTP page, choose global travel data plans (190+ countries including Asia Multi-Country) or virtual OTP numbers, pay with USDT, and get your QR/code instantly.",
+        vi: "Tại trang eSIM & OTP, chọn gói data du lịch (190+ quốc gia gồm gói châu Á) hoặc số nhận OTP, thanh toán USDT và nhận QR/mã ngay lập tức.",
+        zh: "在 eSIM 与 OTP 页面可选择 190+ 国家/地区流量套餐（含亚洲多国包）或接码虚拟号，支付 USDT 后即时获取二维码或验证码。"
+      },
+      aff_info: {
+        th: "ระบบแนะนำเพื่อน 2 ชั้น คำนวณจาก 'กำไรสุทธิ' ของแต่ละคำสั่งซื้อจริง:\n• ชั้นที่ 1 (แนะนำตรง): รับ 20% ของกำไรสุทธิ\n• ชั้นที่ 2 (แนะนำต่อ): รับ 10% ของกำไรสุทธิ\nระบบบันทึกและคำนวณให้อัตโนมัติครับ",
+        en: "The 2-Tier Affiliate program shares from 'net order profit':\n• Tier 1 (Direct referral): 20% of net profit\n• Tier 2 (Second tier): 10% of net profit\nCalculated automatically on completed orders.",
+        vi: "Chương trình liên kết 2 tầng chia từ 'lợi nhuận ròng' của đơn hàng:\n• Tầng 1 (Giới thiệu trực tiếp): 20% lợi nhuận ròng\n• Tầng 2 (Tầng kế tiếp): 10% lợi nhuận ròng",
+        zh: "二级推广按每笔订单的“净利润”自动分配：\n• 一级推广：净利润的 20%\n• 二级推广：净利润的 10%"
+      }
+    };
+
+    function getCredits() {
+      return parseInt(localStorage.getItem("aigong_ai_credits") || "50", 10);
+    }
+
+    function setCredits(val) {
+      const next = Math.max(0, val);
+      localStorage.setItem("aigong_ai_credits", String(next));
+      document.getElementById("ai-credits").textContent = `${next} Credits`;
+    }
+
+    function appendMsg(role, text) {
+      const box = document.getElementById("messages");
+      const div = document.createElement("div");
+      div.className = `msg ${role}`;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function askPreset(key) {
+      const lang = localStorage.getItem("aigong_lang") || "th";
+      const dict = i18n[lang] || i18n.th;
+      const qText = key === "th_pay" ? dict.q1 : key === "esim_info" ? dict.q2 : dict.q3;
+      appendMsg("user", qText);
+      setCredits(getCredits() - 1);
+      const ans = presetAnswers[key]?.[lang] || presetAnswers[key]?.en || "";
+      setTimeout(() => appendMsg("ai", ans), 250);
+    }
+
+    function sendMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      appendMsg("user", text);
+      setCredits(getCredits() - 1);
+
+      const lang = localStorage.getItem("aigong_lang") || "th";
+      const replyMap = {
+        th: `รับทราบคำถาม "${text}" ครับ — คุณสามารถเลือกซื้อ Vouchers (TrueMoney, Grab, Trip.com, Starbucks) หรือ eSIM/เบอร์ OTP ได้ที่เมนูด้านบน และเมื่อเชื่อมต่อ AI API หลังบ้านแล้ว ระบบจะตอบวิเคราะห์เชิงลึกให้อัตโนมัติครับ`,
+        en: `Got your question: "${text}" — Browse Vouchers (TrueMoney, Grab, Trip.com, Starbucks) or eSIM/OTP from the top menu. Live LLM API hookup connects in backend setup.`,
+        vi: `Đã nhận câu hỏi: "${text}" — Bạn có thể chọn Voucher hoặc eSIM/OTP ở thanh trên. Khi nối API AI ở máy chủ sau sẽ trả lời chuyên sâu tự động.`,
+        zh: `已收到您的问题：“${text}”——您可在顶部菜单选择礼品卡或 eSIM/接码服务，接入后端 AI 接口后将提供更深入的实时分析。`
+      };
+      setTimeout(() => appendMsg("ai", replyMap[lang] || replyMap.en), 250);
+    }
+
+    function setLang(lang) {
+      localStorage.setItem("aigong_lang", lang);
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+      const dict = i18n[lang] || i18n.th;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      document.getElementById("chat-input").placeholder = dict.placeholder;
+    }
+
+    function setTheme(theme) {
+      localStorage.setItem("aigong_theme", theme);
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("btn-dark").classList.toggle("active", theme === "dark");
+      document.getElementById("btn-light").classList.toggle("active", theme === "light");
+    }
+
+    setCredits(getCredits());
+    setTheme(localStorage.getItem("aigong_theme") || "dark");
+    const initLang = localStorage.getItem("aigong_lang") || "th";
+    setLang(initLang);
+    appendMsg("ai", (i18n[initLang] || i18n.th).welcome);
+  </script>
+</body>
+</html>
