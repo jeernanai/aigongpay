@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI GONG PAY | Global Crypto Lifestyle, eSIM, Vouchers & AI</title>
+  <title>AI GONG PAY | Asia Crypto Lifestyle & Digital Utility Hub</title>
   <style>
     :root {
       --bg-primary: #09090b;
       --bg-secondary: #121216;
       --bg-card: #17171d;
+      --bg-input: #0e0e12;
       --text-primary: #f8f7f4;
       --text-muted: #a1a1aa;
       --gold-main: #eab308;
@@ -23,6 +24,7 @@
       --bg-primary: #faf8f3;
       --bg-secondary: #ffffff;
       --bg-card: #ffffff;
+      --bg-input: #f5f3ee;
       --text-primary: #18181b;
       --text-muted: #52525b;
       --gold-main: #ca8a04;
@@ -53,7 +55,6 @@
       text-decoration: none;
     }
 
-    /* Top Utility Bar */
     .topbar {
       border-bottom: 1px solid var(--border-gold);
       background: var(--bg-secondary);
@@ -91,7 +92,6 @@
       border-color: transparent;
     }
 
-    /* Main Navbar */
     .navbar {
       max-width: 1200px;
       margin: 0 auto;
@@ -103,24 +103,26 @@
       gap: 16px;
     }
 
-    .brand {
+    .brand-wrap {
       display: flex;
       align-items: center;
       gap: 10px;
+    }
+
+    .brand-name {
       font-size: 22px;
       font-weight: 800;
       letter-spacing: 1px;
       color: var(--gold-main);
     }
 
-    .brand-badge {
+    .brand-tag {
       font-size: 11px;
-      padding: 2px 8px;
+      padding: 3px 8px;
       border-radius: 6px;
-      background: var(--pill-bg);
       border: 1px solid var(--border-gold);
-      color: var(--gold-bright);
-      letter-spacing: 0.5px;
+      color: var(--gold-main);
+      font-weight: 700;
     }
 
     .nav-links {
@@ -138,39 +140,42 @@
     .nav-actions {
       display: flex;
       gap: 10px;
-    }
-
-    .btn-outline {
-      padding: 9px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--gold-main);
-      color: var(--gold-main);
-      font-weight: 600;
-      font-size: 14px;
-      background: transparent;
-      cursor: pointer;
+      align-items: center;
+      flex-wrap: wrap;
     }
 
     .btn-gold {
-      padding: 9px 18px;
-      border-radius: 10px;
+      padding: 10px 18px;
+      border-radius: 12px;
       border: none;
       background: linear-gradient(135deg, var(--gold-bright), var(--gold-main), var(--gold-dark));
       color: #111111;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(234, 179, 8, 0.25);
+      display: inline-block;
+    }
+
+    .btn-outline {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-main);
+      background: transparent;
+      color: var(--gold-main);
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(234, 179, 8, 0.25);
+      display: inline-block;
     }
 
-    /* Hero Section */
     .hero {
       max-width: 1200px;
-      margin: 20px auto 48px;
+      margin: 12px auto 36px;
       padding: 0 20px;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 36px;
+      gap: 28px;
       align-items: center;
     }
 
@@ -180,49 +185,47 @@
       }
     }
 
-    .hero-tag {
+    .hero-badge {
       display: inline-block;
-      padding: 6px 14px;
+      padding: 5px 14px;
       border-radius: 999px;
       background: var(--pill-bg);
       border: 1px solid var(--border-gold);
       color: var(--gold-main);
       font-size: 12px;
       font-weight: 700;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero h1 {
-      font-size: clamp(32px, 5vw, 50px);
-      line-height: 1.18;
-      margin-bottom: 16px;
+      font-size: clamp(30px, 4.5vw, 48px);
+      line-height: 1.2;
       font-weight: 800;
+      margin-bottom: 14px;
     }
 
-    .gold-text {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold-main));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .hero h1 span {
+      color: var(--gold-main);
     }
 
     .hero p {
       color: var(--text-muted);
-      font-size: 16px;
-      margin-bottom: 24px;
+      font-size: 15px;
+      margin-bottom: 22px;
       max-width: 580px;
     }
 
     .hero-cta {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
+      gap: 12px;
       max-width: 560px;
     }
 
@@ -230,194 +233,146 @@
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
       border-radius: 14px;
-      padding: 14px;
-      box-shadow: var(--shadow-card);
+      padding: 12px 14px;
     }
 
     .stat-num {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--gold-main);
     }
 
-    .stat-label {
+    .stat-lbl {
       font-size: 12px;
       color: var(--text-muted);
     }
 
-    /* Card Preview */
-    .card-showcase {
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 24px;
-      padding: 22px;
-      box-shadow: var(--shadow-card);
-      text-align: center;
-    }
-
-    .virtual-card {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1.6 / 1;
-      border-radius: 18px;
-      overflow: hidden;
+    .vip-card {
+      background: linear-gradient(145deg, #1b1912, #0d0d10 60%, #241d09);
       border: 1.5px solid var(--gold-main);
-      background: url("card-bg.jpg") center / cover no-repeat,
-        linear-gradient(135deg, #1c1917, #292524);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 20px;
-      color: #ffffff;
-      text-align: left;
-      margin-bottom: 16px;
-    }
-
-    .virtual-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(0, 0, 0, 0.25) 0%,
-        rgba(0, 0, 0, 0.65) 100%
-      );
-      z-index: 0;
-    }
-
-    .virtual-card > * {
+      border-radius: 22px;
+      padding: 26px;
+      color: #f8f7f4;
+      box-shadow: var(--shadow-card);
       position: relative;
-      z-index: 1;
+      overflow: hidden;
     }
 
-    .card-top {
+    html[data-theme="light"] .vip-card {
+      background: linear-gradient(145deg, #1f1b10, #121215 65%, #332707);
+      color: #f8f7f4;
+    }
+
+    .vip-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-weight: 700;
-      letter-spacing: 1px;
+      margin-bottom: 28px;
     }
 
-    .card-chip {
-      width: 42px;
-      height: 30px;
-      border-radius: 6px;
+    .vip-brand {
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--gold-bright);
+      font-size: 16px;
+    }
+
+    .vip-tier {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(253, 224, 71, 0.5);
+      color: var(--gold-bright);
+    }
+
+    .vip-chip {
+      width: 44px;
+      height: 32px;
+      border-radius: 7px;
       background: linear-gradient(135deg, #fde047, #ca8a04);
-      opacity: 0.9;
+      margin-bottom: 18px;
     }
 
-    .card-number {
-      font-size: 18px;
+    .vip-num {
+      font-size: 20px;
       letter-spacing: 3px;
       font-weight: 700;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      margin-bottom: 18px;
+      color: #fef9c3;
     }
 
-    .card-bottom {
+    .vip-foot {
       display: flex;
       justify-content: space-between;
+      align-items: flex-end;
       font-size: 12px;
-      opacity: 0.92;
+      color: #d4d4d8;
     }
 
-    /* Services Grid */
     .section {
       max-width: 1200px;
-      margin: 0 auto 56px;
+      margin: 0 auto 48px;
       padding: 0 20px;
     }
 
-    .section-header {
-      margin-bottom: 24px;
-    }
-
-    .section-header h2 {
-      font-size: 28px;
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
       margin-bottom: 6px;
     }
 
-    .section-header p {
+    .section-sub {
       color: var(--text-muted);
-      font-size: 15px;
+      font-size: 14px;
+      margin-bottom: 22px;
     }
 
     .grid-4 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 18px;
     }
 
-    .service-card {
+    .card {
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
       border-radius: 18px;
-      padding: 22px;
+      padding: 20px;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      transition: transform 0.2s ease;
     }
 
-    .service-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .service-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--pill-bg);
-      border: 1px solid var(--border-gold);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--gold-main);
-    }
-
-    .service-card h3 {
+    .card h3 {
       font-size: 18px;
+      color: var(--gold-main);
       margin-bottom: 6px;
     }
 
-    .service-card p {
-      font-size: 14px;
+    .card p {
+      font-size: 13px;
       color: var(--text-muted);
     }
 
     .card-link {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--gold-main);
     }
 
-    /* Footer */
-    footer {
+    .footer {
       border-top: 1px solid var(--border-gold);
       background: var(--bg-secondary);
-      padding: 28px 20px;
+      padding: 24px 20px;
       text-align: center;
-      color: var(--text-muted);
       font-size: 13px;
-    }
-
-    .footer-nav {
-      display: flex;
-      justify-content: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .footer-nav a:hover {
-      color: var(--gold-main);
+      color: var(--text-muted);
     }
   </style>
 </head>
 <body>
-  <!-- Top Utility Bar: 4 Languages + 2 Themes -->
   <div class="topbar">
     <div class="lang-group">
       <span>🌐</span>
@@ -432,267 +387,248 @@
     </div>
   </div>
 
-  <!-- Main Navigation -->
   <header class="navbar">
-    <a href="index.html" class="brand">
-      <span>AI GONG PAY</span>
-      <span class="brand-badge">ELITE</span>
-    </a>
+    <div class="brand-wrap">
+      <span class="brand-name">AI GONG PAY</span>
+      <span class="brand-tag">ELITE</span>
+    </div>
+
     <nav class="nav-links">
-      <a href="ai-concierge.html" data-i18n="nav_ai">AI Concierge</a>
-      <a href="esim-numbers.html" data-i18n="nav_esim">eSIM & OTP</a>
-      <a href="vouchers.html" data-i18n="nav_vouchers">Vouchers</a>
-      <a href="card.html" data-i18n="nav_card">Virtual Card</a>
-      <a href="affiliate.html" data-i18n="nav_aff">2-Tier Partner</a>
+      <a href="ai-concierge.html" data-i18n="nav_ai">ผู้ช่วย AI</a>
+      <a href="esim-numbers.html" data-i18n="nav_esim">eSIM & เบอร์ OTP</a>
+      <a href="vouchers.html" data-i18n="nav_vouchers">บัตรของขวัญ & วอลเล็ต</a>
+      <a href="profile.html" data-i18n="nav_vault">คลังของฉัน</a>
+      <a href="affiliate.html" data-i18n="nav_aff">แนะนำเพื่อน 2 ชั้น</a>
     </nav>
+
     <div class="nav-actions">
-      <a href="wallet.html" class="btn-outline" data-i18n="btn_wallet">USDT Wallet</a>
-      <a href="auth.html" class="btn-gold" data-i18n="btn_login">Sign In / Join</a>
+      <a href="wallet.html" class="btn-outline" data-i18n="btn_wallet">กระเป๋า USDT</a>
+      <a href="auth.html" class="btn-gold" data-i18n="btn_auth">เข้าสู่ระบบ / สมัคร</a>
     </div>
   </header>
 
-  <!-- Hero Section -->
   <section class="hero">
     <div>
-      <span class="hero-tag" data-i18n="hero_tag">AI GONG ECOSYSTEM • USDT LIFESTYLE</span>
+      <span class="hero-badge">AI GONG ECOSYSTEM • USDT LIFESTYLE</span>
       <h1 data-i18n="hero_title">
-        ใช้จ่ายคริปโตทั่วเอเชีย <span class="gold-text">ง่าย หรู ครบจบในที่เดียว</span>
+        ใช้จ่ายคริปโตทั่วเอเชีย <span>คล่องตัว พรีเมียม</span> ครบจบในที่เดียว
       </h1>
       <p data-i18n="hero_desc">
         แพลตฟอร์มอัจฉริยะที่รวมผู้ช่วย AI ส่วนตัว ซิมเน็ตต่างประเทศ & เบอร์รับ OTP บัตรของขวัญ/อีวอลเล็ตไทย-เอเชีย และระบบแนะนำเพื่อน 2 ชั้น เอาไว้ในแบรนด์ AI GONG PAY
       </p>
       <div class="hero-cta">
-        <a href="vouchers.html" class="btn-gold" data-i18n="cta_primary">เริ่มใช้งาน Vouchers & eSIM</a>
-        <a href="affiliate.html" class="btn-outline" data-i18n="cta_secondary">รับค่าแนะนำ 2 ชั้น (30%)</a>
+        <a href="vouchers.html" class="btn-gold" data-i18n="cta_start">เริ่มใช้งาน Vouchers & eSIM</a>
+        <a href="affiliate.html" class="btn-outline" data-i18n="cta_aff">รับค่าแนะนำ 2 ชั้น (20% + 10%)</a>
       </div>
+
       <div class="stats-row">
         <div class="stat-box">
           <div class="stat-num">4 Langs</div>
-          <div class="stat-label" data-i18n="stat_lang">TH • EN • VI • ZH</div>
+          <div class="stat-lbl">TH • EN • VI • ZH</div>
         </div>
         <div class="stat-box">
           <div class="stat-num">2 Tiers</div>
-          <div class="stat-label" data-i18n="stat_tier">20% + 10% Profit Share</div>
+          <div class="stat-lbl" data-i18n="stat_tiers">แบ่ง 20% + 10% จากกำไร</div>
         </div>
         <div class="stat-box">
           <div class="stat-num">190+</div>
-          <div class="stat-label" data-i18n="stat_esim">Global eSIM Countries</div>
+          <div class="stat-lbl" data-i18n="stat_esim">ประเทศที่รองรับ eSIM</div>
         </div>
       </div>
     </div>
 
-    <!-- Card Showcase -->
-    <div class="card-showcase">
-      <div class="virtual-card">
-        <div class="card-top">
-          <span>AI GONG PAY</span>
-          <span>VIP EDITION</span>
-        </div>
-        <div class="card-chip"></div>
+    <div class="vip-card">
+      <div class="vip-top">
+        <span class="vip-brand">AI GONG PAY</span>
+        <span class="vip-tier">VIP EDITION</span>
+      </div>
+      <div class="vip-chip"></div>
+      <div class="vip-num">•••• •••• •••• 8888</div>
+      <div class="vip-foot">
         <div>
-          <div class="card-number">•••• •••• •••• 8888</div>
-          <div class="card-bottom">
-            <span>AI GONG MEMBER</span>
-            <span data-i18n="card_phase">PHASE 2 • SOON</span>
-          </div>
+          <div style="font-size:10px; opacity:0.75;">MEMBER PASS</div>
+          <div style="font-weight:700;">AI GONG MEMBER</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:10px; opacity:0.75;" data-i18n="card_status_lbl">STATUS</div>
+          <div style="font-weight:700; color:var(--gold-bright);" data-i18n="card_status_val">เฟส 2 • เร็วๆ นี้</div>
         </div>
       </div>
-      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;" data-i18n="card_note">
+      <p style="margin-top:16px; font-size:12px; color:#d4d4d8;" data-i18n="card_note">
         ใช้ USDT แลก eSIM, เบอร์ OTP, TrueMoney, Grab, Trip.com, Starbucks ได้ทันที พร้อมเตรียมเปิดเฟสบัตรเต็มรูปแบบ
       </p>
-      <a href="card.html" class="btn-outline" style="display: inline-block; width: 100%;" data-i18n="card_btn">
-        ดูรายละเอียดบัตร & ลงชื่อรอเฟส 2
-      </a>
+      <div style="margin-top:14px;">
+        <a href="wallet.html" class="btn-outline" style="width:100%; text-align:center;" data-i18n="card_btn">
+          ดูรายละเอียดบัตร & ลงชื่อรอเฟส 2
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- Core Modules -->
   <section class="section">
-    <div class="section-header">
-      <h2 data-i18n="sec_title">บริการหลักภายใน AI GONG PAY</h2>
-      <p data-i18n="sec_sub">เลือกใช้งานได้ครบทุกหมวดในบัญชีเดียว รองรับการเติมเงิน USDT</p>
-    </div>
+    <h2 class="section-title" data-i18n="sec_title">บริการหลักภายใน AI GONG PAY</h2>
+    <p class="section-sub" data-i18n="sec_sub">เลือกใช้งานได้ครบทุกหมวดในบัญชีเดียว รองรับการเติมเงิน USDT</p>
 
     <div class="grid-4">
-      <div class="service-card">
+      <div class="card">
         <div>
-          <div class="service-icon">AI</div>
-          <h3 data-i18n="m1_title">AI Concierge</h3>
-          <p data-i18n="m1_desc">ผู้ช่วย AI วิเคราะห์เรต แนะนำวิธีใช้จ่ายในไทยและเอเชีย ร่างเอกสาร และคำนวณความคุ้มค่า 4 ภาษา</p>
+          <h3 data-i18n="c1_title">AI Concierge</h3>
+          <p data-i18n="c1_desc">ผู้ช่วยส่วนตัว 4 ภาษา แนะนำการใช้จ่ายในไทย/เอเชีย คำนวณความคุ้มค่า และช่วยวางแผนเดินทาง</p>
         </div>
-        <a href="ai-concierge.html" class="card-link" data-i18n="go_link">เข้าสู่หน้าบริการ →</a>
+        <a href="ai-concierge.html" class="card-link" data-i18n="c_go">เข้าใช้งาน →</a>
       </div>
 
-      <div class="service-card">
+      <div class="card">
         <div>
-          <div class="service-icon">SIM</div>
-          <h3 data-i18n="m2_title">eSIM & Virtual OTP</h3>
-          <p data-i18n="m2_desc">ซื้อซิมเน็ตต่างประเทศ 190+ ประเทศ และเบอร์มือถือเสมือนสำหรับรับรหัส OTP สแกน QR ใช้งานได้ทันที</p>
+          <h3 data-i18n="c2_title">eSIM & Virtual OTP</h3>
+          <p data-i18n="c2_desc">ซิมเน็ตเดินทาง 190+ ประเทศ และเบอร์มือถือเสมือนรับรหัส OTP ชำระด้วย USDT ได้ทันที</p>
         </div>
-        <a href="esim-numbers.html" class="card-link" data-i18n="go_link">เข้าสู่หน้าบริการ →</a>
+        <a href="esim-numbers.html" class="card-link" data-i18n="c_go">เข้าใช้งาน →</a>
       </div>
 
-      <div class="service-card">
+      <div class="card">
         <div>
-          <div class="service-icon">TH</div>
-          <h3 data-i18n="m3_title">TH & Asia Vouchers</h3>
-          <p data-i18n="m3_desc">แลก USDT เป็น TrueMoney, ShopeePay, Grab, Trip.com, Agoda, Starbucks, Lazada, เติมเน็ต และเกม</p>
+          <h3 data-i18n="c3_title">TH & Asia Vouchers</h3>
+          <p data-i18n="c3_desc">แลก USDT เป็น TrueMoney, ShopeePay, Grab, Trip.com, Agoda, Starbucks, Lazada, เติมเน็ต และเกม</p>
         </div>
-        <a href="vouchers.html" class="card-link" data-i18n="go_link">เข้าสู่หน้าบริการ →</a>
+        <a href="vouchers.html" class="card-link" data-i18n="c_go">เข้าใช้งาน →</a>
       </div>
 
-      <div class="service-card">
+      <div class="card">
         <div>
-          <div class="service-icon">2X</div>
-          <h3 data-i18n="m4_title">2-Tier Affiliate</h3>
-          <p data-i18n="m4_desc">ระบบแนะนำเพื่อน 2 ชั้น รับส่วนแบ่ง 20% + 10% จากกำไรสุทธิของทุกคำสั่งซื้อแบบอัตโนมัติ</p>
+          <h3 data-i18n="c4_title">2-Tier Partner</h3>
+          <p data-i18n="c4_desc">รับส่วนแบ่ง 20% (ชั้น 1) และ 10% (ชั้น 2) จากกำไรสุทธิของทุกคำสั่งซื้ออย่างโปร่งใสและยั่งยืน</p>
         </div>
-        <a href="affiliate.html" class="card-link" data-i18n="go_link">เข้าสู่หน้าบริการ →</a>
+        <a href="affiliate.html" class="card-link" data-i18n="c_go">เข้าใช้งาน →</a>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer>
-    <div class="footer-nav">
-      <a href="index.html">Home</a>
-      <a href="wallet.html">Wallet</a>
-      <a href="ai-concierge.html">AI Concierge</a>
-      <a href="esim-numbers.html">eSIM & OTP</a>
-      <a href="vouchers.html">Vouchers</a>
-      <a href="card.html">Card</a>
-      <a href="affiliate.html">Affiliate</a>
-      <a href="profile.html">Profile</a>
-      <a href="admin.html">Admin</a>
-    </div>
-    <div>© 2026 AI GONG PAY. All rights reserved.</div>
+  <footer class="footer">
+    <p>AI GONG PAY • 4 Languages (TH / EN / VI / ZH) • Gold & Black / Gold & White</p>
   </footer>
 
   <script>
-    const translations = {
+    const i18n = {
       th: {
         nav_ai: "ผู้ช่วย AI",
         nav_esim: "eSIM & เบอร์ OTP",
         nav_vouchers: "บัตรของขวัญ & วอลเล็ต",
-        nav_card: "บัตรเสมือน",
+        nav_vault: "คลังของฉัน",
         nav_aff: "แนะนำเพื่อน 2 ชั้น",
         btn_wallet: "กระเป๋า USDT",
-        btn_login: "เข้าสู่ระบบ / สมัคร",
-        hero_tag: "AI GONG ECOSYSTEM • USDT LIFESTYLE",
-        hero_title: 'ใช้จ่ายคริปโตทั่วเอเชีย <span class="gold-text">ง่าย หรู ครบจบในที่เดียว</span>',
+        btn_auth: "เข้าสู่ระบบ / สมัคร",
+        hero_title: 'ใช้จ่ายคริปโตทั่วเอเชีย <span>คล่องตัว พรีเมียม</span> ครบจบในที่เดียว',
         hero_desc: "แพลตฟอร์มอัจฉริยะที่รวมผู้ช่วย AI ส่วนตัว ซิมเน็ตต่างประเทศ & เบอร์รับ OTP บัตรของขวัญ/อีวอลเล็ตไทย-เอเชีย และระบบแนะนำเพื่อน 2 ชั้น เอาไว้ในแบรนด์ AI GONG PAY",
-        cta_primary: "เริ่มใช้งาน Vouchers & eSIM",
-        cta_secondary: "รับค่าแนะนำ 2 ชั้น (30%)",
-        stat_lang: "TH • EN • VI • ZH",
-        stat_tier: "แบ่ง 20% + 10% จากกำไร",
+        cta_start: "เริ่มใช้งาน Vouchers & eSIM",
+        cta_aff: "รับค่าแนะนำ 2 ชั้น (20% + 10%)",
+        stat_tiers: "แบ่ง 20% + 10% จากกำไร",
         stat_esim: "ประเทศที่รองรับ eSIM",
-        card_phase: "เฟส 2 • เร็วๆ นี้",
+        card_status_lbl: "สถานะ",
+        card_status_val: "เฟส 2 • เร็วๆ นี้",
         card_note: "ใช้ USDT แลก eSIM, เบอร์ OTP, TrueMoney, Grab, Trip.com, Starbucks ได้ทันที พร้อมเตรียมเปิดเฟสบัตรเต็มรูปแบบ",
         card_btn: "ดูรายละเอียดบัตร & ลงชื่อรอเฟส 2",
         sec_title: "บริการหลักภายใน AI GONG PAY",
         sec_sub: "เลือกใช้งานได้ครบทุกหมวดในบัญชีเดียว รองรับการเติมเงิน USDT",
-        m1_title: "AI Concierge",
-        m1_desc: "ผู้ช่วย AI วิเคราะห์เรต แนะนำวิธีใช้จ่ายในไทยและเอเชีย ร่างเอกสาร และคำนวณความคุ้มค่า 4 ภาษา",
-        m2_title: "eSIM & Virtual OTP",
-        m2_desc: "ซื้อซิมเน็ตต่างประเทศ 190+ ประเทศ และเบอร์มือถือเสมือนสำหรับรับรหัส OTP สแกน QR ใช้งานได้ทันที",
-        m3_title: "บัตรของขวัญ & วอลเล็ตไทย-เอเชีย",
-        m3_desc: "แลก USDT เป็น TrueMoney, ShopeePay, Grab, Trip.com, Agoda, Starbucks, Lazada, เติมเน็ต และเกม",
-        m4_title: "ระบบแนะนำเพื่อน 2 ชั้น",
-        m4_desc: "รับส่วนแบ่ง 20% + 10% จากกำไรสุทธิของทุกคำสั่งซื้อแบบอัตโนมัติ",
-        go_link: "เข้าสู่หน้าบริการ →"
+        c1_title: "AI Concierge",
+        c1_desc: "ผู้ช่วยส่วนตัว 4 ภาษา แนะนำการใช้จ่ายในไทย/เอเชีย คำนวณความคุ้มค่า และช่วยวางแผนเดินทาง",
+        c2_title: "eSIM & Virtual OTP",
+        c2_desc: "ซิมเน็ตเดินทาง 190+ ประเทศ และเบอร์มือถือเสมือนรับรหัส OTP ชำระด้วย USDT ได้ทันที",
+        c3_title: "TH & Asia Vouchers",
+        c3_desc: "แลก USDT เป็น TrueMoney, ShopeePay, Grab, Trip.com, Agoda, Starbucks, Lazada, เติมเน็ต และเกม",
+        c4_title: "2-Tier Partner",
+        c4_desc: "รับส่วนแบ่ง 20% (ชั้น 1) และ 10% (ชั้น 2) จากกำไรสุทธิของทุกคำสั่งซื้ออย่างโปร่งใสและยั่งยืน",
+        c_go: "เข้าใช้งาน →"
       },
       en: {
         nav_ai: "AI Concierge",
         nav_esim: "eSIM & OTP",
-        nav_vouchers: "Vouchers",
-        nav_card: "Virtual Card",
+        nav_vouchers: "Vouchers & Wallets",
+        nav_vault: "My Vault",
         nav_aff: "2-Tier Partner",
         btn_wallet: "USDT Wallet",
-        btn_login: "Sign In / Join",
-        hero_tag: "AI GONG ECOSYSTEM • USDT LIFESTYLE",
-        hero_title: 'Spend Crypto Across Asia <span class="gold-text">Sleek, Smart & Seamless</span>',
-        hero_desc: "An all-in-one platform uniting AI Concierge, Global eSIM & Virtual OTP numbers, TH & Asia Vouchers/E-Wallets, and a 2-tier referral program under AI GONG PAY.",
-        cta_primary: "Explore Vouchers & eSIM",
-        cta_secondary: "2-Tier Rewards (30%)",
-        stat_lang: "TH • EN • VI • ZH",
-        stat_tier: "20% + 10% Profit Share",
-        stat_esim: "eSIM Countries",
-        card_phase: "PHASE 2 • SOON",
-        card_note: "Use USDT for eSIM, OTP numbers, TrueMoney, Grab, Trip.com, Starbucks instantly, with full virtual card rollout in Phase 2.",
-        card_btn: "View Card & Join Phase 2 Waitlist",
-        sec_title: "Core Modules in AI GONG PAY",
-        sec_sub: "Access every utility under one account with USDT top-ups",
-        m1_title: "AI Concierge",
-        m1_desc: "Multilingual AI assistant for rate insights, Asia spending guides, drafting, and smart calculations.",
-        m2_title: "eSIM & Virtual OTP",
-        m2_desc: "Instant global travel eSIMs across 190+ countries and virtual numbers for OTP verification.",
-        m3_title: "TH & Asia Vouchers",
-        m3_desc: "Redeem USDT for TrueMoney, ShopeePay, Grab, Trip.com, Agoda, Starbucks, Lazada, mobile top-ups & gaming.",
-        m4_title: "2-Tier Affiliate",
-        m4_desc: "Earn 20% + 10% from net order profits automatically across two referral tiers.",
-        go_link: "Open Service →"
+        btn_auth: "Sign In / Register",
+        hero_title: 'Asia Crypto Lifestyle, <span>Seamless & Refined</span> in One Hub',
+        hero_desc: "An all-in-one utility hub combining AI Concierge, global eSIM & virtual OTP numbers, TH/Asia vouchers & e-wallets, and a 2-tier profit-share partner program.",
+        cta_start: "Explore Vouchers & eSIM",
+        cta_aff: "2-Tier Rewards (20% + 10%)",
+        stat_tiers: "20% + 10% Net Profit Share",
+        stat_esim: "Countries with eSIM",
+        card_status_lbl: "STATUS",
+        card_status_val: "Phase 2 • Coming Soon",
+        card_note: "Redeem USDT for eSIM, OTP numbers, TrueMoney, Grab, Trip.com, and Starbucks right away while card utilities expand.",
+        card_btn: "View Card Details & Phase 2 Waitlist",
+        sec_title: "Core Utilities Inside AI GONG PAY",
+        sec_sub: "Access every service under one account funded with USDT",
+        c1_title: "AI Concierge",
+        c1_desc: "4-language assistant for Asia spending tips, value calculations, and travel planning.",
+        c2_title: "eSIM & Virtual OTP",
+        c2_desc: "Travel data eSIMs across 190+ countries and virtual OTP numbers paid with USDT.",
+        c3_title: "TH & Asia Vouchers",
+        c3_desc: "Redeem USDT for TrueMoney, ShopeePay, Grab, Trip.com, Agoda, Starbucks, Lazada, data & games.",
+        c4_title: "2-Tier Partner",
+        c4_desc: "Earn 20% (Tier 1) and 10% (Tier 2) from net order profits transparently.",
+        c_go: "Open →"
       },
       vi: {
         nav_ai: "Trợ lý AI",
         nav_esim: "eSIM & OTP",
         nav_vouchers: "Voucher & Ví",
-        nav_card: "Thẻ Ảo",
+        nav_vault: "Kho của tôi",
         nav_aff: "Hoa hồng 2 tầng",
         btn_wallet: "Ví USDT",
-        btn_login: "Đăng nhập / Đăng ký",
-        hero_tag: "HỆ SINH THÁI AI GONG • PHONG CÁCH USDT",
-        hero_title: 'Chi tiêu Crypto khắp châu Á <span class="gold-text">Sang trọng, Thông minh, Trọn gói</span>',
-        hero_desc: "Nền tảng tích hợp Trợ lý AI, eSIM quốc tế & số nhận OTP, Voucher/Ví điện tử Thái Lan & châu Á cùng chương trình giới thiệu 2 tầng trên AI GONG PAY.",
-        cta_primary: "Khám phá Voucher & eSIM",
-        cta_secondary: "Hoa hồng 2 tầng (30%)",
-        stat_lang: "TH • EN • VI • ZH",
-        stat_tier: "Chia 20% + 10% lợi nhuận",
+        btn_auth: "Đăng nhập / Đăng ký",
+        hero_title: 'Chi Tiêu Crypto Châu Á, <span>Mượt Mà & Đẳng Cấp</span> Tại Một Điểm',
+        hero_desc: "Nền tảng tích hợp Trợ lý AI, eSIM quốc tế & số nhận OTP, Voucher/ví điện tử Thái Lan - châu Á và liên kết 2 tầng trong AI GONG PAY.",
+        cta_start: "Dùng Voucher & eSIM",
+        cta_aff: "Hoa hồng 2 tầng (20% + 10%)",
+        stat_tiers: "Chia 20% + 10% lợi nhuận ròng",
         stat_esim: "Quốc gia hỗ trợ eSIM",
-        card_phase: "GIAI ĐOẠN 2 • SẮP RA MẮT",
-        card_note: "Dùng USDT mua eSIM, số OTP, TrueMoney, Grab, Trip.com, Starbucks tức thì và chờ mở thẻ ảo đầy đủ ở Giai đoạn 2.",
-        card_btn: "Xem thẻ & Đăng ký danh sách chờ",
-        sec_title: "Dịch vụ cốt lõi tại AI GONG PAY",
-        sec_sub: "Sử dụng đầy đủ mọi tiện ích trên một tài khoản với nạp tiền USDT",
-        m1_title: "AI Concierge",
-        m1_desc: "Trợ lý AI đa ngôn ngữ hỗ trợ phân tích tỷ giá, hướng dẫn chi tiêu châu Á, soạn thảo và tính toán.",
-        m2_title: "eSIM & Virtual OTP",
-        m2_desc: "Mua eSIM du lịch hơn 190 quốc gia và số ảo nhận mã OTP, quét QR kích hoạt ngay lập tức.",
-        m3_title: "Voucher Thái & Châu Á",
-        m3_desc: "Đổi USDT lấy TrueMoney, ShopeePay, Grab, Trip.com, Agoda, Starbucks, Lazada, nạp di động & game.",
-        m4_title: "Liên kết 2 tầng",
-        m4_desc: "Nhận 20% + 10% từ lợi nhuận ròng của mỗi đơn hàng tự động qua 2 cấp giới thiệu.",
-        go_link: "Mở dịch vụ →"
+        card_status_lbl: "TRẠNG THÁI",
+        card_status_val: "Giai đoạn 2 • Sắp ra mắt",
+        card_note: "Đổi USDT lấy eSIM, số OTP, TrueMoney, Grab, Trip.com, Starbucks ngay hôm nay và đón chờ mở rộng thẻ.",
+        card_btn: "Chi tiết thẻ & Danh sách Giai đoạn 2",
+        sec_title: "Dịch Vụ Chính Trên AI GONG PAY",
+        sec_sub: "Sử dụng đầy đủ tiện ích trong một tài khoản nạp USDT",
+        c1_title: "AI Concierge",
+        c1_desc: "Trợ lý 4 ngôn ngữ hỗ trợ chi tiêu châu Á, tính toán giá trị và lập kế hoạch.",
+        c2_title: "eSIM & Virtual OTP",
+        c2_desc: "eSIM du lịch 190+ quốc gia và số ảo nhận OTP thanh toán bằng USDT.",
+        c3_title: "TH & Asia Vouchers",
+        c3_desc: "Đổi USDT lấy TrueMoney, ShopeePay, Grab, Trip.com, Agoda, Starbucks, Lazada, Data & Game.",
+        c4_title: "2-Tier Partner",
+        c4_desc: "Nhận 20% (Tầng 1) và 10% (Tầng 2) từ lợi nhuận ròng mỗi đơn hàng.",
+        c_go: "Mở ngay →"
       },
       zh: {
-        nav_ai: "AI 礼宾助手",
+        nav_ai: "AI 助手",
         nav_esim: "eSIM 与 OTP",
         nav_vouchers: "礼品卡与钱包",
-        nav_card: "虚拟卡",
+        nav_vault: "我的保险箱",
         nav_aff: "二级推广",
         btn_wallet: "USDT 钱包",
-        btn_login: "登录 / 注册",
-        hero_tag: "AI GONG 生态 • USDT 品质生活",
-        hero_title: '畅享亚洲加密消费 <span class="gold-text">尊贵、智能、一站式</span>',
-        hero_desc: "集 AI 助手、全球 eSIM 与接码虚拟号、泰亚礼品卡/电子钱包以及二级推广返佣于一体的 AI GONG PAY 平台。",
-        cta_primary: "浏览礼品卡与 eSIM",
-        cta_secondary: "二级分润 (30%)",
-        stat_lang: "TH • EN • VI • ZH",
-        stat_tier: "利润分红 20% + 10%",
-        stat_esim: "支持 eSIM 国家",
-        card_phase: "第二阶段 • 即将上线",
-        card_note: "使用 USDT 即时兑换 eSIM、OTP 号码、TrueMoney、Grab、Trip.com、Starbucks，第二阶段全面上线虚拟卡。",
-        card_btn: "查看卡片并加入候补名单",
+        btn_auth: "登录 / 注册",
+        hero_title: '畅享亚洲加密生活，<span>便捷进阶</span> 尽在一站',
+        hero_desc: "集多语种 AI 助手、全球 eSIM 与接码虚拟号、泰亚礼品卡/电子钱包及二级推广分润于一体的 AI GONG PAY 平台。",
+        cta_start: "体验礼品卡与 eSIM",
+        cta_aff: "二级推广返佣 (20% + 10%)",
+        stat_tiers: "净利润 20% + 10% 分润",
+        stat_esim: "支持 eSIM 国家/地区",
+        card_status_lbl: "状态",
+        card_status_val: "第二阶段 • 即将推出",
+        card_note: "支持使用 USDT 兑换 eSIM、接码号、TrueMoney、Grab、Trip.com 与星巴克，并筹备拓展卡类服务。",
+        card_btn: "查看卡详情与第二阶段预约",
         sec_title: "AI GONG PAY 核心服务",
-        sec_sub: "单一账户畅享全品类数字服务，支持 USDT 充值",
-        m1_title: "AI Concierge",
-        m1_desc: "四语种智能助手，提供汇率参考、亚洲消费指南、文书起草与收益计算。",
-        m2_title: "eSIM & Virtual OTP",
-        m2_desc: "覆盖 190+ 国家/地区的境外上网 eSIM 与接收 OTP 验证码虚拟号，扫码即用。",
-        m3_title: "泰亚礼品卡与电子钱包",
-        m3_desc: "使用 USDT 兑换 TrueMoney、ShopeePay、Grab、Trip.com、Agoda、Starbucks、Lazada、话费与游戏点卡。",
-        m4_title: "二级推广计划",
-        m4_desc: "每笔订单净利润自动分配 20%（一级）与 10%（二级）推广奖励。",
-        go_link: "进入服务 →"
+        sec_sub: "单一账户畅享全品类数字权益，支持 USDT 充值",
+        c1_title: "AI Concierge",
+        c1_desc: "四语种智能助手，提供亚洲消费指引、划算计算与出行建议。",
+        c2_title: "eSIM & Virtual OTP",
+        c2_desc: "覆盖 190+ 国家/地区的出行 eSIM 与接码虚拟号，USDT 即时开通。",
+        c3_title: "TH & Asia Vouchers",
+        c3_desc: "使用 USDT 兑换 TrueMoney、ShopeePay、Grab、Trip.com、Agoda、星巴克、Lazada、流量与游戏。",
+        c4_title: "2-Tier Partner",
+        c4_desc: "按订单净利润自动分配 20%（一级）与 10%（二级）推广奖励。",
+        c_go: "立即前往 →"
       }
     };
 
@@ -702,7 +638,7 @@
       document.querySelectorAll("[data-lang]").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.lang === lang);
       });
-      const dict = translations[lang] || translations.th;
+      const dict = i18n[lang] || i18n.th;
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.dataset.i18n;
         if (dict[key] !== undefined) {
@@ -718,7 +654,6 @@
       document.getElementById("btn-light").classList.toggle("active", theme === "light");
     }
 
-    // Load saved preferences
     setTheme(localStorage.getItem("aigong_theme") || "dark");
     setLang(localStorage.getItem("aigong_lang") || "th");
   </script>
