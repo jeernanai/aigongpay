@@ -1,661 +1,321 @@
 <!DOCTYPE html>
-<html lang="th" data-theme="dark">
+<html lang="th">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI GONG PAY | Asia Crypto Lifestyle & Digital Utility Hub</title>
+  <title>AI GONG PAY — Global Crypto Lifestyle, Vouchers &amp; Travel eSIM</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
   <style>
-    :root {
-      --bg-primary: #09090b;
-      --bg-secondary: #121216;
-      --bg-card: #17171d;
-      --bg-input: #0e0e12;
-      --text-primary: #f8f7f4;
-      --text-muted: #a1a1aa;
-      --gold-main: #eab308;
-      --gold-bright: #fde047;
-      --gold-dark: #a16207;
-      --border-gold: rgba(234, 179, 8, 0.35);
-      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.55);
-      --pill-bg: rgba(234, 179, 8, 0.12);
-    }
-
-    html[data-theme="light"] {
-      --bg-primary: #faf8f3;
-      --bg-secondary: #ffffff;
-      --bg-card: #ffffff;
-      --bg-input: #f5f3ee;
-      --text-primary: #18181b;
-      --text-muted: #52525b;
-      --gold-main: #ca8a04;
-      --gold-bright: #a16207;
-      --gold-dark: #854d0e;
-      --border-gold: rgba(202, 138, 4, 0.35);
-      --shadow-card: 0 10px 28px rgba(133, 77, 14, 0.08);
-      --pill-bg: rgba(202, 138, 4, 0.1);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai",
-        "Noto Sans SC", "Noto Sans", sans-serif;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      line-height: 1.6;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      font-family: 'Plus Jakarta Sans', 'Prompt', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
+      background-color: #070709;
+      color: #F5F5F7;
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
+    .font-luxury { font-family: 'Cinzel', serif; }
+    .gold-gradient {
+      background: linear-gradient(135deg, #F6E27A 0%, #D4AF37 50%, #AA771C 100%);
     }
-
-    .topbar {
-      border-bottom: 1px solid var(--border-gold);
-      background: var(--bg-secondary);
-      padding: 10px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      font-size: 13px;
+    .gold-text {
+      background: linear-gradient(135deg, #FFF3B0 0%, #D4AF37 55%, #B8860B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-
-    .lang-group, .theme-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .btn-pill {
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border-gold);
-      background: transparent;
-      color: var(--text-primary);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-pill.active, .btn-pill:hover {
-      background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
-      color: #ffffff;
-      border-color: transparent;
-    }
-
-    .navbar {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 18px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-name {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--gold-main);
-    }
-
-    .brand-tag {
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border-gold);
-      color: var(--gold-main);
-      font-weight: 700;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-size: 14px;
-      font-weight: 500;
-    }
-
-    .nav-links a:hover {
-      color: var(--gold-main);
-    }
-
-    .nav-actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .btn-gold {
-      padding: 10px 18px;
-      border-radius: 12px;
-      border: none;
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold-main), var(--gold-dark));
-      color: #111111;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(234, 179, 8, 0.25);
-      display: inline-block;
-    }
-
-    .btn-outline {
-      padding: 10px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--gold-main);
-      background: transparent;
-      color: var(--gold-main);
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      display: inline-block;
-    }
-
-    .hero {
-      max-width: 1200px;
-      margin: 12px auto 36px;
-      padding: 0 20px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    @media (max-width: 900px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .hero-badge {
-      display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: var(--pill-bg);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-main);
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 {
-      font-size: clamp(30px, 4.5vw, 48px);
-      line-height: 1.2;
-      font-weight: 800;
-      margin-bottom: 14px;
-    }
-
-    .hero h1 span {
-      color: var(--gold-main);
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 15px;
-      margin-bottom: 22px;
-      max-width: 580px;
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      max-width: 560px;
-    }
-
-    .stat-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 14px;
-      padding: 12px 14px;
-    }
-
-    .stat-num {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--gold-main);
-    }
-
-    .stat-lbl {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .vip-card {
-      background: linear-gradient(145deg, #1b1912, #0d0d10 60%, #241d09);
-      border: 1.5px solid var(--gold-main);
-      border-radius: 22px;
-      padding: 26px;
-      color: #f8f7f4;
-      box-shadow: var(--shadow-card);
-      position: relative;
-      overflow: hidden;
-    }
-
-    html[data-theme="light"] .vip-card {
-      background: linear-gradient(145deg, #1f1b10, #121215 65%, #332707);
-      color: #f8f7f4;
-    }
-
-    .vip-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 28px;
-    }
-
-    .vip-brand {
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      color: var(--gold-bright);
-      font-size: 16px;
-    }
-
-    .vip-tier {
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(253, 224, 71, 0.5);
-      color: var(--gold-bright);
-    }
-
-    .vip-chip {
-      width: 44px;
-      height: 32px;
-      border-radius: 7px;
-      background: linear-gradient(135deg, #fde047, #ca8a04);
-      margin-bottom: 18px;
-    }
-
-    .vip-num {
-      font-size: 20px;
-      letter-spacing: 3px;
-      font-weight: 700;
-      margin-bottom: 18px;
-      color: #fef9c3;
-    }
-
-    .vip-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      font-size: 12px;
-      color: #d4d4d8;
-    }
-
-    .section {
-      max-width: 1200px;
-      margin: 0 auto 48px;
-      padding: 0 20px;
-    }
-
-    .section-title {
-      font-size: 24px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .section-sub {
-      color: var(--text-muted);
-      font-size: 14px;
-      margin-bottom: 22px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .card h3 {
-      font-size: 18px;
-      color: var(--gold-main);
-      margin-bottom: 6px;
-    }
-
-    .card p {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .card-link {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gold-main);
-    }
-
-    .footer {
-      border-top: 1px solid var(--border-gold);
-      background: var(--bg-secondary);
-      padding: 24px 20px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-muted);
+    .glass-card {
+      background: rgba(18, 18, 22, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      backdrop-filter: blur(16px);
     }
   </style>
 </head>
-<body>
-  <div class="topbar">
-    <div class="lang-group">
-      <span>🌐</span>
-      <button class="btn-pill active" data-lang="th" onclick="setLang('th')">ไทย</button>
-      <button class="btn-pill" data-lang="en" onclick="setLang('en')">EN</button>
-      <button class="btn-pill" data-lang="vi" onclick="setLang('vi')">Tiếng Việt</button>
-      <button class="btn-pill" data-lang="zh" onclick="setLang('zh')">中文</button>
-    </div>
-    <div class="theme-group">
-      <button class="btn-pill active" id="btn-dark" onclick="setTheme('dark')">🖤 Gold & Black</button>
-      <button class="btn-pill" id="btn-light" onclick="setTheme('light')">🤍 Gold & White</button>
-    </div>
-  </div>
+<body class="min-h-screen flex flex-col justify-between pb-20 sm:pb-8">
 
-  <header class="navbar">
-    <div class="brand-wrap">
-      <span class="brand-name">AI GONG PAY</span>
-      <span class="brand-tag">ELITE</span>
-    </div>
+  <header class="w-full border-b border-yellow-600/20 bg-black/85 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2 flex-wrap">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full gold-gradient flex items-center justify-center text-black font-bold text-lg">G</div>
+        <span class="font-luxury text-lg sm:text-xl font-bold tracking-wider gold-text">AI GONG PAY</span>
+      </a>
 
-    <nav class="nav-links">
-      <a href="ai-concierge.html" data-i18n="nav_ai">ผู้ช่วย AI</a>
-      <a href="esim-numbers.html" data-i18n="nav_esim">eSIM & เบอร์ OTP</a>
-      <a href="vouchers.html" data-i18n="nav_vouchers">บัตรของขวัญ & วอลเล็ต</a>
-      <a href="profile.html" data-i18n="nav_vault">คลังของฉัน</a>
-      <a href="affiliate.html" data-i18n="nav_aff">แนะนำเพื่อน 2 ชั้น</a>
-    </nav>
+      <div class="flex items-center gap-1 bg-white/5 border border-white/10 rounded-xl p-1 text-[11px]">
+        <button onclick="setHomeLang('th')" id="hlang-th" class="px-2 py-1 rounded-lg gold-gradient text-black font-bold">ไทย</button>
+        <button onclick="setHomeLang('en')" id="hlang-en" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">EN</button>
+        <button onclick="setHomeLang('zh')" id="hlang-zh" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">中文</button>
+        <button onclick="setHomeLang('ja')" id="hlang-ja" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">日本語</button>
+        <button onclick="setHomeLang('ko')" id="hlang-ko" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">한국어</button>
+        <button onclick="setHomeLang('hi')" id="hlang-hi" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">हिन्दी</button>
+      </div>
 
-    <div class="nav-actions">
-      <a href="wallet.html" class="btn-outline" data-i18n="btn_wallet">กระเป๋า USDT</a>
-      <a href="auth.html" class="btn-gold" data-i18n="btn_auth">เข้าสู่ระบบ / สมัคร</a>
+      <div class="flex items-center gap-2 text-xs sm:text-sm" id="navAuthArea">
+        <a href="auth.html" id="navLoginBtn" class="px-4 py-2 rounded-xl gold-gradient text-black font-bold">เข้าสู่ระบบ / สมัครฟรี</a>
+      </div>
     </div>
   </header>
 
-  <section class="hero">
-    <div>
-      <span class="hero-badge">AI GONG ECOSYSTEM • USDT LIFESTYLE</span>
-      <h1 data-i18n="hero_title">
-        ใช้จ่ายคริปโตทั่วเอเชีย <span>คล่องตัว พรีเมียม</span> ครบจบในที่เดียว
-      </h1>
-      <p data-i18n="hero_desc">
-        แพลตฟอร์มอัจฉริยะที่รวมผู้ช่วย AI ส่วนตัว ซิมเน็ตต่างประเทศ & เบอร์รับ OTP บัตรของขวัญ/อีวอลเล็ตไทย-เอเชีย และระบบแนะนำเพื่อน 2 ชั้น เอาไว้ในแบรนด์ AI GONG PAY
-      </p>
-      <div class="hero-cta">
-        <a href="vouchers.html" class="btn-gold" data-i18n="cta_start">เริ่มใช้งาน Vouchers & eSIM</a>
-        <a href="affiliate.html" class="btn-outline" data-i18n="cta_aff">รับค่าแนะนำ 2 ชั้น (20% + 10%)</a>
-      </div>
+  <main class="max-w-6xl w-full mx-auto px-4 py-10 space-y-12">
 
-      <div class="stats-row">
-        <div class="stat-box">
-          <div class="stat-num">4 Langs</div>
-          <div class="stat-lbl">TH • EN • VI • ZH</div>
+    <section class="glass-card rounded-3xl p-7 sm:p-12 relative overflow-hidden">
+      <div class="max-w-3xl space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-yellow-500/15 border border-yellow-500/40 text-yellow-300 text-xs font-semibold">
+          <span>★ FOUNDER PRIVILEGE:</span>
+          <span id="founderCounterText">สิทธิ์สมัครฟรีสำหรับ 1,000 คนแรก (กำลังตรวจสอบโควตา...)</span>
         </div>
-        <div class="stat-box">
-          <div class="stat-num">2 Tiers</div>
-          <div class="stat-lbl" data-i18n="stat_tiers">แบ่ง 20% + 10% จากกำไร</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num">190+</div>
-          <div class="stat-lbl" data-i18n="stat_esim">ประเทศที่รองรับ eSIM</div>
-        </div>
-      </div>
-    </div>
 
-    <div class="vip-card">
-      <div class="vip-top">
-        <span class="vip-brand">AI GONG PAY</span>
-        <span class="vip-tier">VIP EDITION</span>
+        <h1 id="heroTitle" class="text-3xl sm:text-5xl font-bold text-white leading-tight">
+          ใช้จ่ายคริปโต <span class="gold-text">USDT / USDC</span><br/>ในชีวิตจริงและการเดินทางทั่วเอเชีย
+        </h1>
+
+        <p id="heroSubtitle" class="text-sm sm:text-base text-gray-300 leading-relaxed">
+          ครบจบในที่เดียว ทั้งเรียกรถ สั่งอาหาร ร้านสะดวกซื้อ เติมน้ำมัน วอเชอร์สตรีมมิ่ง และเน็ตต่างประเทศ eSIM ครอบคลุม 🇹🇭 ไทย • 🇨🇳 จีน • 🇻🇳 เวียดนาม • 🇯🇵 ญี่ปุ่น • 🇰🇷 เกาหลี • 🇮🇳 อินเดีย และทั่วโลก
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="auth.html" id="heroPrimaryBtn" class="px-6 py-3.5 rounded-xl gold-gradient text-black font-bold text-sm shadow-lg shadow-yellow-500/10">
+            สมัครสมาชิกฟรี (1,000 คนแรก)
+          </a>
+          <a href="vouchers.html" class="px-6 py-3.5 rounded-xl bg-white/5 border border-yellow-500/40 text-yellow-300 font-semibold text-sm hover:bg-yellow-500/10">
+            ดูวอเชอร์ &amp; แอปทั้งหมด (39 บริการ)
+          </a>
+          <a href="esim.html" class="px-6 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white font-semibold text-sm hover:border-yellow-500">
+            ✈️ ซื้อเน็ตต่างประเทศ eSIM
+          </a>
+        </div>
       </div>
-      <div class="vip-chip"></div>
-      <div class="vip-num">•••• •••• •••• 8888</div>
-      <div class="vip-foot">
+    </section>
+
+    <section class="space-y-4">
+      <div class="flex items-end justify-between">
         <div>
-          <div style="font-size:10px; opacity:0.75;">MEMBER PASS</div>
-          <div style="font-weight:700;">AI GONG MEMBER</div>
+          <span class="text-xs uppercase tracking-widest text-yellow-400 font-semibold">Global Lifestyle &amp; Dining</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">เลือกบริการตามประเทศและหมวดหมู่</h2>
         </div>
-        <div style="text-align:right;">
-          <div style="font-size:10px; opacity:0.75;" data-i18n="card_status_lbl">STATUS</div>
-          <div style="font-weight:700; color:var(--gold-bright);" data-i18n="card_status_val">เฟส 2 • เร็วๆ นี้</div>
-        </div>
+        <a href="vouchers.html" class="text-xs text-yellow-400 hover:underline">ดูทั้งหมด →</a>
       </div>
-      <p style="margin-top:16px; font-size:12px; color:#d4d4d8;" data-i18n="card_note">
-        ใช้ USDT แลก eSIM, เบอร์ OTP, TrueMoney, Grab, Trip.com, Starbucks ได้ทันที พร้อมเตรียมเปิดเฟสบัตรเต็มรูปแบบ
-      </p>
-      <div style="margin-top:14px;">
-        <a href="wallet.html" class="btn-outline" style="width:100%; text-align:center;" data-i18n="card_btn">
-          ดูรายละเอียดบัตร & ลงชื่อรอเฟส 2
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <a href="vouchers.html?cat=thai" class="glass-card rounded-2xl p-4 hover:border-emerald-400 transition space-y-1.5">
+          <span class="text-2xl">🇹🇭</span>
+          <h3 class="font-bold text-white text-sm sm:text-base">ประเทศไทย</h3>
+          <p class="text-xs text-gray-400">LINE MAN, Grab, 7-Eleven, ปตท., โลตัส, บิ๊กซี, Shopee</p>
+        </a>
+
+        <a href="vouchers.html?cat=china" class="glass-card rounded-2xl p-4 hover:border-sky-400 transition space-y-1.5">
+          <span class="text-2xl">🇨🇳</span>
+          <h3 class="font-bold text-white text-sm sm:text-base">ประเทศจีน</h3>
+          <p class="text-xs text-gray-400">Alipay, WeChat Pay, Didi, Meituan, Taobao, 1688</p>
+        </a>
+
+        <a href="vouchers.html?cat=vietnam" class="glass-card rounded-2xl p-4 hover:border-red-400 transition space-y-1.5">
+          <span class="text-2xl">🇻🇳</span>
+          <h3 class="font-bold text-white text-sm sm:text-base">เวียดนาม</h3>
+          <p class="text-xs text-gray-400">Grab VN, Xanh SM (VinFast), Be, MoMo, ZaloPay</p>
+        </a>
+
+        <a href="vouchers.html?cat=japan" class="glass-card rounded-2xl p-4 hover:border-rose-400 transition space-y-1.5">
+          <span class="text-2xl">🇯🇵</span>
+          <h3 class="font-bold text-white text-sm sm:text-base">ญี่ปุ่น (日本語)</h3>
+          <p class="text-xs text-gray-400">Sukiya, Yoshinoya, Uber Eats JP, GO Taxi</p>
+        </a>
+
+        <a href="vouchers.html?cat=korea" class="glass-card rounded-2xl p-4 hover:border-indigo-400 transition space-y-1.5">
+          <span class="text-2xl">🇰🇷</span>
+          <h3 class="font-bold text-white text-sm sm:text-base">เกาหลีใต้ (한국어)</h3>
+          <p class="text-xs text-gray-400">Baedal Minjok, Kakao T, Olive Young, CU/GS25</p>
+        </a>
+
+        <a href="vouchers.html?cat=india" class="glass-card rounded-2xl p-4 hover:border-orange-400 transition space-y-1.5">
+          <span class="text-2xl">🇮🇳</span>
+          <h3 class="font-bold text-white text-sm sm:text-base">อินเดีย (हिन्दी)</h3>
+          <p class="text-xs text-gray-400">Zomato, Swiggy, Ola Cabs, Uber India, Flipkart</p>
+        </a>
+
+        <a href="vouchers.html?cat=global" class="glass-card rounded-2xl p-4 hover:border-purple-400 transition space-y-1.5">
+          <span class="text-2xl">🌍</span>
+          <h3 class="font-bold text-white text-sm sm:text-base">ช้อปปิ้ง &amp; บันเทิง</h3>
+          <p class="text-xs text-gray-400">Amazon, Netflix, Spotify, YouTube, Apple, Steam</p>
+        </a>
+
+        <a href="esim.html" class="glass-card rounded-2xl p-4 hover:border-amber-400 transition space-y-1.5">
+          <span class="text-2xl">✈️</span>
+          <h3 class="font-bold text-white text-sm sm:text-base">eSIM &amp; ตั๋วเดินทาง</h3>
+          <p class="text-xs text-gray-400">เน็ตต่างประเทศ (จีนไม่ต้องมุด VPN), Trip.com, Agoda</p>
         </a>
       </div>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="glass-card rounded-2xl p-6 space-y-3">
+        <span class="text-xs uppercase tracking-widest text-yellow-400 font-bold">Membership Model</span>
+        <h3 class="text-xl font-bold text-white">สิทธิ์พิเศษสมาชิก Founder &amp; มาตรฐาน</h3>
+        <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
+          <li>• <strong class="text-yellow-300">1,000 คนแรก:</strong> สมัครฟรีและเปิดใช้งานระบบได้ทันทีตลอดชีพ ($0)</li>
+          <li>• <strong class="text-white">สมาชิกคนที่ 1,001 เป็นต้นไป:</strong> ค่าเปิดใช้งานครั้งเดียวตลอดชีพเพียง <strong class="text-yellow-300">$5 USDT / USDC</strong></li>
+          <li>• รองรับการโอนผ่าน <strong class="text-white">EVM (BEP20 / Polygon / Arbitrum / Base)</strong> และ <strong class="text-white">TRON (TRC20)</strong></li>
+        </ul>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 space-y-3">
+        <span class="text-xs uppercase tracking-widest text-emerald-400 font-bold">2-Tier Affiliate Program</span>
+        <h3 class="text-xl font-bold text-white">แนะนำเพื่อนรับค่าคอมมิชชัน 2 ชั้น</h3>
+        <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
+          <li>• <strong class="text-emerald-400">ชั้นที่ 1 (Direct Referral):</strong> รับคอมมิชชันทันที <strong class="text-white">20%</strong></li>
+          <li>• <strong class="text-emerald-400">ชั้นที่ 2 (Sub-Referral):</strong> รับคอมมิชชันต่อเนื่อง <strong class="text-white">10%</strong></li>
+          <li>• รับลิงก์แนะนำส่วนตัวได้ทันทีในหน้า <a href="profile.html" class="text-yellow-300 underline">บัญชีฉัน (Profile)</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="fixed bottom-16 sm:bottom-6 right-4 z-50">
+    <div id="conciergeBox" class="hidden w-80 sm:w-96 glass-card rounded-2xl p-4 mb-3 shadow-2xl border border-yellow-500/40 space-y-3">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2">
+        <div>
+          <p class="text-xs font-bold text-yellow-300">✦ AI GONG CONCIERGE</p>
+          <p class="text-[11px] text-gray-400">ผู้ช่วยแนะนำแอป วอเชอร์ &amp; eSIM ทั่วโลก</p>
+        </div>
+        <button onclick="toggleConcierge()" class="text-gray-400 hover:text-white text-sm">✕</button>
+      </div>
+
+      <div id="conciergeMessages" class="h-52 overflow-y-auto space-y-2 text-xs pr-1">
+        <div class="bg-white/5 rounded-xl p-2.5 text-gray-200">
+          สวัสดีครับ! ผมคือ <strong>AI Concierge</strong> อยากเดินทางไปประเทศไหน หรือต้องการเติมแอปอะไร เลือกหัวข้อด้านล่างหรือพิมพ์ถามได้เลยครับ
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5 text-[11px]">
+        <button onclick="askConcierge('ไปจีนต้องใช้อะไรบ้าง')" class="px-2 py-1 rounded-lg bg-yellow-500/15 text-yellow-300">🇨🇳 เตรียมตัวไปจีน</button>
+        <button onclick="askConcierge('ไปเวียดนามใช้อะไร')" class="px-2 py-1 rounded-lg bg-yellow-500/15 text-yellow-300">🇻🇳 แอปในเวียดนาม</button>
+        <button onclick="askConcierge('วิธีเติมเงินเข้ากระเป๋า')" class="px-2 py-1 rounded-lg bg-yellow-500/15 text-yellow-300">💳 วิธีฝาก USDT</button>
+        <button onclick="askConcierge('ค่าคอมมิชชันแนะนำเพื่อน')" class="px-2 py-1 rounded-lg bg-yellow-500/15 text-yellow-300">🎁 ค่าคอม 2 ชั้น</button>
+      </div>
+
+      <form onsubmit="submitConcierge(event)" class="flex gap-1.5">
+        <input type="text" id="conciergeInput" placeholder="พิมพ์คำถามที่นี่..." class="flex-1 px-3 py-2 rounded-xl bg-black border border-white/15 text-xs text-white" />
+        <button type="submit" class="px-3 py-2 rounded-xl gold-gradient text-black font-bold text-xs">ส่ง</button>
+      </form>
     </div>
-  </section>
 
-  <section class="section">
-    <h2 class="section-title" data-i18n="sec_title">บริการหลักภายใน AI GONG PAY</h2>
-    <p class="section-sub" data-i18n="sec_sub">เลือกใช้งานได้ครบทุกหมวดในบัญชีเดียว รองรับการเติมเงิน USDT</p>
+    <button onclick="toggleConcierge()" class="ml-auto flex items-center gap-2 px-4 py-3 rounded-full gold-gradient text-black font-bold text-xs shadow-lg">
+      <span>✦ AI Concierge</span>
+    </button>
+  </div>
 
-    <div class="grid-4">
-      <div class="card">
-        <div>
-          <h3 data-i18n="c1_title">AI Concierge</h3>
-          <p data-i18n="c1_desc">ผู้ช่วยส่วนตัว 4 ภาษา แนะนำการใช้จ่ายในไทย/เอเชีย คำนวณความคุ้มค่า และช่วยวางแผนเดินทาง</p>
-        </div>
-        <a href="ai-concierge.html" class="card-link" data-i18n="c_go">เข้าใช้งาน →</a>
-      </div>
-
-      <div class="card">
-        <div>
-          <h3 data-i18n="c2_title">eSIM & Virtual OTP</h3>
-          <p data-i18n="c2_desc">ซิมเน็ตเดินทาง 190+ ประเทศ และเบอร์มือถือเสมือนรับรหัส OTP ชำระด้วย USDT ได้ทันที</p>
-        </div>
-        <a href="esim-numbers.html" class="card-link" data-i18n="c_go">เข้าใช้งาน →</a>
-      </div>
-
-      <div class="card">
-        <div>
-          <h3 data-i18n="c3_title">TH & Asia Vouchers</h3>
-          <p data-i18n="c3_desc">แลก USDT เป็น TrueMoney, ShopeePay, Grab, Trip.com, Agoda, Starbucks, Lazada, เติมเน็ต และเกม</p>
-        </div>
-        <a href="vouchers.html" class="card-link" data-i18n="c_go">เข้าใช้งาน →</a>
-      </div>
-
-      <div class="card">
-        <div>
-          <h3 data-i18n="c4_title">2-Tier Partner</h3>
-          <p data-i18n="c4_desc">รับส่วนแบ่ง 20% (ชั้น 1) และ 10% (ชั้น 2) จากกำไรสุทธิของทุกคำสั่งซื้ออย่างโปร่งใสและยั่งยืน</p>
-        </div>
-        <a href="affiliate.html" class="card-link" data-i18n="c_go">เข้าใช้งาน →</a>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <p>AI GONG PAY • 4 Languages (TH / EN / VI / ZH) • Gold & Black / Gold & White</p>
-  </footer>
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 bg-black/95 border-t border-yellow-600/25 grid grid-cols-4 py-2 text-[11px] text-center z-40">
+    <a href="index.html" class="text-yellow-400 font-bold">หน้าหลัก</a>
+    <a href="vouchers.html" class="text-gray-400">บริการทั้งหมด</a>
+    <a href="esim.html" class="text-gray-400">eSIM</a>
+    <a href="wallet.html" class="text-gray-400">กระเป๋าเงิน</a>
+  </nav>
 
   <script>
-    const i18n = {
+    const HOME_I18N = {
       th: {
-        nav_ai: "ผู้ช่วย AI",
-        nav_esim: "eSIM & เบอร์ OTP",
-        nav_vouchers: "บัตรของขวัญ & วอลเล็ต",
-        nav_vault: "คลังของฉัน",
-        nav_aff: "แนะนำเพื่อน 2 ชั้น",
-        btn_wallet: "กระเป๋า USDT",
-        btn_auth: "เข้าสู่ระบบ / สมัคร",
-        hero_title: 'ใช้จ่ายคริปโตทั่วเอเชีย <span>คล่องตัว พรีเมียม</span> ครบจบในที่เดียว',
-        hero_desc: "แพลตฟอร์มอัจฉริยะที่รวมผู้ช่วย AI ส่วนตัว ซิมเน็ตต่างประเทศ & เบอร์รับ OTP บัตรของขวัญ/อีวอลเล็ตไทย-เอเชีย และระบบแนะนำเพื่อน 2 ชั้น เอาไว้ในแบรนด์ AI GONG PAY",
-        cta_start: "เริ่มใช้งาน Vouchers & eSIM",
-        cta_aff: "รับค่าแนะนำ 2 ชั้น (20% + 10%)",
-        stat_tiers: "แบ่ง 20% + 10% จากกำไร",
-        stat_esim: "ประเทศที่รองรับ eSIM",
-        card_status_lbl: "สถานะ",
-        card_status_val: "เฟส 2 • เร็วๆ นี้",
-        card_note: "ใช้ USDT แลก eSIM, เบอร์ OTP, TrueMoney, Grab, Trip.com, Starbucks ได้ทันที พร้อมเตรียมเปิดเฟสบัตรเต็มรูปแบบ",
-        card_btn: "ดูรายละเอียดบัตร & ลงชื่อรอเฟส 2",
-        sec_title: "บริการหลักภายใน AI GONG PAY",
-        sec_sub: "เลือกใช้งานได้ครบทุกหมวดในบัญชีเดียว รองรับการเติมเงิน USDT",
-        c1_title: "AI Concierge",
-        c1_desc: "ผู้ช่วยส่วนตัว 4 ภาษา แนะนำการใช้จ่ายในไทย/เอเชีย คำนวณความคุ้มค่า และช่วยวางแผนเดินทาง",
-        c2_title: "eSIM & Virtual OTP",
-        c2_desc: "ซิมเน็ตเดินทาง 190+ ประเทศ และเบอร์มือถือเสมือนรับรหัส OTP ชำระด้วย USDT ได้ทันที",
-        c3_title: "TH & Asia Vouchers",
-        c3_desc: "แลก USDT เป็น TrueMoney, ShopeePay, Grab, Trip.com, Agoda, Starbucks, Lazada, เติมเน็ต และเกม",
-        c4_title: "2-Tier Partner",
-        c4_desc: "รับส่วนแบ่ง 20% (ชั้น 1) และ 10% (ชั้น 2) จากกำไรสุทธิของทุกคำสั่งซื้ออย่างโปร่งใสและยั่งยืน",
-        c_go: "เข้าใช้งาน →"
+        heroTitle: 'ใช้จ่ายคริปโต <span class="gold-text">USDT / USDC</span><br/>ในชีวิตจริงและการเดินทางทั่วเอเชีย',
+        heroSubtitle: 'ครบจบในที่เดียว ทั้งเรียกรถ สั่งอาหาร ร้านสะดวกซื้อ เติมน้ำมัน วอเชอร์สตรีมมิ่ง และเน็ตต่างประเทศ eSIM ครอบคลุม 🇹🇭 ไทย • 🇨🇳 จีน • 🇻🇳 เวียดนาม • 🇯🇵 ญี่ปุ่น • 🇰🇷 เกาหลี • 🇮🇳 อินเดีย และทั่วโลก',
+        loginBtn: 'เข้าสู่ระบบ / สมัครฟรี'
       },
       en: {
-        nav_ai: "AI Concierge",
-        nav_esim: "eSIM & OTP",
-        nav_vouchers: "Vouchers & Wallets",
-        nav_vault: "My Vault",
-        nav_aff: "2-Tier Partner",
-        btn_wallet: "USDT Wallet",
-        btn_auth: "Sign In / Register",
-        hero_title: 'Asia Crypto Lifestyle, <span>Seamless & Refined</span> in One Hub',
-        hero_desc: "An all-in-one utility hub combining AI Concierge, global eSIM & virtual OTP numbers, TH/Asia vouchers & e-wallets, and a 2-tier profit-share partner program.",
-        cta_start: "Explore Vouchers & eSIM",
-        cta_aff: "2-Tier Rewards (20% + 10%)",
-        stat_tiers: "20% + 10% Net Profit Share",
-        stat_esim: "Countries with eSIM",
-        card_status_lbl: "STATUS",
-        card_status_val: "Phase 2 • Coming Soon",
-        card_note: "Redeem USDT for eSIM, OTP numbers, TrueMoney, Grab, Trip.com, and Starbucks right away while card utilities expand.",
-        card_btn: "View Card Details & Phase 2 Waitlist",
-        sec_title: "Core Utilities Inside AI GONG PAY",
-        sec_sub: "Access every service under one account funded with USDT",
-        c1_title: "AI Concierge",
-        c1_desc: "4-language assistant for Asia spending tips, value calculations, and travel planning.",
-        c2_title: "eSIM & Virtual OTP",
-        c2_desc: "Travel data eSIMs across 190+ countries and virtual OTP numbers paid with USDT.",
-        c3_title: "TH & Asia Vouchers",
-        c3_desc: "Redeem USDT for TrueMoney, ShopeePay, Grab, Trip.com, Agoda, Starbucks, Lazada, data & games.",
-        c4_title: "2-Tier Partner",
-        c4_desc: "Earn 20% (Tier 1) and 10% (Tier 2) from net order profits transparently.",
-        c_go: "Open →"
-      },
-      vi: {
-        nav_ai: "Trợ lý AI",
-        nav_esim: "eSIM & OTP",
-        nav_vouchers: "Voucher & Ví",
-        nav_vault: "Kho của tôi",
-        nav_aff: "Hoa hồng 2 tầng",
-        btn_wallet: "Ví USDT",
-        btn_auth: "Đăng nhập / Đăng ký",
-        hero_title: 'Chi Tiêu Crypto Châu Á, <span>Mượt Mà & Đẳng Cấp</span> Tại Một Điểm',
-        hero_desc: "Nền tảng tích hợp Trợ lý AI, eSIM quốc tế & số nhận OTP, Voucher/ví điện tử Thái Lan - châu Á và liên kết 2 tầng trong AI GONG PAY.",
-        cta_start: "Dùng Voucher & eSIM",
-        cta_aff: "Hoa hồng 2 tầng (20% + 10%)",
-        stat_tiers: "Chia 20% + 10% lợi nhuận ròng",
-        stat_esim: "Quốc gia hỗ trợ eSIM",
-        card_status_lbl: "TRẠNG THÁI",
-        card_status_val: "Giai đoạn 2 • Sắp ra mắt",
-        card_note: "Đổi USDT lấy eSIM, số OTP, TrueMoney, Grab, Trip.com, Starbucks ngay hôm nay và đón chờ mở rộng thẻ.",
-        card_btn: "Chi tiết thẻ & Danh sách Giai đoạn 2",
-        sec_title: "Dịch Vụ Chính Trên AI GONG PAY",
-        sec_sub: "Sử dụng đầy đủ tiện ích trong một tài khoản nạp USDT",
-        c1_title: "AI Concierge",
-        c1_desc: "Trợ lý 4 ngôn ngữ hỗ trợ chi tiêu châu Á, tính toán giá trị và lập kế hoạch.",
-        c2_title: "eSIM & Virtual OTP",
-        c2_desc: "eSIM du lịch 190+ quốc gia và số ảo nhận OTP thanh toán bằng USDT.",
-        c3_title: "TH & Asia Vouchers",
-        c3_desc: "Đổi USDT lấy TrueMoney, ShopeePay, Grab, Trip.com, Agoda, Starbucks, Lazada, Data & Game.",
-        c4_title: "2-Tier Partner",
-        c4_desc: "Nhận 20% (Tầng 1) và 10% (Tầng 2) từ lợi nhuận ròng mỗi đơn hàng.",
-        c_go: "Mở ngay →"
+        heroTitle: 'Spend <span class="gold-text">USDT / USDC</span><br/>Across Daily Life &amp; Asian Travel',
+        heroSubtitle: 'Rides, food delivery, convenience stores, fuel, streaming vouchers, and instant Travel eSIM across Thailand, China, Vietnam, Japan, Korea, India &amp; Global.',
+        loginBtn: 'Sign In / Join Free'
       },
       zh: {
-        nav_ai: "AI 助手",
-        nav_esim: "eSIM 与 OTP",
-        nav_vouchers: "礼品卡与钱包",
-        nav_vault: "我的保险箱",
-        nav_aff: "二级推广",
-        btn_wallet: "USDT 钱包",
-        btn_auth: "登录 / 注册",
-        hero_title: '畅享亚洲加密生活，<span>便捷进阶</span> 尽在一站',
-        hero_desc: "集多语种 AI 助手、全球 eSIM 与接码虚拟号、泰亚礼品卡/电子钱包及二级推广分润于一体的 AI GONG PAY 平台。",
-        cta_start: "体验礼品卡与 eSIM",
-        cta_aff: "二级推广返佣 (20% + 10%)",
-        stat_tiers: "净利润 20% + 10% 分润",
-        stat_esim: "支持 eSIM 国家/地区",
-        card_status_lbl: "状态",
-        card_status_val: "第二阶段 • 即将推出",
-        card_note: "支持使用 USDT 兑换 eSIM、接码号、TrueMoney、Grab、Trip.com 与星巴克，并筹备拓展卡类服务。",
-        card_btn: "查看卡详情与第二阶段预约",
-        sec_title: "AI GONG PAY 核心服务",
-        sec_sub: "单一账户畅享全品类数字权益，支持 USDT 充值",
-        c1_title: "AI Concierge",
-        c1_desc: "四语种智能助手，提供亚洲消费指引、划算计算与出行建议。",
-        c2_title: "eSIM & Virtual OTP",
-        c2_desc: "覆盖 190+ 国家/地区的出行 eSIM 与接码虚拟号，USDT 即时开通。",
-        c3_title: "TH & Asia Vouchers",
-        c3_desc: "使用 USDT 兑换 TrueMoney、ShopeePay、Grab、Trip.com、Agoda、星巴克、Lazada、流量与游戏。",
-        c4_title: "2-Tier Partner",
-        c4_desc: "按订单净利润自动分配 20%（一级）与 10%（二级）推广奖励。",
-        c_go: "立即前往 →"
+        heroTitle: '使用 <span class="gold-text">USDT / USDC</span><br/>畅享亚洲出行与全球生活服务',
+        heroSubtitle: '涵盖打车、外卖、便利店、加油、流媒体礼券及免翻墙国际 eSIM，支持泰国、中国、越南、日本、韩国、印度及全球。',
+        loginBtn: '登录 / 免费注册'
+      },
+      ja: {
+        heroTitle: '<span class="gold-text">USDT / USDC</span> を<br/>アジア旅行と毎日の支払いに',
+        heroSubtitle: '配車・フードデリバリー・コンビニ・外食バウチャー・海外eSIMまで、タイ・中国・ベトナム・日本・韓国・インドに対応。',
+        loginBtn: 'ログイン / 無料登録'
+      },
+      ko: {
+        heroTitle: '<span class="gold-text">USDT / USDC</span> 로<br/>아시아 여행과 일상을 한 번에',
+        heroSubtitle: '택시 호출, 배달 앱, 편의점, 바우처, 해외 여행용 eSIM까지 태국·중국·베트남·일본·한국·인도 완벽 지원.',
+        loginBtn: '로그인 / 무료가입'
+      },
+      hi: {
+        heroTitle: '<span class="gold-text">USDT / USDC</span> का उपयोग करें<br/>एशिया यात्रा और रोज़मर्रा की सेवाओं में',
+        heroSubtitle: 'राइड, फूड डिलीवरी, शॉपिंग वाउचर और ट्रैवल eSIM — थाईलैंड, चीन, वियतनाम, जापान, कोरिया और भारत में उपलब्ध।',
+        loginBtn: 'लॉगिन / निःशुल्क जुड़ें'
       }
     };
 
-    function setLang(lang) {
-      localStorage.setItem("aigong_lang", lang);
-      document.documentElement.lang = lang;
-      document.querySelectorAll("[data-lang]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
+    function setHomeLang(lang) {
+      ['th', 'en', 'zh', 'ja', 'ko', 'hi'].forEach((l) => {
+        const b = document.getElementById('hlang-' + l);
+        if (!b) return;
+        b.className = l === lang
+          ? 'px-2 py-1 rounded-lg gold-gradient text-black font-bold'
+          : 'px-2 py-1 rounded-lg text-gray-300 hover:text-white';
       });
-      const dict = i18n[lang] || i18n.th;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.dataset.i18n;
-        if (dict[key] !== undefined) {
-          el.innerHTML = dict[key];
+      const d = HOME_I18N[lang] || HOME_I18N.th;
+      document.getElementById('heroTitle').innerHTML = d.heroTitle;
+      document.getElementById('heroSubtitle').textContent = d.heroSubtitle;
+      const loginBtn = document.getElementById('navLoginBtn');
+      if (loginBtn) loginBtn.textContent = d.loginBtn;
+    }
+
+    function toggleConcierge() {
+      document.getElementById('conciergeBox').classList.toggle('hidden');
+    }
+
+    function askConcierge(question) {
+      const box = document.getElementById('conciergeMessages');
+      box.innerHTML += `<div class="bg-yellow-500/20 text-yellow-200 rounded-xl p-2.5 ml-6">${question}</div>`;
+
+      let reply = 'สามารถดูบริการทั้งหมดได้ที่หน้า "วอเชอร์ & แอปทั้งหมด" หรือหน้า "eSIM" ได้เลยครับ';
+      if (question.includes('จีน')) {
+        reply = 'สำหรับเดินทางไปจีน แนะนำ 3 อย่างครับ: 1) ซื้อ <strong>China + HK eSIM</strong> (เล่น LINE/Google ได้ไม่ต้องเปิด VPN) 2) เติมยอด <strong>Alipay / WeChat Pay</strong> 3) ใช้ <strong>Didi</strong> เรียกรถ และ <strong>Trip.com</strong> จองรถไฟความเร็วสูงครับ';
+      } else if (question.includes('เวียดนาม')) {
+        reply = 'ในเวียดนาม แนะนำ <strong>Vietnam 5G eSIM</strong>, เรียกรถไฟฟ้า <strong>Xanh SM (VinFast)</strong> หรือ <strong>Grab Vietnam</strong> และเติมเงิน <strong>MoMo / ZaloPay</strong> สำหรับสแกนจ่ายร้านค้าครับ';
+      } else if (question.includes('ฝาก') || question.includes('เติมเงิน')) {
+        reply = 'ไปที่หน้า <strong>กระเป๋าเงิน (Wallet)</strong> คัดลอกเลขกระเป๋า EVM (BEP20/Polygon/Arbitrum/Base) หรือ TRON (TRC20) โอน USDT/USDC แล้วกรอกเลข TxID เพื่อยืนยันได้เลยครับ';
+      } else if (question.includes('คอม')) {
+        reply = 'สมาชิกทุกท่านรับลิงก์แนะนำส่วนตัวในหน้า <strong>บัญชีฉัน (Profile)</strong> รับค่าคอมมิชชัน <strong>20% ชั้นที่ 1</strong> และ <strong>10% ชั้นที่ 2</strong> ครับ';
+      }
+
+      box.innerHTML += `<div class="bg-white/5 text-gray-200 rounded-xl p-2.5 mr-4">${reply}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function submitConcierge(e) {
+      e.preventDefault();
+      const input = document.getElementById('conciergeInput');
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = '';
+      askConcierge(q);
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const sb = getSupabase();
+      const { count } = await sb.from('profiles').select('*', { count: 'exact', head: true });
+      const used = Number(count || 0);
+      const remain = Math.max(0, 1000 - used);
+      document.getElementById('founderCounterText').textContent =
+        remain > 0
+          ? `เหลือสิทธิ์สมัครฟรีอีก ${remain.toLocaleString()} ที่นั่ง จาก 1,000 คนแรก!`
+          : 'สิทธิ์ Founder 1,000 คนแรกเต็มแล้ว (ค่าเปิดใช้งาน $5 ตลอดชีพ)';
+
+      const sessionData = await getCurrentUserProfile();
+      if (sessionData?.user) {
+        const isAdmin = (sessionData.user.email || '').toLowerCase() === 'kimhyujin@hotmail.com';
+        document.getElementById('navAuthArea').innerHTML = `
+          ${isAdmin ? '<a href="admin.html" class="px-3 py-1.5 rounded-lg bg-red-500/20 border border-red-500/40 text-red-300 font-bold">Admin</a>' : ''}
+          <a href="wallet.html" class="px-3 py-1.5 rounded-lg bg-yellow-500/15 border border-yellow-500/40 text-yellow-300 font-semibold">กระเป๋าเงิน</a>
+          <a href="profile.html" class="px-3 py-1.5 rounded-lg gold-gradient text-black font-bold">บัญชีฉัน</a>
+        `;
+        const heroBtn = document.getElementById('heroPrimaryBtn');
+        if (heroBtn) {
+          heroBtn.href = 'profile.html';
+          heroBtn.textContent = 'ไปยังบัญชีของฉัน & ลิงก์แนะนำ';
         }
-      });
-    }
-
-    function setTheme(theme) {
-      localStorage.setItem("aigong_theme", theme);
-      document.documentElement.setAttribute("data-theme", theme);
-      document.getElementById("btn-dark").classList.toggle("active", theme === "dark");
-      document.getElementById("btn-light").classList.toggle("active", theme === "light");
-    }
-
-    setTheme(localStorage.getItem("aigong_theme") || "dark");
-    setLang(localStorage.getItem("aigong_lang") || "th");
+      }
+    });
   </script>
 </body>
 </html>
