@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI GONG PAY — กระเป๋าเงิน &amp; ฝากคริปโต (USDT / USDC)</title>
+  <title>AI GONG PAY — Global Vouchers &amp; Essential Apps</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
     body {
-      font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Prompt', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
       background-color: #070709;
       color: #F5F5F7;
     }
@@ -25,7 +25,7 @@
     }
     .glass-card {
       background: rgba(18, 18, 22, 0.88);
-      border: 1px solid rgba(212, 175, 55, 0.24);
+      border: 1px solid rgba(212, 175, 55, 0.22);
       backdrop-filter: blur(16px);
     }
   </style>
@@ -34,275 +34,946 @@
 
   <!-- Navbar -->
   <header class="w-full border-b border-yellow-600/20 bg-black/80 backdrop-blur-md sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
-      <a href="index.html" class="flex items-center gap-2.5">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2 flex-wrap">
+      <a href="index.html" class="flex items-center gap-2">
         <div class="w-9 h-9 rounded-full gold-gradient flex items-center justify-center text-black font-bold text-lg">G</div>
-        <span class="font-luxury text-lg sm:text-xl font-bold tracking-wider gold-text">AI GONG PAY</span>
+        <span class="font-luxury text-base sm:text-xl font-bold tracking-wider gold-text">AI GONG PAY</span>
       </a>
-      <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm">
-        <a href="vouchers.html" class="px-3 py-1.5 rounded-lg border border-white/15 text-gray-300 hover:border-yellow-500">
-          บริการไทย/จีน/สากล
+
+      <!-- Language Switcher -->
+      <div class="flex items-center gap-1 bg-white/5 border border-white/10 rounded-xl p-1 text-[11px]">
+        <button onclick="setLang('th')" id="lang-th" class="px-2 py-1 rounded-lg gold-gradient text-black font-bold">ไทย</button>
+        <button onclick="setLang('en')" id="lang-en" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">EN</button>
+        <button onclick="setLang('zh')" id="lang-zh" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">中文</button>
+        <button onclick="setLang('ja')" id="lang-ja" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">日本語</button>
+        <button onclick="setLang('ko')" id="lang-ko" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">한국어</button>
+        <button onclick="setLang('hi')" id="lang-hi" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">हिन्दी</button>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs sm:text-sm">
+        <a href="wallet.html" class="px-3 py-1.5 rounded-lg bg-yellow-500/15 border border-yellow-500/40 text-yellow-300 font-semibold">
+          <span data-i18n="walletLabel">กระเป๋า</span>: <span id="navBalance">$0.00</span>
         </a>
-        <a href="profile.html" class="px-3 py-1.5 rounded-lg border border-white/15 text-gray-300 hover:border-yellow-500">
+        <a href="profile.html" data-i18n="profileBtn" class="px-3 py-1.5 rounded-lg border border-white/15 text-gray-300 hover:border-yellow-500">
           บัญชีฉัน
         </a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-5xl w-full mx-auto px-4 py-8 space-y-6">
+  <main class="max-w-6xl w-full mx-auto px-4 py-8 space-y-6">
 
-    <!-- Balance Overview -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <div class="glass-card rounded-2xl p-6">
-        <p class="text-xs uppercase tracking-widest text-yellow-400 font-semibold">Available Wallet Balance</p>
-        <p id="mainBalance" class="text-3xl sm:text-4xl font-bold text-white mt-2">$0.00 <span class="text-base text-yellow-400">USDT</span></p>
-        <p class="text-xs text-gray-400 mt-2">ใช้ชำระค่าบริการ วอเชอร์ แอปไทย จีน เวียดนาม ญี่ปุ่น เกาหลี อินเดีย ได้ทันที</p>
-      </div>
-
-      <div class="glass-card rounded-2xl p-6">
-        <p class="text-xs uppercase tracking-widest text-emerald-400 font-semibold">2-Tier Affiliate Commission</p>
-        <p id="mainCommission" class="text-3xl sm:text-4xl font-bold text-emerald-400 mt-2">$0.00 <span class="text-base text-gray-300">USDT</span></p>
-        <p class="text-xs text-gray-400 mt-2">รับค่าคอมมิชชัน <span class="text-yellow-300 font-semibold">20% (ชั้นที่ 1)</span> และ <span class="text-yellow-300 font-semibold">10% (ชั้นที่ 2)</span></p>
-      </div>
-    </div>
-
-    <!-- Receiving Wallets Box -->
-    <div class="glass-card rounded-2xl p-6 space-y-4">
+    <!-- Header & Search -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
       <div>
-        <span class="text-xs uppercase tracking-widest text-yellow-400 font-bold">Official Aigongpay Receiving Addresses</span>
-        <h2 class="text-lg sm:text-xl font-bold text-white mt-1">เลขกระเป๋าสำหรับฝากเงินเข้าสู่ระบบ</h2>
-        <p class="text-xs text-gray-400 mt-0.5">กรุณาเลือกเครือข่ายให้ตรงกับเหรียญที่ส่ง และตรวจสอบเลขกระเป๋าทุกครั้งก่อนโอนครับ</p>
+        <span class="text-xs uppercase tracking-widest text-yellow-400 font-semibold">TH • CN • VN • JP • KR • IN • GLOBAL</span>
+        <h1 id="pageTitle" class="text-2xl sm:text-3xl font-bold text-white mt-1">ศูนย์รวมวอเชอร์ ร้านอาหาร &amp; แอปจำเป็นทั่วโลก</h1>
+        <p id="pageSubtitle" class="text-xs sm:text-sm text-gray-400 mt-1">ไทย • จีน • เวียดนาม • ญี่ปุ่น • เกาหลี • อินเดีย • สากล — ชำระได้ด้วย USDT / USDC</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-        <div class="bg-black/75 border border-yellow-500/30 rounded-xl p-4 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-yellow-300 font-bold text-sm">EVM (BEP20 / Polygon / Arbitrum / Base)</span>
-            <span class="px-2 py-0.5 rounded bg-yellow-500/15 text-yellow-300 text-[11px]">USDT &amp; USDC</span>
-          </div>
-          <p class="text-gray-400">ค่าธรรมเนียมถูกมากและยืนยันไว เหมาะสำหรับโอนเติมเงินทั่วไป</p>
-          <div class="flex items-center justify-between gap-2 bg-black p-2.5 rounded-lg border border-white/15">
-            <code id="walletEvmCode" class="text-[11px] text-white break-all">0x3f1bC086A70c2F652b978aa94F883580D94Bc711</code>
-            <button type="button" onclick="copyAddr('walletEvmCode')" class="px-3 py-1.5 rounded-lg gold-gradient text-black font-bold shrink-0">คัดลอก</button>
-          </div>
-        </div>
-
-        <div class="bg-black/75 border border-emerald-500/30 rounded-xl p-4 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-emerald-300 font-bold text-sm">TRON (TRC20)</span>
-            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[11px]">USDT (TRC20)</span>
-          </div>
-          <p class="text-gray-400">รองรับเหรียญ USDT บนเครือข่าย TRON (TRC20)</p>
-          <div class="flex items-center justify-between gap-2 bg-black p-2.5 rounded-lg border border-white/15">
-            <code id="walletTronCode" class="text-[11px] text-white break-all">TFitpPdAK6NpCiQXheZxRAZAzyKjxnDVtz</code>
-            <button type="button" onclick="copyAddr('walletTronCode')" class="px-3 py-1.5 rounded-lg bg-emerald-400 text-black font-bold shrink-0">คัดลอก</button>
-          </div>
-        </div>
+      <div class="w-full md:w-80">
+        <input type="text" id="searchInput" oninput="renderServices()" placeholder="🔍 ค้นหา เช่น Grab, 7-Eleven, Alipay, Sukiya, Kakao..."
+          class="w-full px-4 py-2.5 rounded-xl bg-black/80 border border-yellow-500/30 text-xs sm:text-sm text-white focus:outline-none focus:border-yellow-400" />
       </div>
     </div>
 
-    <!-- Deposit Form -->
-    <div class="glass-card rounded-2xl p-6 space-y-4">
-      <h2 class="text-lg font-bold text-white">แจ้งฝากเงิน (ส่งหลักฐาน TxID หลังโอนสำเร็จ)</h2>
+    <!-- Filter Tabs -->
+    <div class="flex flex-wrap gap-2">
+      <button onclick="filterCategory('all')" id="btn-all" class="px-3 py-2 rounded-xl text-xs font-bold gold-gradient text-black">ทั้งหมด (39)</button>
+      <button onclick="filterCategory('thai')" id="btn-thai" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-gray-300 hover:border-emerald-400">🇹🇭 ไทย</button>
+      <button onclick="filterCategory('china')" id="btn-china" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-gray-300 hover:border-sky-400">🇨🇳 จีน</button>
+      <button onclick="filterCategory('vietnam')" id="btn-vietnam" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-gray-300 hover:border-red-400">🇻🇳 เวียดนาม</button>
+      <button onclick="filterCategory('japan')" id="btn-japan" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-gray-300 hover:border-rose-400">🇯🇵 ญี่ปุ่น</button>
+      <button onclick="filterCategory('korea')" id="btn-korea" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-gray-300 hover:border-indigo-400">🇰🇷 เกาหลี</button>
+      <button onclick="filterCategory('india')" id="btn-india" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-gray-300 hover:border-orange-400">🇮🇳 อินเดีย</button>
+      <button onclick="filterCategory('global')" id="btn-global" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-gray-300 hover:border-purple-400">🌍 สากล/บันเทิง</button>
+      <button onclick="filterCategory('travel')" id="btn-travel" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-gray-300 hover:border-amber-400">✈️ ตั๋ว/โรงแรม/eSIM</button>
+    </div>
 
-      <div id="depositAlert" class="hidden p-3.5 rounded-xl text-sm"></div>
+    <!-- Services Grid -->
+    <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-      <form id="depositForm" class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+  </main>
+
+  <!-- Order Modal -->
+  <div id="orderModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-md glass-card rounded-2xl p-6 space-y-4 relative">
+      <button onclick="closeOrderModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-lg">✕</button>
+      <div>
+        <span id="modalRegionBadge" class="text-[11px] px-2.5 py-0.5 rounded-full font-bold bg-yellow-500/20 text-yellow-300">CATEGORY</span>
+        <h3 id="modalServiceTitle" class="text-xl font-bold text-white mt-2">ชื่อบริการ</h3>
+        <p id="modalServiceDesc" class="text-xs text-gray-400 mt-0.5">รายละเอียด</p>
+      </div>
+
+      <form id="orderForm" class="space-y-3.5">
         <div>
-          <label class="block text-xs text-gray-400 mb-1.5">จำนวนเงิน (USDT / USDC)</label>
-          <input type="number" id="depAmount" required min="1" step="0.01" placeholder="เช่น 20.00"
-            class="w-full px-4 py-3 rounded-xl bg-black/80 border border-white/15 text-sm text-white focus:outline-none focus:border-yellow-500" />
+          <label id="pkgLabel" class="block text-xs text-gray-400 mb-1">เลือกแพ็กเกจ (USDT)</label>
+          <select id="packageSelect" onchange="updateTotalPrice()" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white"></select>
         </div>
 
         <div>
-          <label class="block text-xs text-gray-400 mb-1.5">เครือข่ายที่โอน (Network)</label>
-          <select id="depNetwork" class="w-full px-4 py-3 rounded-xl bg-black/80 border border-white/15 text-sm text-white focus:outline-none focus:border-yellow-500">
-            <option value="BEP20 (BNB Chain)">BEP20 (BNB Smart Chain)</option>
-            <option value="Polygon">Polygon</option>
-            <option value="Arbitrum">Arbitrum One</option>
-            <option value="Base">Base</option>
-            <option value="TRC20 (TRON)">TRC20 (TRON)</option>
+          <label id="targetLabel" class="block text-xs text-gray-400 mb-1">เบอร์โทร / บัญชีรับโค้ดหรือเติมเงิน</label>
+          <input type="text" id="targetAccount" required placeholder="กรอกเบอร์โทร อีเมล หรือ ID บัญชี"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+        </div>
+
+        <div>
+          <label id="payMethodLabel" class="block text-xs text-gray-400 mb-1">วิธีชำระเงิน</label>
+          <select id="payMethod" onchange="toggleTxInput()" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white">
+            <option value="wallet">หักจากยอดคงเหลือในกระเป๋า AI GONG PAY</option>
+            <option value="direct_evm">โอนตรงผ่าน EVM (BEP20 / Polygon / Arbitrum / Base)</option>
+            <option value="direct_tron">โอนตรงผ่าน TRON (TRC20)</option>
           </select>
         </div>
 
-        <div>
-          <label class="block text-xs text-gray-400 mb-1.5">เลขธุรกรรม (TxID / Hash)</label>
-          <input type="text" id="depTxHash" required placeholder="วางรหัส TxID ธุรกรรม"
-            class="w-full px-4 py-3 rounded-xl bg-black/80 border border-white/15 text-sm text-white focus:outline-none focus:border-yellow-500" />
+        <div id="directWalletBox" class="hidden bg-black/80 border border-yellow-500/30 rounded-xl p-3 text-xs space-y-1.5">
+          <p id="directWalletLabel" class="text-yellow-300 font-semibold">เลขกระเป๋าสำหรับโอนตรง:</p>
+          <div class="flex items-center justify-between gap-2 bg-black p-2 rounded-lg border border-white/10">
+            <code id="directWalletAddr" class="text-[11px] text-gray-200 truncate"></code>
+            <button type="button" onclick="copyDirectAddr()" class="px-2 py-1 rounded bg-yellow-500/20 text-yellow-300 font-semibold">คัดลอก</button>
+          </div>
+          <input type="text" id="orderTxHash" placeholder="วางรหัส TxID หลังโอนสำเร็จ"
+            class="w-full px-3 py-2 rounded-lg bg-black border border-white/15 text-xs text-white mt-1.5" />
         </div>
 
-        <div class="sm:col-span-3">
-          <button type="submit" id="depSubmitBtn" class="w-full py-3.5 rounded-xl gold-gradient text-black font-bold text-sm">
-            ยืนยันแจ้งฝากเงินเข้ากระเป๋า
-          </button>
+        <div class="flex items-center justify-between pt-2 border-t border-white/10">
+          <span id="netTotalLabel" class="text-xs text-gray-400">ยอดชำระสุทธิ</span>
+          <span id="totalPayText" class="text-xl font-bold text-yellow-400">$0.00 USDT</span>
         </div>
+
+        <button type="submit" id="confirmOrderBtn" class="w-full py-3 rounded-xl gold-gradient text-black font-bold text-sm">
+          ยืนยันสั่งซื้อบริการ
+        </button>
       </form>
     </div>
-
-    <!-- Transaction History -->
-    <div class="glass-card rounded-2xl p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="text-lg font-bold text-white">ประวัติรายการของฉัน</h2>
-        <button onclick="loadTransactions()" class="text-xs text-yellow-400 hover:underline">รีเฟรชรายการ</button>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs sm:text-sm">
-          <thead>
-            <tr class="border-b border-white/10 text-gray-400 text-xs">
-              <th class="py-2.5 pr-3">ประเภท</th>
-              <th class="py-2.5 px-3">ยอดเงิน</th>
-              <th class="py-2.5 px-3">เครือข่าย</th>
-              <th class="py-2.5 px-3">รายละเอียด / TxID</th>
-              <th class="py-2.5 pl-3 text-right">สถานะ</th>
-            </tr>
-          </thead>
-          <tbody id="txTableBody" class="divide-y divide-white/5">
-            <tr>
-              <td colspan="5" class="py-6 text-center text-gray-400 text-xs">กำลังโหลดประวัติรายการ...</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-  </main>
+  </div>
 
   <!-- Mobile Bottom Nav -->
   <nav class="sm:hidden fixed bottom-0 inset-x-0 bg-black/95 border-t border-yellow-600/25 grid grid-cols-4 py-2 text-[11px] text-center z-40">
     <a href="index.html" class="text-gray-400">หน้าหลัก</a>
-    <a href="vouchers.html" class="text-gray-400">บริการทั้งหมด</a>
-    <a href="wallet.html" class="text-yellow-400 font-bold">กระเป๋าเงิน</a>
+    <a href="vouchers.html" class="text-yellow-400 font-bold">บริการทั้งหมด</a>
+    <a href="wallet.html" class="text-gray-400">กระเป๋าเงิน</a>
     <a href="profile.html" class="text-gray-400">บัญชีฉัน</a>
   </nav>
 
   <script>
+    const I18N = {
+      th: {
+        title: 'ศูนย์รวมวอเชอร์ ร้านอาหาร & แอปจำเป็นทั่วโลก',
+        subtitle: 'ไทย • จีน • เวียดนาม • ญี่ปุ่น • เกาหลี • อินเดีย • สากล — ชำระได้ด้วย USDT / USDC',
+        walletLabel: 'กระเป๋า',
+        profileBtn: 'บัญชีฉัน',
+        buyBtn: 'สั่งซื้อ / เติมเงิน',
+        startAt: 'เริ่มต้น'
+      },
+      en: {
+        title: 'Global Vouchers, Dining & Essential Apps',
+        subtitle: 'Thailand • China • Vietnam • Japan • Korea • India • Global — Pay with USDT / USDC',
+        walletLabel: 'Wallet',
+        profileBtn: 'My Account',
+        buyBtn: 'Order / Top-up',
+        startAt: 'From'
+      },
+      zh: {
+        title: '全球礼券、餐饮与必备应用中心',
+        subtitle: '泰国 • 中国 • 越南 • 日本 • 韩国 • 印度 • 全球 — 支持 USDT / USDC 支付',
+        walletLabel: '钱包',
+        profileBtn: '我的账户',
+        buyBtn: '立即下单 / 充值',
+        startAt: '起价'
+      },
+      ja: {
+        title: 'グローバルバウチャー・飲食店・必須アプリ一覧',
+        subtitle: 'タイ • 中国 • ベトナム • 日本 • 韓国 • インド • グローバル — USDT / USDC対応',
+        walletLabel: 'ウォレット',
+        profileBtn: 'マイページ',
+        buyBtn: '注文・チャージ',
+        startAt: '最安'
+      },
+      ko: {
+        title: '글로벌 바우처·맛집·필수 앱 통합 센터',
+        subtitle: '태국 • 중국 • 베트남 • 일본 • 한국 • 인도 • 글로벌 — USDT / USDC 결제',
+        walletLabel: '지갑',
+        profileBtn: '내 계정',
+        buyBtn: '주문 / 충전하기',
+        startAt: '시작가'
+      },
+      hi: {
+        title: 'ग्लोबल वाउचर, डाइनिंग और ज़रूरी ऐप्स केंद्र',
+        subtitle: 'थाईलैंड • चीन • वियतनाम • जापान • कोरिया • भारत • ग्लोबल — USDT / USDC भुगतान',
+        walletLabel: 'वॉलेट',
+        profileBtn: 'मेरा खाता',
+        buyBtn: 'ऑर्डर / रिचार्ज',
+        startAt: 'शुरुआत'
+      }
+    };
+
+    let currentLang = 'th';
+
+    function setLang(lang) {
+      currentLang = lang;
+      ['th', 'en', 'zh', 'ja', 'ko', 'hi'].forEach((l) => {
+        const btn = document.getElementById('lang-' + l);
+        if (!btn) return;
+        btn.className = l === lang
+          ? 'px-2 py-1 rounded-lg gold-gradient text-black font-bold'
+          : 'px-2 py-1 rounded-lg text-gray-300 hover:text-white';
+      });
+      const dict = I18N[lang] || I18N.th;
+      document.getElementById('pageTitle').textContent = dict.title;
+      document.getElementById('pageSubtitle').textContent = dict.subtitle;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      renderServices();
+    }
+
+    const SERVICES = [
+      // ==================== 1. ไทย (THAILAND) ====================
+      {
+        id: 'lineman',
+        region: 'thai',
+        regionLabel: '🇹🇭 ไทย (อาหาร/เดลิเวอรี)',
+        badgeColor: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30',
+        name: 'LINE MAN',
+        desc: 'สั่งอาหาร เดลิเวอรี ส่งพัสดุ & เรียกไรเดอร์ทั่วไทย',
+        targetHint: 'กรอกเบอร์โทรศัพท์หรืออีเมลสำหรับรับโค้ดส่วนลด/เครดิต',
+        packages: [
+          { label: '$5 USDT (LINE MAN Credit)', price: 5 },
+          { label: '$15 USDT (LINE MAN Credit)', price: 15 },
+          { label: '$30 USDT (LINE MAN Credit)', price: 30 }
+        ]
+      },
+      {
+        id: 'grab-th',
+        region: 'thai',
+        regionLabel: '🇹🇭 ไทย (เรียกรถ/อาหาร)',
+        badgeColor: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30',
+        name: 'Grab (Thailand)',
+        desc: 'เรียกรถ GrabCar / GrabBike & สั่ง GrabFood',
+        targetHint: 'กรอกเบอร์โทรบัญชี Grab หรืออีเมลรับวอเชอร์',
+        packages: [
+          { label: '$5 USDT (Grab Voucher)', price: 5 },
+          { label: '$20 USDT (Grab Voucher)', price: 20 },
+          { label: '$50 USDT (Grab Voucher)', price: 50 }
+        ]
+      },
+      {
+        id: 'bolt-th',
+        region: 'thai',
+        regionLabel: '🇹🇭 ไทย (เรียกรถ/อาหาร)',
+        badgeColor: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30',
+        name: 'Bolt Ride & Food',
+        desc: 'เรียกรถ Bolt เดินทางประหยัด & สั่งอาหาร',
+        targetHint: 'กรอกเบอร์โทรหรืออีเมลสำหรับรับโค้ด/เครดิต Bolt',
+        packages: [
+          { label: '$5 USDT (Bolt Credit)', price: 5 },
+          { label: '$15 USDT (Bolt Credit)', price: 15 },
+          { label: '$30 USDT (Bolt Credit)', price: 30 }
+        ]
+      },
+      {
+        id: 'seven-eleven-th',
+        region: 'thai',
+        regionLabel: '🇹🇭 ไทย (ร้านสะดวกซื้อ)',
+        badgeColor: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30',
+        name: '7-Eleven (เซเว่น อีเลฟเว่น)',
+        desc: 'บัตรกำนัล / e-Voucher ใช้จ่ายในร้าน 7-Eleven ทั่วไทย',
+        targetHint: 'กรอกเบอร์โทรหรืออีเมลสำหรับรับโค้ด/วอเชอร์ 7-Eleven',
+        packages: [
+          { label: '$5 USDT (7-Eleven e-Voucher)', price: 5 },
+          { label: '$15 USDT (7-Eleven e-Voucher)', price: 15 },
+          { label: '$30 USDT (7-Eleven e-Voucher)', price: 30 }
+        ]
+      },
+      {
+        id: 'ptt-station-th',
+        region: 'thai',
+        regionLabel: '🇹🇭 ไทย (ปั๊ม/คอมมูนิตี้)',
+        badgeColor: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30',
+        name: 'ปตท. (PTT Station / OR)',
+        desc: 'วอเชอร์ / คูปองน้ำมัน & ร้านค้าในเครือ ปตท. ทั่วประเทศ',
+        targetHint: 'กรอกเบอร์โทรหรืออีเมลสำหรับรับวอเชอร์/เครดิต ปตท.',
+        packages: [
+          { label: '$15 USDT (PTT / OR Voucher)', price: 15 },
+          { label: '$30 USDT (PTT / OR Voucher)', price: 30 },
+          { label: '$50 USDT (PTT / OR Voucher)', price: 50 }
+        ]
+      },
+      {
+        id: 'lotus-th',
+        region: 'thai',
+        regionLabel: '🇹🇭 ไทย (ซูเปอร์มาร์เก็ต)',
+        badgeColor: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30',
+        name: 'โลตัส (Lotus\'s)',
+        desc: 'บัตรกำนัลซื้อของใช้ในบ้าน อาหารสด และสินค้าในโลตัส',
+        targetHint: 'กรอกเบอร์โทรหรืออีเมลสำหรับรับ e-Voucher โลตัส',
+        packages: [
+          { label: '$15 USDT (Lotus\'s e-Voucher)', price: 15 },
+          { label: '$30 USDT (Lotus\'s e-Voucher)', price: 30 },
+          { label: '$60 USDT (Lotus\'s e-Voucher)', price: 60 }
+        ]
+      },
+      {
+        id: 'bigc-th',
+        region: 'thai',
+        regionLabel: '🇹🇭 ไทย (ห้าง/ซูเปอร์)',
+        badgeColor: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30',
+        name: 'บิ๊กซี (Big C Supercenter)',
+        desc: 'บัตรกำนัลช้อปปิ้งสินค้าอุปโภคบริโภคที่ Big C ทุกสาขา',
+        targetHint: 'กรอกเบอร์โทรหรืออีเมลสำหรับรับ e-Voucher บิ๊กซี',
+        packages: [
+          { label: '$15 USDT (Big C e-Voucher)', price: 15 },
+          { label: '$30 USDT (Big C e-Voucher)', price: 30 },
+          { label: '$60 USDT (Big C e-Voucher)', price: 60 }
+        ]
+      },
+      {
+        id: 'shopee-th',
+        region: 'thai',
+        regionLabel: '🇹🇭 ไทย (ช้อปปิ้ง)',
+        badgeColor: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30',
+        name: 'Shopee & ShopeePay',
+        desc: 'วอเชอร์ช้อปปิ้งออนไลน์ & โค้ดส่วนลด Shopee ประเทศไทย',
+        targetHint: 'กรอกอีเมลหรือเบอร์โทรสำหรับจัดส่งโค้ด/e-Voucher Shopee',
+        packages: [
+          { label: '$10 USDT (Shopee Voucher)', price: 10 },
+          { label: '$25 USDT (Shopee Voucher)', price: 25 },
+          { label: '$50 USDT (Shopee Voucher)', price: 50 }
+        ]
+      },
+      {
+        id: 'lazada-th',
+        region: 'thai',
+        regionLabel: '🇹🇭 ไทย (ช้อปปิ้ง)',
+        badgeColor: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30',
+        name: 'Lazada Thailand',
+        desc: 'บัตรกำนัลช้อปปิ้งสินค้าแบรนด์ดังบน Lazada ประเทศไทย',
+        targetHint: 'กรอกอีเมลหรือเบอร์โทรสำหรับรับโค้ด Lazada',
+        packages: [
+          { label: '$10 USDT (Lazada Voucher)', price: 10 },
+          { label: '$25 USDT (Lazada Voucher)', price: 25 },
+          { label: '$50 USDT (Lazada Voucher)', price: 50 }
+        ]
+      },
+
+      // ==================== 2. จีน (CHINA) ====================
+      {
+        id: 'alipay-cn',
+        region: 'china',
+        regionLabel: '🇨🇳 จีน (支付/แอปจีน)',
+        badgeColor: 'text-sky-400 bg-sky-500/15 border-sky-500/30',
+        name: 'Alipay (支付宝)',
+        desc: 'เติมยอด / สนับสนุนการใช้จ่ายสแกน QR ในจีนแผ่นดินใหญ่',
+        targetHint: 'กรอก Alipay ID / เบอร์โทร / ลิงก์รับเงิน Alipay',
+        packages: [
+          { label: '$20 USDT (Alipay Top-up)', price: 20 },
+          { label: '$50 USDT (Alipay Top-up)', price: 50 },
+          { label: '$100 USDT (Alipay Top-up)', price: 100 }
+        ]
+      },
+      {
+        id: 'wechat-pay',
+        region: 'china',
+        regionLabel: '🇨🇳 จีน (微信/แอปจีน)',
+        badgeColor: 'text-sky-400 bg-sky-500/15 border-sky-500/30',
+        name: 'WeChat Pay (微信支付)',
+        desc: 'เติมเงิน WeChat Pay ใช้สแกนจ่ายร้านค้า & บริการในจีน',
+        targetHint: 'กรอก WeChat ID หรือเบอร์โทรที่ผูก WeChat Pay',
+        packages: [
+          { label: '$20 USDT (WeChat Top-up)', price: 20 },
+          { label: '$50 USDT (WeChat Top-up)', price: 50 },
+          { label: '$100 USDT (WeChat Top-up)', price: 100 }
+        ]
+      },
+      {
+        id: 'didi-china',
+        region: 'china',
+        regionLabel: '🇨🇳 จีน (滴滴/เรียกรถ)',
+        badgeColor: 'text-sky-400 bg-sky-500/15 border-sky-500/30',
+        name: 'Didi Chuxing (滴滴出行)',
+        desc: 'เรียกรถแท็กซี่ / รถส่วนตัวเดินทางทั่วเมืองในจีน',
+        targetHint: 'กรอกเบอร์โทรหรือบัญชี Didi / ช่องทางรับโค้ด',
+        packages: [
+          { label: '$10 USDT (Didi Ride Credit)', price: 10 },
+          { label: '$25 USDT (Didi Ride Credit)', price: 25 },
+          { label: '$50 USDT (Didi Ride Credit)', price: 50 }
+        ]
+      },
+      {
+        id: 'meituan-cn',
+        region: 'china',
+        regionLabel: '🇨🇳 จีน (美团/ร้านอาหาร)',
+        badgeColor: 'text-sky-400 bg-sky-500/15 border-sky-500/30',
+        name: 'Meituan (美团外卖)',
+        desc: 'สั่งอาหาร เดลิเวอรี & ดีลร้านอาหารในประเทศจีน',
+        targetHint: 'กรอกเบอร์โทร / บัญชี Meituan หรือช่องทางรับโค้ด',
+        packages: [
+          { label: '$10 USDT (Meituan Voucher)', price: 10 },
+          { label: '$25 USDT (Meituan Voucher)', price: 25 },
+          { label: '$60 USDT (Meituan Voucher)', price: 60 }
+        ]
+      },
+      {
+        id: 'taobao-tmall',
+        region: 'china',
+        regionLabel: '🇨🇳 จีน (淘宝/ช้อปปิ้ง)',
+        badgeColor: 'text-sky-400 bg-sky-500/15 border-sky-500/30',
+        name: 'Taobao & Tmall (淘宝 / 天猫)',
+        desc: 'วอเชอร์ช้อปปิ้ง / บริการฝากชำระค่าสินค้าออนไลน์ในจีน',
+        targetHint: 'กรอกบัญชี Taobao / Alipay หรือลิงก์รายการชำระ',
+        packages: [
+          { label: '$20 USDT (Taobao / Tmall Credit)', price: 20 },
+          { label: '$50 USDT (Taobao / Tmall Credit)', price: 50 },
+          { label: '$100 USDT (Taobao / Tmall Credit)', price: 100 }
+        ]
+      },
+      {
+        id: '1688-china',
+        region: 'china',
+        regionLabel: '🇨🇳 จีน (1688/ค้าส่ง)',
+        badgeColor: 'text-sky-400 bg-sky-500/15 border-sky-500/30',
+        name: '1688 Wholesale (阿里巴巴 1688)',
+        desc: 'บริการชำระค่าสินค้าขายส่งโรงงานจีนและค่าขนส่งในจีน',
+        targetHint: 'กรอกบัญชี 1688 / Alipay หรือรายละเอียดออเดอร์',
+        packages: [
+          { label: '$50 USDT (1688 Trade Payment)', price: 50 },
+          { label: '$100 USDT (1688 Trade Payment)', price: 100 },
+          { label: '$300 USDT (1688 Trade Payment)', price: 300 }
+        ]
+      },
+
+      // ==================== 3. เวียดนาม (VIETNAM) ====================
+      {
+        id: 'grab-vn',
+        region: 'vietnam',
+        regionLabel: '🇻🇳 เวียดนาม (เรียกรถ/อาหาร)',
+        badgeColor: 'text-red-400 bg-red-500/15 border-red-500/30',
+        name: 'Grab Vietnam (Car / Bike / Food)',
+        desc: 'เรียกรถ GrabCar / GrabBike และสั่งอาหาร GrabFood ทั่วเวียดนาม',
+        targetHint: 'กรอกเบอร์โทรเวียดนาม/ไทยที่ผูก Grab หรืออีเมลรับวอเชอร์',
+        packages: [
+          { label: '$5 USDT (Grab Vietnam Voucher)', price: 5 },
+          { label: '$15 USDT (Grab Vietnam Voucher)', price: 15 },
+          { label: '$30 USDT (Grab Vietnam Voucher)', price: 30 }
+        ]
+      },
+      {
+        id: 'xanh-sm-vn',
+        region: 'vietnam',
+        regionLabel: '🇻🇳 เวียดนาม (รถไฟฟ้า VinFast)',
+        badgeColor: 'text-red-400 bg-red-500/15 border-red-500/30',
+        name: 'Xanh SM / Green SM (VinFast)',
+        desc: 'เรียกรถแท็กซี่และมอเตอร์ไซค์ไฟฟ้า VinFast ยอดนิยมในเวียดนาม',
+        targetHint: 'กรอกเบอร์โทรบัญชี Xanh SM หรืออีเมลรับโค้ดเดินทาง',
+        packages: [
+          { label: '$5 USDT (Xanh SM Ride Credit)', price: 5 },
+          { label: '$15 USDT (Xanh SM Ride Credit)', price: 15 },
+          { label: '$30 USDT (Xanh SM Ride Credit)', price: 30 }
+        ]
+      },
+      {
+        id: 'be-vn',
+        region: 'vietnam',
+        regionLabel: '🇻🇳 เวียดนาม (เรียกรถ/อาหาร)',
+        badgeColor: 'text-red-400 bg-red-500/15 border-red-500/30',
+        name: 'Be Ride & BeFood',
+        desc: 'แอปเรียกรถ beCar / beBike และสั่งอาหาร beFood ทั่วเวียดนาม',
+        targetHint: 'กรอกเบอร์โทรบัญชี Be หรืออีเมลรับวอเชอร์',
+        packages: [
+          { label: '$5 USDT (Be Vietnam Voucher)', price: 5 },
+          { label: '$15 USDT (Be Vietnam Voucher)', price: 15 },
+          { label: '$25 USDT (Be Vietnam Voucher)', price: 25 }
+        ]
+      },
+      {
+        id: 'shopeefood-vn',
+        region: 'vietnam',
+        regionLabel: '🇻🇳 เวียดนาม (อาหาร/ช้อปปิ้ง)',
+        badgeColor: 'text-red-400 bg-red-500/15 border-red-500/30',
+        name: 'ShopeeFood & Shopee Vietnam',
+        desc: 'สั่งอาหารเดลิเวอรีและช้อปปิ้งออนไลน์ในเวียดนาม',
+        targetHint: 'กรอกบัญชี Shopee Vietnam หรืออีเมลรับโค้ดส่วนลด',
+        packages: [
+          { label: '$10 USDT (Shopee VN Voucher)', price: 10 },
+          { label: '$25 USDT (Shopee VN Voucher)', price: 25 },
+          { label: '$50 USDT (Shopee VN Voucher)', price: 50 }
+        ]
+      },
+      {
+        id: 'momo-zalopay-vn',
+        region: 'vietnam',
+        regionLabel: '🇻🇳 เวียดนาม (อีวอลเล็ต)',
+        badgeColor: 'text-red-400 bg-red-500/15 border-red-500/30',
+        name: 'MoMo & ZaloPay (Vietnam Wallet)',
+        desc: 'เติมเงินกระเป๋าอีวอลเล็ตหลักสำหรับสแกน QR จ่ายในเวียดนาม',
+        targetHint: 'กรอกเบอร์โทรเวียดนามที่ผูกบัญชี MoMo หรือ ZaloPay',
+        packages: [
+          { label: '$15 USDT (MoMo / ZaloPay Top-up)', price: 15 },
+          { label: '$30 USDT (MoMo / ZaloPay Top-up)', price: 30 },
+          { label: '$60 USDT (MoMo / ZaloPay Top-up)', price: 60 }
+        ]
+      },
+      {
+        id: 'vexere-vn',
+        region: 'vietnam',
+        regionLabel: '🇻🇳 เวียดนาม (รถทัวร์/รถไฟ)',
+        badgeColor: 'text-red-400 bg-red-500/15 border-red-500/30',
+        name: 'Vexere & Baolau',
+        desc: 'จองตั๋วรถบัสนอน VIP รถลีมูซีน และรถไฟข้ามเมืองในเวียดนาม',
+        targetHint: 'กรอกอีเมลหรือเบอร์โทรสำหรับรับโค้ดจองตั๋วเวียดนาม',
+        packages: [
+          { label: '$15 USDT (Vietnam Bus/Train Credit)', price: 15 },
+          { label: '$30 USDT (Vietnam Bus/Train Credit)', price: 30 },
+          { label: '$60 USDT (Vietnam Bus/Train Credit)', price: 60 }
+        ]
+      },
+
+      // ==================== 4. ญี่ปุ่น (JAPAN / 日本語) ====================
+      {
+        id: 'sukiya-yoshinoya-jp',
+        region: 'japan',
+        regionLabel: '🇯🇵 ญี่ปุ่น (レストラン/外食)',
+        badgeColor: 'text-rose-400 bg-rose-500/15 border-rose-500/30',
+        name: 'Sukiya / Yoshinoya / Matsuya (牛丼・外食)',
+        desc: 'บัตร/วอเชอร์ร้านอาหารยอดนิยมในญี่ปุ่น (すき家・吉野家・松屋)',
+        targetHint: 'กรอกอีเมลหรือเบอร์โทรสำหรับรับวอเชอร์/เครดิต (日本語対応)',
+        packages: [
+          { label: '$10 USDT (Japan Dining Voucher)', price: 10 },
+          { label: '$20 USDT (Japan Dining Voucher)', price: 20 },
+          { label: '$40 USDT (Japan Dining Voucher)', price: 40 }
+        ]
+      },
+      {
+        id: 'ubereats-demaecan-jp',
+        region: 'japan',
+        regionLabel: '🇯🇵 ญี่ปุ่น (フードデリバリー)',
+        badgeColor: 'text-rose-400 bg-rose-500/15 border-rose-500/30',
+        name: 'Uber Eats Japan & Demae-can (出前館)',
+        desc: 'สั่งอาหารเดลิเวอรีทั่วญี่ปุ่น (Uber Eats / 出前館)',
+        targetHint: 'กรอกอีเมลหรือเบอร์โทรสำหรับรับโค้ด/เครดิตเดลิเวอรีญี่ปุ่น',
+        packages: [
+          { label: '$15 USDT (JP Food Delivery)', price: 15 },
+          { label: '$30 USDT (JP Food Delivery)', price: 30 },
+          { label: '$60 USDT (JP Food Delivery)', price: 60 }
+        ]
+      },
+      {
+        id: 'go-taxi-suica-jp',
+        region: 'japan',
+        regionLabel: '🇯🇵 ญี่ปุ่น (タクシー・交通)',
+        badgeColor: 'text-rose-400 bg-rose-500/15 border-rose-500/30',
+        name: 'GO Taxi & Japan Transit (交通・タクシー)',
+        desc: 'เรียกรถแท็กซี่ GO และสนับสนุนการเดินทางทั่วประเทศญี่ปุ่น',
+        targetHint: 'กรอกอีเมลหรือเบอร์โทรสำหรับรับโค้ดเดินทางในญี่ปุ่น',
+        packages: [
+          { label: '$15 USDT (Japan Ride / Transit)', price: 15 },
+          { label: '$35 USDT (Japan Ride / Transit)', price: 35 },
+          { label: '$70 USDT (Japan Ride / Transit)', price: 70 }
+        ]
+      },
+
+      // ==================== 5. เกาหลีใต้ (KOREA / 한국어) ====================
+      {
+        id: 'baemin-yogiyo-kr',
+        region: 'korea',
+        regionLabel: '🇰🇷 เกาหลี (배달/음식점)',
+        badgeColor: 'text-indigo-400 bg-indigo-500/15 border-indigo-500/30',
+        name: 'Baedal Minjok / Yogiyo (배달의민족・요기요)',
+        desc: 'แอปสั่งอาหารและร้านอาหารเดลิเวอรียอดนิยมในเกาหลีใต้',
+        targetHint: 'กรอกเบอร์โทรเกาหลี/อีเมลสำหรับรับโค้ด (한국어 지원)',
+        packages: [
+          { label: '$10 USDT (KR Food Delivery)', price: 10 },
+          { label: '$25 USDT (KR Food Delivery)', price: 25 },
+          { label: '$50 USDT (KR Food Delivery)', price: 50 }
+        ]
+      },
+      {
+        id: 'kakao-t-pay-kr',
+        region: 'korea',
+        regionLabel: '🇰🇷 เกาหลี (카카오 T·페이)',
+        badgeColor: 'text-indigo-400 bg-indigo-500/15 border-indigo-500/30',
+        name: 'Kakao T & Kakao Pay (카카오 T / 카카오페이)',
+        desc: 'เรียกรถแท็กซี่และบริการเดินทาง/ชำระเงินในเกาหลีใต้',
+        targetHint: 'กรอกเบอร์โทร/Kakao ID หรืออีเมลสำหรับรับเครดิต',
+        packages: [
+          { label: '$15 USDT (Kakao Mobility/Pay)', price: 15 },
+          { label: '$30 USDT (Kakao Mobility/Pay)', price: 30 },
+          { label: '$60 USDT (Kakao Mobility/Pay)', price: 60 }
+        ]
+      },
+      {
+        id: 'oliveyoung-cu-kr',
+        region: 'korea',
+        regionLabel: '🇰🇷 เกาหลี (쇼핑·편의점)',
+        badgeColor: 'text-indigo-400 bg-indigo-500/15 border-indigo-500/30',
+        name: 'Olive Young & CU / GS25 (올리브영·편의점)',
+        desc: 'บัตรกำนัลช้อปปิ้งสกินแคร์และร้านสะดวกซื้อในเกาหลีใต้',
+        targetHint: 'กรอกอีเมลหรือเบอร์โทรสำหรับรับ e-Voucher เกาหลี',
+        packages: [
+          { label: '$15 USDT (Korea Shopping/CVS)', price: 15 },
+          { label: '$30 USDT (Korea Shopping/CVS)', price: 30 },
+          { label: '$60 USDT (Korea Shopping/CVS)', price: 60 }
+        ]
+      },
+
+      // ==================== 6. อินเดีย (INDIA / हिन्दी) ====================
+      {
+        id: 'zomato-swiggy-in',
+        region: 'india',
+        regionLabel: '🇮🇳 อินเดีย (फूड/डाइनिंग)',
+        badgeColor: 'text-orange-400 bg-orange-500/15 border-orange-500/30',
+        name: 'Zomato & Swiggy (जोमैटो / स्विगी)',
+        desc: 'สั่งอาหาร ร้านอาหาร และส่งของด่วนยอดนิยมในอินเดีย',
+        targetHint: 'กรอกเบอร์โทรอินเดีย (+91) หรืออีเมลสำหรับรับ Gift Card',
+        packages: [
+          { label: '$10 USDT (Zomato / Swiggy Voucher)', price: 10 },
+          { label: '$25 USDT (Zomato / Swiggy Voucher)', price: 25 },
+          { label: '$50 USDT (Zomato / Swiggy Voucher)', price: 50 }
+        ]
+      },
+      {
+        id: 'ola-uber-in',
+        region: 'india',
+        regionLabel: '🇮🇳 อินเดีย (कैब/यात्रा)',
+        badgeColor: 'text-orange-400 bg-orange-500/15 border-orange-500/30',
+        name: 'Ola Cabs & Uber India (ओला / उबर)',
+        desc: 'เรียกรถแท็กซี่และบริการเดินทางในเมืองต่างๆ ของอินเดีย',
+        targetHint: 'กรอกเบอร์โทรอินเดียหรืออีเมลสำหรับรับโค้ดเดินทาง',
+        packages: [
+          { label: '$10 USDT (India Ride Voucher)', price: 10 },
+          { label: '$25 USDT (India Ride Voucher)', price: 25 },
+          { label: '$50 USDT (India Ride Voucher)', price: 50 }
+        ]
+      },
+      {
+        id: 'flipkart-bigbasket-in',
+        region: 'india',
+        regionLabel: '🇮🇳 อินเดีย (शॉपिंग/ग्रॉसरी)',
+        badgeColor: 'text-orange-400 bg-orange-500/15 border-orange-500/30',
+        name: 'Flipkart & BigBasket / Blinkit',
+        desc: 'บัตรกำนัลช้อปปิ้งออนไลน์ ของใช้ และของสดในอินเดีย',
+        targetHint: 'กรอกอีเมลหรือเบอร์โทรสำหรับรับ Gift Card อินเดีย',
+        packages: [
+          { label: '$15 USDT (India Shopping Voucher)', price: 15 },
+          { label: '$30 USDT (India Shopping Voucher)', price: 30 },
+          { label: '$60 USDT (India Shopping Voucher)', price: 60 }
+        ]
+      },
+
+      // ==================== 7. สากล & บันเทิง (GLOBAL) ====================
+      {
+        id: 'amazon-global',
+        region: 'global',
+        regionLabel: '🌍 ช้อปปิ้งสากล',
+        badgeColor: 'text-purple-400 bg-purple-500/15 border-purple-500/30',
+        name: 'Amazon Gift Card (US / Global)',
+        desc: 'บัตรกำนัลช้อปปิ้งสินค้าจาก Amazon ทั่วโลก',
+        targetHint: 'กรอกอีเมลสำหรับรับรหัส Amazon Gift Card',
+        packages: [
+          { label: '$15 USDT (Amazon $15 Gift Card)', price: 15 },
+          { label: '$30 USDT (Amazon $30 Gift Card)', price: 30 },
+          { label: '$50 USDT (Amazon $50 Gift Card)', price: 50 },
+          { label: '$100 USDT (Amazon $100 Gift Card)', price: 100 }
+        ]
+      },
+      {
+        id: 'netflix-global',
+        region: 'global',
+        regionLabel: '🌍 สตรีมมิ่ง & บันเทิง',
+        badgeColor: 'text-purple-400 bg-purple-500/15 border-purple-500/30',
+        name: 'Netflix Gift Card',
+        desc: 'บัตรเติมวันดูหนังและซีรีส์ Netflix ความคมชัด 4K',
+        targetHint: 'กรอกอีเมลสำหรับรับรหัสบัตรเติมเงิน Netflix',
+        packages: [
+          { label: '$10 USDT (Netflix Gift Code)', price: 10 },
+          { label: '$20 USDT (Netflix Gift Code)', price: 20 },
+          { label: '$35 USDT (Netflix Gift Code)', price: 35 }
+        ]
+      },
+      {
+        id: 'spotify-youtube',
+        region: 'global',
+        regionLabel: '🌍 เพลง & วิดีโอ',
+        badgeColor: 'text-purple-400 bg-purple-500/15 border-purple-500/30',
+        name: 'Spotify & YouTube Premium',
+        desc: 'บัตรกำนัลฟังเพลงและดูวิดีโอแบบไม่มีโฆษณาคั่น',
+        targetHint: 'กรอกอีเมลสำหรับรับโค้ดเติมแพ็กเกจ',
+        packages: [
+          { label: '$10 USDT (Music & Video Voucher)', price: 10 },
+          { label: '$20 USDT (Music & Video Voucher)', price: 20 },
+          { label: '$35 USDT (Music & Video Voucher)', price: 35 }
+        ]
+      },
+      {
+        id: 'apple-google',
+        region: 'global',
+        regionLabel: '🌍 แอปสโตร์ & เกม',
+        badgeColor: 'text-purple-400 bg-purple-500/15 border-purple-500/30',
+        name: 'Apple App Store & Google Play',
+        desc: 'บัตรเติมเงินซื้อแอป เติมเกม และพื้นที่ iCloud / Google One',
+        targetHint: 'กรอกอีเมลสำหรับรับรหัส Gift Card',
+        packages: [
+          { label: '$10 USDT (App Store / Google Play)', price: 10 },
+          { label: '$25 USDT (App Store / Google Play)', price: 25 },
+          { label: '$50 USDT (App Store / Google Play)', price: 50 }
+        ]
+      },
+      {
+        id: 'steam-razer',
+        region: 'global',
+        regionLabel: '🌍 เกมมิ่งสากล',
+        badgeColor: 'text-purple-400 bg-purple-500/15 border-purple-500/30',
+        name: 'Steam Wallet & Razer Gold',
+        desc: 'บัตรเติมเงินเกม PC และเกมมือถือชั้นนำทั่วโลก',
+        targetHint: 'กรอกอีเมลสำหรับรับรหัสบัตรเติมเกม',
+        packages: [
+          { label: '$10 USDT (Steam / Razer Code)', price: 10 },
+          { label: '$25 USDT (Steam / Razer Code)', price: 25 },
+          { label: '$50 USDT (Steam / Razer Code)', price: 50 }
+        ]
+      },
+
+      // ==================== 8. ตั๋วเดินทาง โรงแรม & eSIM (TRAVEL) ====================
+      {
+        id: 'trip-com',
+        region: 'travel',
+        regionLabel: '✈️ ตั๋วเครื่องบิน & รถไฟจีน',
+        badgeColor: 'text-amber-400 bg-amber-500/15 border-amber-500/30',
+        name: 'Trip.com / Ctrip (携程)',
+        desc: 'จองตั๋วเครื่องบิน รถไฟความเร็วสูงจีน & โรงแรมทั่วโลก',
+        targetHint: 'กรอกอีเมลหรือเบอร์โทรสำหรับรับโค้ด/เครดิต Trip.com',
+        packages: [
+          { label: '$30 USDT (Trip.com Credit)', price: 30 },
+          { label: '$75 USDT (Trip.com Credit)', price: 75 },
+          { label: '$150 USDT (Trip.com Credit)', price: 150 }
+        ]
+      },
+      {
+        id: 'agoda-booking',
+        region: 'travel',
+        regionLabel: '✈️ จองโรงแรมทั่วโลก',
+        badgeColor: 'text-amber-400 bg-amber-500/15 border-amber-500/30',
+        name: 'Agoda & Booking.com',
+        desc: 'บัตรกำนัลจองโรงแรม รีสอร์ท และที่พักทั่วโลก',
+        targetHint: 'กรอกอีเมลสำหรับรับวอเชอร์ส่วนลด/เครดิตจองที่พัก',
+        packages: [
+          { label: '$25 USDT (Hotel Voucher)', price: 25 },
+          { label: '$50 USDT (Hotel Voucher)', price: 50 },
+          { label: '$100 USDT (Hotel Voucher)', price: 100 }
+        ]
+      },
+      {
+        id: 'klook-travel',
+        region: 'travel',
+        regionLabel: '✈️ ตั๋วรถไฟ & บัตรท่องเที่ยว',
+        badgeColor: 'text-amber-400 bg-amber-500/15 border-amber-500/30',
+        name: 'Klook (ตั๋วรถไฟ & บัตรเข้าสถานที่)',
+        desc: 'บัตรรถไฟความเร็วสูง สวนสนุก ซิม และทัวร์ในเอเชีย ญี่ปุ่น เกาหลี จีน เวียดนาม',
+        targetHint: 'กรอกอีเมลบัญชี Klook สำหรับรับ Gift Card',
+        packages: [
+          { label: '$15 USDT (Klook Gift Card)', price: 15 },
+          { label: '$35 USDT (Klook Gift Card)', price: 35 },
+          { label: '$75 USDT (Klook Gift Card)', price: 75 }
+        ]
+      },
+      {
+        id: 'travel-esim',
+        region: 'travel',
+        regionLabel: '✈️ เน็ตต่างประเทศ (eSIM)',
+        badgeColor: 'text-amber-400 bg-amber-500/15 border-amber-500/30',
+        name: 'Global Travel eSIM (ทั่วโลก)',
+        desc: 'ซิมเน็ตเดินทางต่างประเทศ (จีน ญี่ปุ่น เกาหลี อินเดีย เวียดนาม ทั่วโลก)',
+        targetHint: 'กรอกอีเมลสำหรับรับ QR Code ติดตั้ง eSIM ทันที',
+        packages: [
+          { label: '$8 USDT (eSIM เอเชีย 7 วัน)', price: 8 },
+          { label: '$15 USDT (eSIM จีน/ฮ่องกง ไม่บล็อกแอป 7 วัน)', price: 15 },
+          { label: '$28 USDT (eSIM ทั่วโลก 15 วัน)', price: 28 }
+        ]
+      }
+    ];
+
+    let activeCategory = 'all';
+    let selectedService = null;
     let currentUser = null;
     let currentProfile = null;
 
-    function copyAddr(elId) {
-      const addr = document.getElementById(elId).textContent.trim();
-      navigator.clipboard.writeText(addr);
-      alert('คัดลอกเลขกระเป๋าเรียบร้อยแล้ว:\n' + addr);
+    function filterCategory(cat) {
+      activeCategory = cat;
+      ['all', 'thai', 'china', 'vietnam', 'japan', 'korea', 'india', 'global', 'travel'].forEach((k) => {
+        const btn = document.getElementById('btn-' + k);
+        if (!btn) return;
+        if (k === cat) {
+          btn.className = 'px-3 py-2 rounded-xl text-xs font-bold gold-gradient text-black';
+        } else {
+          btn.className = 'px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-gray-300 hover:border-yellow-500';
+        }
+      });
+      renderServices();
     }
 
-    function showDepositAlert(msg, isError = false) {
-      const box = document.getElementById('depositAlert');
-      box.textContent = msg;
-      box.className = isError
-        ? 'p-3.5 rounded-xl text-sm bg-red-950/80 border border-red-500/40 text-red-200'
-        : 'p-3.5 rounded-xl text-sm bg-emerald-950/80 border border-emerald-500/40 text-emerald-200';
-      box.classList.remove('hidden');
-    }
+    function renderServices() {
+      const grid = document.getElementById('servicesGrid');
+      const keyword = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      const dict = I18N[currentLang] || I18N.th;
 
-    function renderStatusBadge(status) {
-      const s = (status || 'pending').toLowerCase();
-      if (s === 'approved' || s === 'completed') {
-        return '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">อนุมัติแล้ว</span>';
-      }
-      if (s === 'rejected') {
-        return '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-500/20 text-red-300 border border-red-500/30">ปฏิเสธ</span>';
-      }
-      return '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-yellow-500/20 text-yellow-300 border border-yellow-500/30">รอตรวจสอบ</span>';
-    }
+      const list = SERVICES.filter((s) => {
+        const matchCat = activeCategory === 'all' || s.region === activeCategory;
+        const matchSearch = !keyword ||
+          s.name.toLowerCase().includes(keyword) ||
+          s.desc.toLowerCase().includes(keyword) ||
+          s.regionLabel.toLowerCase().includes(keyword);
+        return matchCat && matchSearch;
+      });
 
-    function formatTypeLabel(type) {
-      if (type === 'deposit') return 'ฝากเงิน (Deposit)';
-      if (type === 'activation') return 'เปิดบัญชี $5';
-      if (type === 'service_order') return 'สั่งซื้อบริการ/วอเชอร์';
-      return type || 'รายการ';
-    }
-
-    async function loadTransactions() {
-      const sb = getSupabase();
-      const tbody = document.getElementById('txTableBody');
-      if (!currentUser) return;
-
-      const { data, error } = await sb
-        .from('transactions')
-        .select('*')
-        .eq('user_id', currentUser.id)
-        .order('created_at', { ascending: false })
-        .limit(20);
-
-      if (error) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-red-300 text-xs">โหลดรายการไม่สำเร็จ: ${error.message}</td></tr>`;
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-400 text-sm">ไม่พบบริการที่ค้นหา ลองพิมพ์คำค้นหาอื่นหรือกดปุ่ม "ทั้งหมด" ครับ</div>`;
         return;
       }
 
-      if (!data || data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-gray-400 text-xs">ยังไม่มีประวัติรายการธุรกรรม</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = data.map((tx) => `
-        <tr>
-          <td class="py-3 pr-3 font-medium text-white">${formatTypeLabel(tx.type)}</td>
-          <td class="py-3 px-3 font-bold text-yellow-300">$${Number(tx.amount || 0).toFixed(2)}</td>
-          <td class="py-3 px-3 text-xs text-gray-300">${tx.network || '-'}</td>
-          <td class="py-3 px-3 text-xs text-gray-400 max-w-[220px] truncate">${tx.note || tx.tx_hash || '-'}</td>
-          <td class="py-3 pl-3 text-right">${renderStatusBadge(tx.status)}</td>
-        </tr>
+      grid.innerHTML = list.map((s) => `
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-yellow-500/50 transition">
+          <div class="space-y-2">
+            <span class="inline-block text-[11px] px-2.5 py-0.5 rounded-full border font-semibold ${s.badgeColor}">
+              ${s.regionLabel}
+            </span>
+            <h3 class="text-lg font-bold text-white">${s.name}</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">${s.desc}</p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-white/10">
+            <span class="text-xs text-yellow-300 font-semibold">${dict.startAt} $${s.packages[0].price} USDT</span>
+            <button onclick="openOrderModal('${s.id}')" class="px-4 py-2 rounded-xl gold-gradient text-black text-xs font-bold">
+              ${dict.buyBtn}
+            </button>
+          </div>
+        </div>
       `).join('');
     }
 
-    document.getElementById('depositForm').addEventListener('submit', async (e) => {
+    function openOrderModal(serviceId) {
+      if (!currentUser) {
+        alert('กรุณาเข้าสู่ระบบหรือสมัครสมาชิกก่อนสั่งซื้อบริการครับ');
+        window.location.href = 'auth.html';
+        return;
+      }
+      if (!currentProfile?.is_founder && !currentProfile?.is_active) {
+        alert('บัญชีของคุณรอการเปิดใช้งาน ($5 USDT) กรุณาไปที่หน้า "บัญชีฉัน" เพื่อดำเนินการครับ');
+        window.location.href = 'profile.html';
+        return;
+      }
+
+      selectedService = SERVICES.find((s) => s.id === serviceId);
+      document.getElementById('modalRegionBadge').textContent = selectedService.regionLabel;
+      document.getElementById('modalServiceTitle').textContent = selectedService.name;
+      document.getElementById('modalServiceDesc').textContent = selectedService.desc;
+      document.getElementById('targetLabel').textContent = selectedService.targetHint;
+
+      const pkgSelect = document.getElementById('packageSelect');
+      pkgSelect.innerHTML = selectedService.packages
+        .map((p, idx) => `<option value="${idx}" data-price="${p.price}">${p.label}</option>`)
+        .join('');
+
+      document.getElementById('payMethod').value = 'wallet';
+      document.getElementById('orderTxHash').value = '';
+      toggleTxInput();
+      updateTotalPrice();
+      document.getElementById('orderModal').classList.remove('hidden');
+    }
+
+    function closeOrderModal() {
+      document.getElementById('orderModal').classList.add('hidden');
+    }
+
+    function updateTotalPrice() {
+      const select = document.getElementById('packageSelect');
+      const price = Number(select.options[select.selectedIndex]?.dataset.price || 0);
+      document.getElementById('totalPayText').textContent = `$${price.toFixed(2)} USDT`;
+    }
+
+    function toggleTxInput() {
+      const method = document.getElementById('payMethod').value;
+      const box = document.getElementById('directWalletBox');
+      if (method === 'direct_evm') {
+        box.classList.remove('hidden');
+        document.getElementById('directWalletLabel').textContent = 'โอน USDT/USDC เครือข่าย EVM มาที่:';
+        document.getElementById('directWalletAddr').textContent = AIGONG_CONFIG.WALLETS.EVM;
+      } else if (method === 'direct_tron') {
+        box.classList.remove('hidden');
+        document.getElementById('directWalletLabel').textContent = 'โอน USDT เครือข่าย TRC20 มาที่:';
+        document.getElementById('directWalletAddr').textContent = AIGONG_CONFIG.WALLETS.TRON;
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function copyDirectAddr() {
+      const addr = document.getElementById('directWalletAddr').textContent;
+      navigator.clipboard.writeText(addr);
+      alert('คัดลอกเลขกระเป๋าแล้ว: ' + addr);
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const sb = getSupabase();
-      const amount = Number(document.getElementById('depAmount').value);
-      const network = document.getElementById('depNetwork').value;
-      const txHash = document.getElementById('depTxHash').value.trim();
-      const btn = document.getElementById('depSubmitBtn');
+      const pkgSelect = document.getElementById('packageSelect');
+      const pkg = selectedService.packages[pkgSelect.value];
+      const targetAccount = document.getElementById('targetAccount').value.trim();
+      const payMethod = document.getElementById('payMethod').value;
+      const txHash = document.getElementById('orderTxHash').value.trim();
+      const btn = document.getElementById('confirmOrderBtn');
 
-      if (!amount || amount <= 0 || !txHash) {
-        showDepositAlert('กรุณากรอกจำนวนเงินและรหัส TxID ให้ครบถ้วนครับ', true);
+      if (payMethod === 'wallet') {
+        const bal = Number(currentProfile.balance || 0);
+        if (bal < pkg.price) {
+          alert(`ยอดเงินในกระเป๋าไม่พอ (มี $${bal.toFixed(2)} ต้องการ $${pkg.price.toFixed(2)}) กรุณาเติมเงินหรือเลือกโอนตรงครับ`);
+          return;
+        }
+      } else if (!txHash) {
+        alert('กรุณากรอกรหัส TxID หลังโอนคริปโตด้วยครับ');
         return;
       }
 
       btn.disabled = true;
-      btn.textContent = 'กำลังส่งข้อมูลแจ้งฝาก...';
+      btn.textContent = 'กำลังส่งคำสั่งซื้อ...';
 
       const { error } = await sb.from('transactions').insert({
         user_id: currentUser.id,
-        type: 'deposit',
-        amount: amount,
-        network: network,
-        tx_hash: txHash,
+        type: 'service_order',
+        amount: pkg.price,
+        network: payMethod === 'wallet' ? 'WALLET_BALANCE' : payMethod.toUpperCase(),
+        tx_hash: payMethod === 'wallet' ? 'WALLET-' + Date.now() : txHash,
         status: 'pending',
-        note: `แจ้งฝาก $${amount.toFixed(2)} ผ่าน ${network} | TxID: ${txHash}`
+        note: `${selectedService.name} | ${pkg.label} | เป้าหมาย: ${targetAccount}`
       });
 
       if (error) {
-        showDepositAlert('เกิดข้อผิดพลาด: ' + error.message, true);
+        alert('เกิดข้อผิดพลาด: ' + error.message);
         btn.disabled = false;
-        btn.textContent = 'ยืนยันแจ้งฝากเงินเข้ากระเป๋า';
+        btn.textContent = 'ยืนยันสั่งซื้อบริการ';
       } else {
-        showDepositAlert('ส่งหลักฐานการฝากเงินเรียบร้อยแล้ว! รอแอดมินตรวจสอบยอดและปรับยอดเข้ากระเป๋าให้ครับ');
-        document.getElementById('depAmount').value = '';
-        document.getElementById('depTxHash').value = '';
+        alert(`ส่งคำสั่งซื้อ ${selectedService.name} เรียบร้อยแล้ว! รอแอดมินดำเนินการและจัดส่งโค้ด/เครดิตให้ครับ`);
+        closeOrderModal();
         btn.disabled = false;
-        btn.textContent = 'ยืนยันแจ้งฝากเงินเข้ากระเป๋า';
-        await loadTransactions();
+        btn.textContent = 'ยืนยันสั่งซื้อบริการ';
       }
     });
 
     window.addEventListener('DOMContentLoaded', async () => {
-      const sessionData = await getCurrentUserProfile();
-      if (!sessionData?.user) {
-        window.location.href = 'auth.html';
-        return;
+      const urlParams = new URLSearchParams(window.location.search);
+      const initialCat = urlParams.get('cat');
+      if (['thai', 'china', 'vietnam', 'japan', 'korea', 'india', 'global', 'travel'].includes(initialCat)) {
+        filterCategory(initialCat);
+      } else {
+        renderServices();
       }
 
-      currentUser = sessionData.user;
-      currentProfile = sessionData.profile || {};
-
-      document.getElementById('mainBalance').innerHTML =
-        `$${Number(currentProfile.balance || 0).toFixed(2)} <span class="text-base text-yellow-400">USDT</span>`;
-      document.getElementById('mainCommission').innerHTML =
-        `$${Number(currentProfile.commission_earned || 0).toFixed(2)} <span class="text-base text-gray-300">USDT</span>`;
-
-      await loadTransactions();
+      const sessionData = await getCurrentUserProfile();
+      if (sessionData?.user) {
+        currentUser = sessionData.user;
+        currentProfile = sessionData.profile || {};
+        document.getElementById('navBalance').textContent = '$' + Number(currentProfile.balance || 0).toFixed(2);
+      }
     });
   </script>
 </body>
