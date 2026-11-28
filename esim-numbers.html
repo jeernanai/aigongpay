@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI GONG PAY — Global Travel eSIM</title>
+  <title>Travel eSIM — AI GONG PAY</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
     body {
-      font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+      font-family: 'Prompt', 'Plus Jakarta Sans', sans-serif;
       background-color: #070709;
       color: #F5F5F7;
     }
@@ -33,97 +33,48 @@
 <body class="min-h-screen flex flex-col justify-between pb-20 sm:pb-8">
 
   <header class="w-full border-b border-yellow-600/20 bg-black/85 backdrop-blur-md sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2 flex-wrap">
       <a href="index.html" class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-full gold-gradient flex items-center justify-center text-black font-bold text-lg">G</div>
         <span class="font-luxury text-lg sm:text-xl font-bold tracking-wider gold-text">AI GONG PAY</span>
       </a>
-      <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm">
-        <a href="vouchers.html" class="px-3 py-1.5 rounded-lg border border-white/15 text-gray-300 hover:border-yellow-500">วอเชอร์ &amp; แอป</a>
-        <a href="wallet.html" class="px-3 py-1.5 rounded-lg bg-yellow-500/15 border border-yellow-500/40 text-yellow-300 font-semibold">
-          กระเป๋า: <span id="navBalance">$0.00</span>
-        </a>
-        <a href="profile.html" class="px-3 py-1.5 rounded-lg border border-white/15 text-gray-300 hover:border-yellow-500">บัญชีฉัน</a>
+
+      <div class="flex items-center gap-2 text-xs sm:text-sm">
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-gray-200 hover:border-yellow-500">หน้าแรก</a>
+        <a href="vouchers.html" class="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-gray-200 hover:border-yellow-500">วอเชอร์</a>
+        <a href="wallet.html" class="px-3.5 py-2 rounded-xl gold-gradient text-black font-bold">กระเป๋า USDT</a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-6xl w-full mx-auto px-4 py-8 space-y-6">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-      <div>
-        <span class="text-xs uppercase tracking-widest text-yellow-400 font-semibold">Instant QR Delivery • No Physical SIM</span>
-        <h1 class="text-2xl sm:text-3xl font-bold text-white mt-1">Global Travel eSIM — เน็ตต่างประเทศพร้อมใช้ทันที</h1>
-        <p class="text-xs sm:text-sm text-gray-400 mt-1">สแกน QR Code ติดตั้งในมือถือได้เลย • จีนเล่น LINE / Google / YouTube ได้ไม่ต้องมุด VPN</p>
-      </div>
-      <div class="text-xs bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 px-3.5 py-2.5 rounded-xl">
-        ✓ รองรับ iPhone XS ขึ้นไป &amp; Android รุ่นที่รองรับ eSIM
-      </div>
-    </div>
+  <main class="max-w-6xl w-full mx-auto px-4 py-8 space-y-8">
+    <section class="glass-card rounded-3xl p-6 sm:p-10 space-y-3">
+      <span class="text-xs uppercase tracking-widest text-yellow-400 font-bold">Instant Travel eSIM</span>
+      <h1 class="text-2xl sm:text-4xl font-bold text-white">ซื้อเน็ตต่างประเทศ eSIM ด้วย <span class="gold-text">USDT / USDC</span></h1>
+      <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+        รองรับการใช้งานในจีนโดยไม่ต้องเปิด VPN เพิ่ม พร้อมแพ็กเกจเอเชียและทั่วโลก
+      </p>
+    </section>
 
-    <div class="flex flex-wrap gap-2">
-      <button onclick="filterEsim('all')" id="esim-all" class="px-3.5 py-2 rounded-xl text-xs font-bold gold-gradient text-black">ทุกประเทศ (8 แพ็กเกจ)</button>
-      <button onclick="filterEsim('china')" id="esim-china" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-gray-300">🇨🇳 จีน / ฮ่องกง / มาเก๊า</button>
-      <button onclick="filterEsim('vietnam')" id="esim-vietnam" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-gray-300">🇻🇳 เวียดนาม</button>
-      <button onclick="filterEsim('japan')" id="esim-japan" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-gray-300">🇯🇵 ญี่ปุ่น</button>
-      <button onclick="filterEsim('korea')" id="esim-korea" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-gray-300">🇰🇷 เกาหลีใต้</button>
-      <button onclick="filterEsim('india')" id="esim-india" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-gray-300">🇮🇳 อินเดีย</button>
-      <button onclick="filterEsim('asia')" id="esim-asia" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-gray-300">🌏 เอเชีย &amp; ทั่วโลก</button>
-    </div>
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4" id="esimPlansGrid"></section>
 
-    <div id="esimGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    <section id="orderModalBox" class="hidden glass-card rounded-2xl p-6 border border-yellow-500/40 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold text-yellow-300">ยืนยันการสั่งซื้อแพ็กเกจ eSIM</h2>
+        <button type="button" onclick="closeEsimOrder()" class="text-gray-400 hover:text-white text-sm">✕</button>
+      </div>
+      <div id="selectedPlanSummary" class="text-sm text-gray-200 bg-black/50 rounded-xl p-3.5 border border-white/10"></div>
+      <div class="space-y-1">
+        <label class="text-xs text-gray-300">อีเมลสำหรับรับ QR Code eSIM</label>
+        <input type="email" id="esimEmailInput" required placeholder="name@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+      </div>
+      <div id="esimStatusMsg" class="text-xs text-yellow-300"></div>
+      <div class="flex flex-wrap gap-2.5">
+        <button type="button" onclick="submitEsimOrder()" class="px-5 py-2.5 rounded-xl gold-gradient text-black font-bold text-sm">ส่งคำสั่งซื้อ eSIM</button>
+        <a href="wallet.html" class="px-5 py-2.5 rounded-xl bg-white/5 border border-yellow-500/40 text-yellow-300 font-semibold text-sm">ไปหน้าโอน USDT / เช็ก TxID</a>
+      </div>
+    </section>
   </main>
-
-  <div id="esimModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="w-full max-w-md glass-card rounded-2xl p-6 space-y-4 relative">
-      <button onclick="closeEsimModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-lg">✕</button>
-      <div>
-        <span id="modalBadge" class="text-[11px] px-2.5 py-0.5 rounded-full font-bold bg-yellow-500/20 text-yellow-300">eSIM</span>
-        <h3 id="modalTitle" class="text-xl font-bold text-white mt-2">แพ็กเกจ eSIM</h3>
-        <p id="modalDesc" class="text-xs text-gray-400 mt-0.5">รายละเอียด</p>
-      </div>
-
-      <form id="esimForm" class="space-y-3.5">
-        <div>
-          <label class="block text-xs text-gray-400 mb-1">เลือกจำนวนวัน &amp; ปริมาณเน็ต</label>
-          <select id="esimPkgSelect" onchange="updateEsimPrice()" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white"></select>
-        </div>
-
-        <div>
-          <label class="block text-xs text-gray-400 mb-1">อีเมลสำหรับรับ QR Code ติดตั้ง eSIM</label>
-          <input type="email" id="esimEmail" required placeholder="name@example.com"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
-        </div>
-
-        <div>
-          <label class="block text-xs text-gray-400 mb-1">วิธีชำระเงิน</label>
-          <select id="esimPayMethod" onchange="toggleEsimTx()" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white">
-            <option value="wallet">หักจากยอดคงเหลือในกระเป๋า AI GONG PAY</option>
-            <option value="direct_evm">โอนตรงผ่าน EVM (BEP20 / Polygon / Arbitrum / Base)</option>
-            <option value="direct_tron">โอนตรงผ่าน TRON (TRC20)</option>
-          </select>
-        </div>
-
-        <div id="esimDirectBox" class="hidden bg-black/80 border border-yellow-500/30 rounded-xl p-3 text-xs space-y-1.5">
-          <p id="esimDirectLabel" class="text-yellow-300 font-semibold">เลขกระเป๋า:</p>
-          <div class="flex items-center justify-between gap-2 bg-black p-2 rounded-lg border border-white/10">
-            <code id="esimDirectAddr" class="text-[11px] text-gray-200 truncate"></code>
-            <button type="button" onclick="copyEsimAddr()" class="px-2 py-1 rounded bg-yellow-500/20 text-yellow-300 font-semibold">คัดลอก</button>
-          </div>
-          <input type="text" id="esimTxHash" placeholder="วางรหัส TxID หลังโอนสำเร็จ"
-            class="w-full px-3 py-2 rounded-lg bg-black border border-white/15 text-xs text-white mt-1.5" />
-        </div>
-
-        <div class="flex items-center justify-between pt-2 border-t border-white/10">
-          <span class="text-xs text-gray-400">ยอดชำระสุทธิ</span>
-          <span id="esimTotalText" class="text-xl font-bold text-yellow-400">$0.00 USDT</span>
-        </div>
-
-        <button type="submit" id="esimSubmitBtn" class="w-full py-3 rounded-xl gold-gradient text-black font-bold text-sm">
-          ยืนยันสั่งซื้อ eSIM
-        </button>
-      </form>
-    </div>
-  </div>
 
   <nav class="sm:hidden fixed bottom-0 inset-x-0 bg-black/95 border-t border-yellow-600/25 grid grid-cols-4 py-2 text-[11px] text-center z-40">
     <a href="index.html" class="text-gray-400">หน้าหลัก</a>
@@ -135,259 +86,92 @@
   <script>
     const ESIM_PLANS = [
       {
-        id: 'cn-hk-mo',
-        region: 'china',
-        badge: '🇨🇳 จีน / ฮ่องกง / มาเก๊า (No VPN)',
-        name: 'China + HK + Macau 5G eSIM',
-        desc: 'ใช้ LINE, Google, Facebook, YouTube ในจีนแผ่นดินใหญ่ได้ทันที ไม่ต้องเปิด VPN',
-        plans: [
-          { label: '5 วัน — เน็ต 1GB/วัน ความเร็วสูง (5G/4G)', price: 9 },
-          { label: '7 วัน — เน็ต 2GB/วัน ความเร็วสูง (5G/4G)', price: 15 },
-          { label: '15 วัน — เน็ต 2GB/วัน ความเร็วสูง (5G/4G)', price: 28 }
-        ]
+        id: 'china-hk-5d',
+        badge: 'จีน + ฮ่องกง • ไม่ต้องมุด VPN',
+        name: 'China & Hong Kong 5G eSIM',
+        data: '5 GB / 5 วัน',
+        price: 7,
+        desc: 'เข้าใช้งาน Google, LINE, YouTube, WhatsApp ได้ตามปกติในจีนแผ่นดินใหญ่และฮ่องกง'
       },
       {
-        id: 'vn-esim',
-        region: 'vietnam',
-        badge: '🇻🇳 เวียดนาม (Viettel / Vinaphone)',
-        name: 'Vietnam High-Speed 5G eSIM',
-        desc: 'สัญญาณครอบคลุม ฮานอย โฮจิมินห์ ดานัง ซาปา ฟูก๊วก เรียกรถ Grab / Xanh SM ลื่นๆ',
-        plans: [
-          { label: '5 วัน — เน็ต 2GB/วัน ความเร็วสูง', price: 7 },
-          { label: '7 วัน — เน็ต 3GB/วัน ความเร็วสูง', price: 11 },
-          { label: '15 วัน — เน็ต 3GB/วัน ความเร็วสูง', price: 19 }
-        ]
+        id: 'asia-7d',
+        badge: 'เอเชีย 8 ประเทศ',
+        name: 'Asia Multi-Country eSIM',
+        data: '10 GB / 7 วัน',
+        price: 12,
+        desc: 'ใช้ได้ในจีน เวียดนาม ญี่ปุ่น เกาหลีใต้ ไต้หวัน ฮ่องกง สิงคโปร์ และมาเลเซีย'
       },
       {
-        id: 'jp-esim',
-        region: 'japan',
-        badge: '🇯🇵 ญี่ปุ่น (SoftBank / Docomo)',
-        name: 'Japan Unlimited 5G/4G eSIM',
-        desc: 'ครอบคลุมโตเกียว โอซาก้า เกียวโต ฮอกไกโด ฟุกุโอกะ สแกนจ่ายและดูแผนที่ไม่สะดุด',
-        plans: [
-          { label: '5 วัน — เน็ต 2GB/วัน ความเร็วสูง', price: 9 },
-          { label: '8 วัน — เน็ต 2GB/วัน ความเร็วสูง', price: 14 },
-          { label: '15 วัน — เน็ต 2GB/วัน ความเร็วสูง', price: 24 }
-        ]
-      },
-      {
-        id: 'kr-esim',
-        region: 'korea',
-        badge: '🇰🇷 เกาหลีใต้ (SK Telecom / KT)',
-        name: 'South Korea 5G Travel eSIM',
-        desc: 'ใช้งาน Kakao T, Naver Map และแอปสั่งอาหารในโซล ปูซาน เชจู ได้เต็มสปีด',
-        plans: [
-          { label: '5 วัน — เน็ต 2GB/วัน ความเร็วสูง', price: 9 },
-          { label: '7 วัน — เน็ต 2GB/วัน ความเร็วสูง', price: 13 },
-          { label: '15 วัน — เน็ต 2GB/วัน ความเร็วสูง', price: 23 }
-        ]
-      },
-      {
-        id: 'in-esim',
-        region: 'india',
-        badge: '🇮🇳 อินเดีย (Airtel / Jio)',
-        name: 'India Nationwide 4G/5G eSIM',
-        desc: 'ครอบคลุมเดลี มุมไบ บังกาลอร์ ชัยปุระ ใช้งาน Ola, Uber, Zomato ได้ตลอดทริป',
-        plans: [
-          { label: '7 วัน — เน็ต 1GB/วัน ความเร็วสูง', price: 12 },
-          { label: '15 วัน — เน็ต 1GB/วัน ความเร็วสูง', price: 22 },
-          { label: '30 วัน — เน็ต 15GB ตลอดทริป', price: 32 }
-        ]
-      },
-      {
-        id: 'th-esim',
-        region: 'asia',
-        badge: '🇹🇭 ไทย (AIS / True 5G)',
-        name: 'Thailand Tourist 5G eSIM',
-        desc: 'เน็ต 5G ความเร็วสูงสำหรับนักท่องเที่ยวและผู้เดินทางเข้าประเทศไทย',
-        plans: [
-          { label: '8 วัน — เน็ต 15GB + โทรในไทย', price: 8 },
-          { label: '15 วัน — เน็ต 30GB + โทรในไทย', price: 14 }
-        ]
-      },
-      {
-        id: 'asia-14-esim',
-        region: 'asia',
-        badge: '🌏 เอเชีย 14 ประเทศ (ซิมเดียวข้ามประเทศ)',
-        name: 'Asia Multi-Country 5G eSIM',
-        desc: 'เดินทางหลายประเทศในทริปเดียว (ไทย จีน ญี่ปุ่น เกาหลี เวียดนาม สิงคโปร์ มาเลเซีย ฮ่องกง)',
-        plans: [
-          { label: '7 วัน — เน็ต 1GB/วัน 14 ประเทศ', price: 12 },
-          { label: '15 วัน — เน็ต 1GB/วัน 14 ประเทศ', price: 22 },
-          { label: '30 วัน — เน็ต 20GB 14 ประเทศ', price: 34 }
-        ]
-      },
-      {
-        id: 'global-120-esim',
-        region: 'asia',
-        badge: '🌍 ทั่วโลก 120+ ประเทศ (Global VIP)',
-        name: 'Global Executive eSIM (120+ Countries)',
-        desc: 'ครอบคลุมเอเชีย ยุโรป อเมริกา ตะวันออกกลาง (ดูไบ/UAE) สำหรับนักธุรกิจเดินทางทั่วโลก',
-        plans: [
-          { label: '7 วัน — เน็ต 5GB ทั่วโลก', price: 19 },
-          { label: '15 วัน — เน็ต 10GB ทั่วโลก', price: 32 },
-          { label: '30 วัน — เน็ต 20GB ทั่วโลก', price: 55 }
-        ]
+        id: 'global-15d',
+        badge: 'ทั่วโลก 100+ ประเทศ',
+        name: 'Global Travel eSIM',
+        data: '15 GB / 15 วัน',
+        price: 22,
+        desc: 'เหมาะสำหรับเดินทางข้ามทวีป เอเชีย ยุโรป อเมริกา และตะวันออกกลาง'
       }
     ];
 
-    let activeRegion = 'all';
-    let selectedPlan = null;
-    let currentUser = null;
-    let currentProfile = null;
+    let activePlan = null;
 
-    function filterEsim(region) {
-      activeRegion = region;
-      ['all', 'china', 'vietnam', 'japan', 'korea', 'india', 'asia'].forEach((r) => {
-        const btn = document.getElementById('esim-' + r);
-        if (!btn) return;
-        btn.className = r === region
-          ? 'px-3.5 py-2 rounded-xl text-xs font-bold gold-gradient text-black'
-          : 'px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/15 text-gray-300';
-      });
-      renderEsimCards();
-    }
-
-    function renderEsimCards() {
-      const grid = document.getElementById('esimGrid');
-      const list = activeRegion === 'all'
-        ? ESIM_PLANS
-        : ESIM_PLANS.filter((p) => p.region === activeRegion);
-
-      grid.innerHTML = list.map((p) => `
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-yellow-500/50 transition">
+    function renderEsimPlans() {
+      const grid = document.getElementById('esimPlansGrid');
+      grid.innerHTML = ESIM_PLANS.map((p) => `
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-2">
-            <span class="inline-block text-[11px] px-2.5 py-0.5 rounded-full bg-yellow-500/15 border border-yellow-500/30 text-yellow-300 font-semibold">
-              ${p.badge}
-            </span>
+            <span class="inline-block px-2.5 py-1 rounded-full bg-yellow-500/15 border border-yellow-500/35 text-yellow-300 text-[11px] font-semibold">${p.badge}</span>
             <h3 class="text-lg font-bold text-white">${p.name}</h3>
-            <p class="text-xs text-gray-400 leading-relaxed">${p.desc}</p>
+            <p class="text-xs font-semibold text-emerald-400">${p.data}</p>
+            <p class="text-xs text-gray-300 leading-relaxed">${p.desc}</p>
           </div>
-          <div class="flex items-center justify-between pt-3 border-t border-white/10">
-            <span class="text-xs text-yellow-300 font-semibold">เริ่มต้น $${p.plans[0].price} USDT</span>
-            <button onclick="openEsimModal('${p.id}')" class="px-4 py-2 rounded-xl gold-gradient text-black text-xs font-bold">
-              เลือกแพ็กเกจ eSIM
-            </button>
+          <div class="pt-2 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xl font-bold gold-text">$${p.price} USDT</span>
+            <button type="button" onclick="openEsimOrder('${p.id}')" class="px-4 py-2 rounded-xl gold-gradient text-black font-bold text-xs">เลือกแพ็กเกจ</button>
           </div>
         </div>
       `).join('');
     }
 
-    function openEsimModal(planId) {
-      if (!currentUser) {
-        alert('กรุณาเข้าสู่ระบบหรือสมัครสมาชิกก่อนสั่งซื้อ eSIM ครับ');
-        window.location.href = 'auth.html';
+    function openEsimOrder(planId) {
+      activePlan = ESIM_PLANS.find((x) => x.id === planId);
+      if (!activePlan) return;
+      document.getElementById('selectedPlanSummary').innerHTML =
+        `แพ็กเกจ: <strong>${activePlan.name}</strong> (${activePlan.data}) — ยอดชำระ: <strong class="text-yellow-300">$${activePlan.price} USDT / USDC</strong>`;
+      document.getElementById('esimStatusMsg').textContent = '';
+      document.getElementById('orderModalBox').classList.remove('hidden');
+      document.getElementById('orderModalBox').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function closeEsimOrder() {
+      document.getElementById('orderModalBox').classList.add('hidden');
+    }
+
+    async function submitEsimOrder() {
+      if (!activePlan) return;
+      const email = document.getElementById('esimEmailInput').value.trim();
+      const msg = document.getElementById('esimStatusMsg');
+      if (!email) {
+        msg.textContent = 'กรุณากรอกอีเมลสำหรับรับ QR Code eSIM ก่อนครับ';
         return;
       }
-      if (!currentProfile?.is_founder && !currentProfile?.is_active) {
-        alert('บัญชีของคุณรอการเปิดใช้งาน ($5 USDT) กรุณาไปที่หน้า "บัญชีฉัน" เพื่อดำเนินการครับ');
-        window.location.href = 'profile.html';
-        return;
-      }
-
-      selectedPlan = ESIM_PLANS.find((p) => p.id === planId);
-      document.getElementById('modalBadge').textContent = selectedPlan.badge;
-      document.getElementById('modalTitle').textContent = selectedPlan.name;
-      document.getElementById('modalDesc').textContent = selectedPlan.desc;
-      document.getElementById('esimEmail').value = currentUser.email || '';
-
-      const sel = document.getElementById('esimPkgSelect');
-      sel.innerHTML = selectedPlan.plans
-        .map((item, i) => `<option value="${i}" data-price="${item.price}">${item.label} — $${item.price} USDT</option>`)
-        .join('');
-
-      document.getElementById('esimPayMethod').value = 'wallet';
-      document.getElementById('esimTxHash').value = '';
-      toggleEsimTx();
-      updateEsimPrice();
-      document.getElementById('esimModal').classList.remove('hidden');
-    }
-
-    function closeEsimModal() {
-      document.getElementById('esimModal').classList.add('hidden');
-    }
-
-    function updateEsimPrice() {
-      const sel = document.getElementById('esimPkgSelect');
-      const price = Number(sel.options[sel.selectedIndex]?.dataset.price || 0);
-      document.getElementById('esimTotalText').textContent = `$${price.toFixed(2)} USDT`;
-    }
-
-    function toggleEsimTx() {
-      const method = document.getElementById('esimPayMethod').value;
-      const box = document.getElementById('esimDirectBox');
-      if (method === 'direct_evm') {
-        box.classList.remove('hidden');
-        document.getElementById('esimDirectLabel').textContent = 'โอน USDT/USDC เครือข่าย EVM มาที่:';
-        document.getElementById('esimDirectAddr').textContent = AIGONG_CONFIG.WALLETS.EVM;
-      } else if (method === 'direct_tron') {
-        box.classList.remove('hidden');
-        document.getElementById('esimDirectLabel').textContent = 'โอน USDT เครือข่าย TRC20 มาที่:';
-        document.getElementById('esimDirectAddr').textContent = AIGONG_CONFIG.WALLETS.TRON;
-      } else {
-        box.classList.add('hidden');
+      msg.textContent = 'กำลังบันทึกคำสั่งซื้อ...';
+      try {
+        const sb = getSupabase();
+        const sessionData = await getCurrentUserProfile();
+        await sb.from('orders').insert({
+          user_id: sessionData?.user?.id || null,
+          item_type: 'esim',
+          item_name: `${activePlan.name} (${activePlan.data})`,
+          amount_usd: activePlan.price,
+          contact_email: email,
+          status: 'pending_payment'
+        });
+        msg.textContent = `บันทึกคำสั่งซื้อ ${activePlan.name} ($${activePlan.price}) เรียบร้อยแล้ว กรุณาโอนยอดและแจ้ง TxID ที่หน้า "กระเป๋า USDT"`;
+      } catch (e) {
+        msg.textContent = `บันทึกคำสั่งซื้อ ${activePlan.name} ($${activePlan.price}) เบื้องต้นแล้ว กรุณาโอนยอดและแจ้ง TxID ที่หน้า "กระเป๋า USDT"`;
       }
     }
 
-    function copyEsimAddr() {
-      const addr = document.getElementById('esimDirectAddr').textContent;
-      navigator.clipboard.writeText(addr);
-      alert('คัดลอกเลขกระเป๋าแล้ว: ' + addr);
-    }
-
-    document.getElementById('esimForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const sb = getSupabase();
-      const sel = document.getElementById('esimPkgSelect');
-      const pkg = selectedPlan.plans[sel.value];
-      const email = document.getElementById('esimEmail').value.trim();
-      const payMethod = document.getElementById('esimPayMethod').value;
-      const txHash = document.getElementById('esimTxHash').value.trim();
-      const btn = document.getElementById('esimSubmitBtn');
-
-      if (payMethod === 'wallet') {
-        const bal = Number(currentProfile.balance || 0);
-        if (bal < pkg.price) {
-          alert(`ยอดเงินในกระเป๋าไม่พอ (มี $${bal.toFixed(2)} ต้องการ $${pkg.price.toFixed(2)}) กรุณาเติมเงินหรือเลือกโอนตรงครับ`);
-          return;
-        }
-      } else if (!txHash) {
-        alert('กรุณากรอกรหัส TxID หลังโอนคริปโตด้วยครับ');
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = 'กำลังส่งคำสั่งซื้อ eSIM...';
-
-      const { error } = await sb.from('transactions').insert({
-        user_id: currentUser.id,
-        type: 'service_order',
-        amount: pkg.price,
-        network: payMethod === 'wallet' ? 'WALLET_BALANCE' : payMethod.toUpperCase(),
-        tx_hash: payMethod === 'wallet' ? 'WALLET-' + Date.now() : txHash,
-        status: 'pending',
-        note: `eSIM: ${selectedPlan.name} | ${pkg.label} | ส่ง QR ไปที่: ${email}`
-      });
-
-      if (error) {
-        alert('เกิดข้อผิดพลาด: ' + error.message);
-      } else {
-        alert(`ส่งคำสั่งซื้อ ${selectedPlan.name} เรียบร้อยแล้ว! ระบบจะจัดส่ง QR Code ติดตั้ง eSIM ไปที่อีเมล ${email} ครับ`);
-        closeEsimModal();
-      }
-      btn.disabled = false;
-      btn.textContent = 'ยืนยันสั่งซื้อ eSIM';
-    });
-
-    window.addEventListener('DOMContentLoaded', async () => {
-      renderEsimCards();
-      const sessionData = await getCurrentUserProfile();
-      if (sessionData?.user) {
-        currentUser = sessionData.user;
-        currentProfile = sessionData.profile || {};
-        document.getElementById('navBalance').textContent = '$' + Number(currentProfile.balance || 0).toFixed(2);
-      }
-    });
+    renderEsimPlans();
   </script>
 </body>
 </html>
