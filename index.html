@@ -8,9 +8,9 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
     body {
-      font-family: 'Prompt', 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Prompt', 'Plus Jakarta Sans', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Devanagari', sans-serif;
       background-color: #070709;
       color: #F5F5F7;
     }
@@ -50,7 +50,7 @@
       </div>
 
       <div class="flex items-center gap-2 text-xs sm:text-sm" id="navAuthArea">
-        <a href="wallet.html" class="px-3.5 py-2 rounded-xl border border-yellow-500/40 text-yellow-300 font-semibold hover:bg-yellow-500/10">กระเป๋า USDT</a>
+        <a href="wallet.html" id="navWalletBtn" class="px-3.5 py-2 rounded-xl border border-yellow-500/40 text-yellow-300 font-semibold hover:bg-yellow-500/10">กระเป๋า USDT</a>
         <a href="auth.html" id="navLoginBtn" class="px-4 py-2 rounded-xl gold-gradient text-black font-bold">เข้าสู่ระบบ / สมัคร</a>
       </div>
     </div>
@@ -61,7 +61,7 @@
     <section class="glass-card rounded-3xl p-7 sm:p-12 relative overflow-hidden">
       <div class="max-w-3xl space-y-5">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-yellow-500/15 border border-yellow-500/40 text-yellow-300 text-xs font-semibold">
-          <span>★ FOUNDER PRIVILEGE:</span>
+          <span id="founderBadgeLabel">★ FOUNDER PRIVILEGE:</span>
           <span id="founderCounterText">สิทธิ์สมัครฟรีสำหรับ 1,000 คนแรก (กำลังตรวจสอบโควตา...)</span>
         </div>
 
@@ -77,10 +77,10 @@
           <a href="auth.html" id="heroPrimaryBtn" class="px-6 py-3.5 rounded-xl gold-gradient text-black font-bold text-sm shadow-lg shadow-yellow-500/10">
             สมัครสมาชิกฟรี (1,000 คนแรก)
           </a>
-          <a href="vouchers.html" class="px-6 py-3.5 rounded-xl bg-white/5 border border-yellow-500/40 text-yellow-300 font-semibold text-sm hover:bg-yellow-500/10">
+          <a href="vouchers.html" id="heroVouchersBtn" class="px-6 py-3.5 rounded-xl bg-white/5 border border-yellow-500/40 text-yellow-300 font-semibold text-sm hover:bg-yellow-500/10">
             ดูวอเชอร์ &amp; แอปทั้งหมด
           </a>
-          <a href="esim.html" class="px-6 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white font-semibold text-sm hover:border-yellow-500">
+          <a href="esim.html" id="heroEsimBtn" class="px-6 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white font-semibold text-sm hover:border-yellow-500">
             ✈️ ซื้อเน็ตต่างประเทศ eSIM
           </a>
         </div>
@@ -90,59 +90,59 @@
     <section class="space-y-4">
       <div class="flex items-end justify-between">
         <div>
-          <span class="text-xs uppercase tracking-widest text-yellow-400 font-semibold">Global Lifestyle &amp; Dining</span>
-          <h2 class="text-xl sm:text-2xl font-bold text-white mt-0.5">เลือกบริการตามประเทศและหมวดหมู่</h2>
+          <span id="secSubLabel" class="text-xs uppercase tracking-widest text-yellow-400 font-semibold">Global Lifestyle &amp; Dining</span>
+          <h2 id="secTitle" class="text-xl sm:text-2xl font-bold text-white mt-0.5">เลือกบริการตามประเทศและหมวดหมู่</h2>
         </div>
-        <a href="vouchers.html" class="text-xs text-yellow-400 hover:underline">ดูทั้งหมด →</a>
+        <a href="vouchers.html" id="viewAllLink" class="text-xs text-yellow-400 hover:underline">ดูทั้งหมด →</a>
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
         <a href="vouchers.html?cat=thai" class="glass-card rounded-2xl p-4 hover:border-emerald-400 transition space-y-1.5">
           <span class="text-2xl">🇹🇭</span>
-          <h3 class="font-bold text-white text-sm sm:text-base">ประเทศไทย</h3>
+          <h3 id="catThaiTitle" class="font-bold text-white text-sm sm:text-base">ประเทศไทย</h3>
           <p class="text-xs text-gray-400">LINE MAN, Grab, 7-Eleven, ปตท., โลตัส, บิ๊กซี, Shopee</p>
         </a>
 
         <a href="vouchers.html?cat=china" class="glass-card rounded-2xl p-4 hover:border-sky-400 transition space-y-1.5">
           <span class="text-2xl">🇨🇳</span>
-          <h3 class="font-bold text-white text-sm sm:text-base">ประเทศจีน</h3>
+          <h3 id="catChinaTitle" class="font-bold text-white text-sm sm:text-base">ประเทศจีน</h3>
           <p class="text-xs text-gray-400">Alipay, WeChat Pay, Didi, Meituan, Taobao, 1688</p>
         </a>
 
         <a href="vouchers.html?cat=vietnam" class="glass-card rounded-2xl p-4 hover:border-red-400 transition space-y-1.5">
           <span class="text-2xl">🇻🇳</span>
-          <h3 class="font-bold text-white text-sm sm:text-base">เวียดนาม</h3>
+          <h3 id="catVietnamTitle" class="font-bold text-white text-sm sm:text-base">เวียดนาม</h3>
           <p class="text-xs text-gray-400">Grab VN, Xanh SM (VinFast), Be, MoMo, ZaloPay</p>
         </a>
 
         <a href="vouchers.html?cat=japan" class="glass-card rounded-2xl p-4 hover:border-rose-400 transition space-y-1.5">
           <span class="text-2xl">🇯🇵</span>
-          <h3 class="font-bold text-white text-sm sm:text-base">ญี่ปุ่น</h3>
+          <h3 id="catJapanTitle" class="font-bold text-white text-sm sm:text-base">ญี่ปุ่น</h3>
           <p class="text-xs text-gray-400">Sukiya, Yoshinoya, Uber Eats JP, GO Taxi</p>
         </a>
 
         <a href="vouchers.html?cat=korea" class="glass-card rounded-2xl p-4 hover:border-indigo-400 transition space-y-1.5">
           <span class="text-2xl">🇰🇷</span>
-          <h3 class="font-bold text-white text-sm sm:text-base">เกาหลีใต้</h3>
+          <h3 id="catKoreaTitle" class="font-bold text-white text-sm sm:text-base">เกาหลีใต้</h3>
           <p class="text-xs text-gray-400">Baedal Minjok, Kakao T, Olive Young, CU/GS25</p>
         </a>
 
         <a href="vouchers.html?cat=india" class="glass-card rounded-2xl p-4 hover:border-orange-400 transition space-y-1.5">
           <span class="text-2xl">🇮🇳</span>
-          <h3 class="font-bold text-white text-sm sm:text-base">อินเดีย</h3>
+          <h3 id="catIndiaTitle" class="font-bold text-white text-sm sm:text-base">อินเดีย</h3>
           <p class="text-xs text-gray-400">Zomato, Swiggy, Ola Cabs, Uber India, Flipkart</p>
         </a>
 
         <a href="vouchers.html?cat=global" class="glass-card rounded-2xl p-4 hover:border-purple-400 transition space-y-1.5">
           <span class="text-2xl">🌍</span>
-          <h3 class="font-bold text-white text-sm sm:text-base">ช้อปปิ้ง &amp; บันเทิง</h3>
+          <h3 id="catGlobalTitle" class="font-bold text-white text-sm sm:text-base">ช้อปปิ้ง &amp; บันเทิง</h3>
           <p class="text-xs text-gray-400">Amazon, Netflix, Spotify, YouTube, Apple, Steam</p>
         </a>
 
         <a href="esim.html" class="glass-card rounded-2xl p-4 hover:border-amber-400 transition space-y-1.5">
           <span class="text-2xl">✈️</span>
-          <h3 class="font-bold text-white text-sm sm:text-base">eSIM &amp; ตั๋วเดินทาง</h3>
-          <p class="text-xs text-gray-400">เน็ตต่างประเทศ (จีนไม่ต้องมุด VPN), Trip.com, Agoda</p>
+          <h3 id="catEsimTitle" class="font-bold text-white text-sm sm:text-base">eSIM &amp; ตั๋วเดินทาง</h3>
+          <p id="catEsimDesc" class="text-xs text-gray-400">เน็ตต่างประเทศ (จีนไม่ต้องมุด VPN), Trip.com, Agoda</p>
         </a>
       </div>
     </section>
@@ -150,8 +150,8 @@
     <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
       <div class="glass-card rounded-2xl p-6 space-y-3">
         <span class="text-xs uppercase tracking-widest text-yellow-400 font-bold">Membership Model</span>
-        <h3 class="text-xl font-bold text-white">สิทธิ์พิเศษสมาชิก Founder &amp; มาตรฐาน</h3>
-        <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
+        <h3 id="memTitle" class="text-xl font-bold text-white">สิทธิ์พิเศษสมาชิก Founder &amp; มาตรฐาน</h3>
+        <ul id="memList" class="space-y-2 text-xs sm:text-sm text-gray-300">
           <li>• <strong class="text-yellow-300">1,000 คนแรก:</strong> สมัครฟรีและเปิดใช้งานระบบได้ทันทีตลอดชีพ ($0)</li>
           <li>• <strong class="text-white">สมาชิกคนที่ 1,001 เป็นต้นไป:</strong> ค่าเปิดใช้งานครั้งเดียวตลอดชีพเพียง <strong class="text-yellow-300">$5 USDT / USDC</strong></li>
           <li>• รองรับการโอนผ่าน <strong class="text-white">EVM (BEP20 / Polygon / Arbitrum / Base)</strong> และ <strong class="text-white">TRON (TRC20)</strong></li>
@@ -160,8 +160,8 @@
 
       <div class="glass-card rounded-2xl p-6 space-y-3">
         <span class="text-xs uppercase tracking-widest text-emerald-400 font-bold">2-Tier Affiliate Program</span>
-        <h3 class="text-xl font-bold text-white">แนะนำเพื่อนรับค่าคอมมิชชัน 2 ชั้น</h3>
-        <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
+        <h3 id="affTitle" class="text-xl font-bold text-white">แนะนำเพื่อนรับค่าคอมมิชชัน 2 ชั้น</h3>
+        <ul id="affList" class="space-y-2 text-xs sm:text-sm text-gray-300">
           <li>• <strong class="text-emerald-400">ชั้นที่ 1 (Direct Referral):</strong> รับคอมมิชชันทันที <strong class="text-white">20%</strong></li>
           <li>• <strong class="text-emerald-400">ชั้นที่ 2 (Sub-Referral):</strong> รับคอมมิชชันต่อเนื่อง <strong class="text-white">10%</strong></li>
           <li>• รับลิงก์แนะนำส่วนตัวได้ทันทีในหน้า <a href="profile.html" class="text-yellow-300 underline">บัญชีฉัน (Profile)</a></li>
@@ -176,13 +176,13 @@
       <div class="flex items-center justify-between border-b border-white/10 pb-2">
         <div>
           <p class="text-xs font-bold text-yellow-300">✦ AI GONG CONCIERGE</p>
-          <p class="text-[11px] text-gray-400">ผู้ช่วยแนะนำแอป วอเชอร์ &amp; eSIM ทั่วโลก</p>
+          <p id="conciergeSub" class="text-[11px] text-gray-400">ผู้ช่วยแนะนำแอป วอเชอร์ &amp; eSIM ทั่วโลก</p>
         </div>
         <button onclick="toggleConcierge()" class="text-gray-400 hover:text-white text-sm">✕</button>
       </div>
 
       <div id="conciergeMessages" class="h-52 overflow-y-auto space-y-2 text-xs pr-1">
-        <div class="bg-white/5 rounded-xl p-2.5 text-gray-200">
+        <div id="conciergeWelcome" class="bg-white/5 rounded-xl p-2.5 text-gray-200">
           สวัสดีครับ! ผมคือ <strong>AI Concierge</strong> อยากเดินทางไปประเทศไหน หรือต้องการเติมแอปอะไร เลือกหัวข้อด้านล่างหรือพิมพ์ถามได้เลยครับ
         </div>
       </div>
@@ -196,7 +196,7 @@
 
       <form onsubmit="submitConcierge(event)" class="flex gap-1.5">
         <input type="text" id="conciergeInput" placeholder="พิมพ์คำถามที่นี่..." class="flex-1 px-3 py-2 rounded-xl bg-black border border-white/15 text-xs text-white" />
-        <button type="submit" class="px-3 py-2 rounded-xl gold-gradient text-black font-bold text-xs">ส่ง</button>
+        <button type="submit" id="conciergeSendBtn" class="px-3 py-2 rounded-xl gold-gradient text-black font-bold text-xs">ส่ง</button>
       </form>
     </div>
 
@@ -206,64 +206,342 @@
   </div>
 
   <nav class="sm:hidden fixed bottom-0 inset-x-0 bg-black/95 border-t border-yellow-600/25 grid grid-cols-4 py-2 text-[11px] text-center z-40">
-    <a href="index.html" class="text-yellow-400 font-bold">หน้าหลัก</a>
-    <a href="vouchers.html" class="text-gray-400">บริการทั้งหมด</a>
-    <a href="esim.html" class="text-gray-400">eSIM</a>
-    <a href="wallet.html" class="text-gray-400">กระเป๋าเงิน</a>
+    <a href="index.html" id="mnavHome" class="text-yellow-400 font-bold">หน้าหลัก</a>
+    <a href="vouchers.html" id="mnavVouchers" class="text-gray-400">บริการทั้งหมด</a>
+    <a href="esim.html" id="mnavEsim" class="text-gray-400">eSIM</a>
+    <a href="wallet.html" id="mnavWallet" class="text-gray-400">กระเป๋าเงิน</a>
   </nav>
 
   <script>
+    let currentLang = 'th';
+    let founderRemainCount = null;
+
     const HOME_I18N = {
       th: {
+        founderLabel: '★ FOUNDER PRIVILEGE:',
+        founderLoading: 'สิทธิ์สมัครฟรีสำหรับ 1,000 คนแรก (กำลังตรวจสอบโควตา...)',
+        founderRemain: 👎 => `เหลือสิทธิ์สมัครฟรีอีก ${n.toLocaleString()} ที่นั่ง จาก 1,000 คนแรก!`,
+        founderFull: 'สิทธิ์ Founder 1,000 คนแรกเต็มแล้ว (ค่าเปิดใช้งาน $5 ตลอดชีพ)',
         heroTitle: 'ใช้จ่ายคริปโต <span class="gold-text">USDT / USDC</span><br/>ในชีวิตจริงและการเดินทางทั่วเอเชีย',
         heroSubtitle: 'ครบจบในที่เดียว ทั้งเรียกรถ สั่งอาหาร ร้านสะดวกซื้อ เติมน้ำมัน วอเชอร์สตรีมมิ่ง และเน็ตต่างประเทศ eSIM ครอบคลุม 🇹🇭 ไทย • 🇨🇳 จีน • 🇻🇳 เวียดนาม • 🇯🇵 ญี่ปุ่น • 🇰🇷 เกาหลี • 🇮🇳 อินเดีย และทั่วโลก',
-        loginBtn: 'เข้าสู่ระบบ / สมัคร'
+        primaryBtn: 'สมัครสมาชิกฟรี (1,000 คนแรก)',
+        vouchersBtn: 'ดูวอเชอร์ & แอปทั้งหมด',
+        esimBtn: '✈️ ซื้อเน็ตต่างประเทศ eSIM',
+        walletBtn: 'กระเป๋า USDT',
+        loginBtn: 'เข้าสู่ระบบ / สมัคร',
+        secTitle: 'เลือกบริการตามประเทศและหมวดหมู่',
+        viewAll: 'ดูทั้งหมด →',
+        catThai: 'ประเทศไทย',
+        catChina: 'ประเทศจีน',
+        catVietnam: 'เวียดนาม',
+        catJapan: 'ญี่ปุ่น',
+        catKorea: 'เกาหลีใต้',
+        catIndia: 'อินเดีย',
+        catGlobal: 'ช้อปปิ้ง & บันเทิง',
+        catEsim: 'eSIM & ตั๋วเดินทาง',
+        catEsimDesc: 'เน็ตต่างประเทศ (จีนไม่ต้องมุด VPN), Trip.com, Agoda',
+        memTitle: 'สิทธิ์พิเศษสมาชิก Founder & มาตรฐาน',
+        memList: '<li>• <strong class="text-yellow-300">1,000 คนแรก:</strong> สมัครฟรีและเปิดใช้งานระบบได้ทันทีตลอดชีพ ($0)</li><li>• <strong class="text-white">สมาชิกคนที่ 1,001 เป็นต้นไป:</strong> ค่าเปิดใช้งานครั้งเดียวตลอดชีพเพียง <strong class="text-yellow-300">$5 USDT / USDC</strong></li><li>• รองรับการโอนผ่าน <strong class="text-white">EVM (BEP20 / Polygon / Arbitrum / Base)</strong> และ <strong class="text-white">TRON (TRC20)</strong></li>',
+        affTitle: 'แนะนำเพื่อนรับค่าคอมมิชชัน 2 ชั้น',
+        affList: '<li>• <strong class="text-emerald-400">ชั้นที่ 1 (Direct Referral):</strong> รับคอมมิชชันทันที <strong class="text-white">20%</strong></li><li>• <strong class="text-emerald-400">ชั้นที่ 2 (Sub-Referral):</strong> รับคอมมิชชันต่อเนื่อง <strong class="text-white">10%</strong></li><li>• รับลิงก์แนะนำส่วนตัวได้ทันทีในหน้า <a href="profile.html" class="text-yellow-300 underline">บัญชีฉัน (Profile)</a></li>',
+        conciergeSub: 'ผู้ช่วยแนะนำแอป วอเชอร์ & eSIM ทั่วโลก',
+        conciergeWelcome: 'สวัสดีครับ! ผมคือ <strong>AI Concierge</strong> อยากเดินทางไปประเทศไหน หรือต้องการเติมแอปอะไร เลือกหัวข้อด้านล่างหรือพิมพ์ถามได้เลยครับ',
+        conciergePlaceholder: 'พิมพ์คำถามที่นี่...',
+        sendBtn: 'ส่ง',
+        mHome: 'หน้าหลัก',
+        mVouchers: 'บริการทั้งหมด',
+        mEsim: 'eSIM',
+        mWallet: 'กระเป๋าเงิน'
       },
       en: {
+        founderLabel: '★ FOUNDER PRIVILEGE:',
+        founderLoading: 'Free lifetime access for first 1,000 members (checking quota...)',
+        founderRemain: 👎 => `${n.toLocaleString()} free Founder spots left out of 1,000!`,
+        founderFull: 'First 1,000 Founder spots full ($5 lifetime activation applies)',
         heroTitle: 'Spend <span class="gold-text">USDT / USDC</span><br/>Across Daily Life &amp; Asian Travel',
         heroSubtitle: 'Rides, food delivery, convenience stores, fuel, streaming vouchers, and instant Travel eSIM across Thailand, China, Vietnam, Japan, Korea, India &amp; Global.',
-        loginBtn: 'Sign In / Join'
+        primaryBtn: 'Join Free (First 1,000)',
+        vouchersBtn: 'Explore All Vouchers & Apps',
+        esimBtn: '✈️ Buy Travel eSIM',
+        walletBtn: 'USDT Wallet',
+        loginBtn: 'Sign In / Join',
+        secTitle: 'Choose Services by Country & Category',
+        viewAll: 'View All →',
+        catThai: 'Thailand',
+        catChina: 'China',
+        catVietnam: 'Vietnam',
+        catJapan: 'Japan',
+        catKorea: 'South Korea',
+        catIndia: 'India',
+        catGlobal: 'Shopping & Entertainment',
+        catEsim: 'eSIM & Travel Booking',
+        catEsimDesc: 'Global roaming eSIM (No VPN in China), Trip.com, Agoda',
+        memTitle: 'Founder & Standard Membership',
+        memList: '<li>• <strong class="text-yellow-300">First 1,000 Members:</strong> Free lifetime activation ($0)</li><li>• <strong class="text-white">Member #1,001+:</strong> One-time lifetime activation fee of <strong class="text-yellow-300">$5 USDT / USDC</strong></li><li>• Supports <strong class="text-white">EVM (BEP20 / Polygon / Arbitrum / Base)</strong> &amp; <strong class="text-white">TRON (TRC20)</strong></li>',
+        affTitle: '2-Tier Affiliate Commission',
+        affList: '<li>• <strong class="text-emerald-400">Tier 1 (Direct Referral):</strong> Instant <strong class="text-white">20%</strong> commission</li><li>• <strong class="text-emerald-400">Tier 2 (Sub-Referral):</strong> Ongoing <strong class="text-white">10%</strong> commission</li><li>• Get your referral link in <a href="profile.html" class="text-yellow-300 underline">My Profile</a></li>',
+        conciergeSub: 'Global Vouchers, Lifestyle Apps & eSIM Assistant',
+        conciergeWelcome: 'Hello! I am <strong>AI Concierge</strong>. Where are you traveling or which app voucher do you need? Ask below!',
+        conciergePlaceholder: 'Type your question...',
+        sendBtn: 'Send',
+        mHome: 'Home',
+        mVouchers: 'Services',
+        mEsim: 'eSIM',
+        mWallet: 'Wallet'
       },
       zh: {
+        founderLabel: '★ 创始会员特权：',
+        founderLoading: '前 1,000 名免费开通终身会员（正在查询名额...）',
+        founderRemain: 👎 => `前 1,000 名免费创始名额还剩 ${n.toLocaleString()} 个！`,
+        founderFull: '前 1,000 名免费名额已满（终身激活费 $5）',
         heroTitle: '使用 <span class="gold-text">USDT / USDC</span><br/>畅享亚洲出行与全球生活服务',
         heroSubtitle: '涵盖打车、外卖、便利店、加油、流媒体礼券及免翻墙国际 eSIM，支持泰国、中国、越南、日本、韩国、印度及全球。',
-        loginBtn: '登录 / 注册'
+        primaryBtn: '免费加入（前 1,000 名）',
+        vouchersBtn: '查看全部礼券与应用',
+        esimBtn: '✈️ 购买国际 eSIM',
+        walletBtn: 'USDT 钱包',
+        loginBtn: '登录 / 注册',
+        secTitle: '按国家与类别选择服务',
+        viewAll: '查看全部 →',
+        catThai: '泰国',
+        catChina: '中国',
+        catVietnam: '越南',
+        catJapan: '日本',
+        catKorea: '韩国',
+        catIndia: '印度',
+        catGlobal: '购物与娱乐',
+        catEsim: 'eSIM 与出行预订',
+        catEsimDesc: '国际流量 eSIM（中国免翻墙）、Trip.com、Agoda',
+        memTitle: '创始会员与标准会员方案',
+        memList: '<li>• <strong class="text-yellow-300">前 1,000 名用户：</strong> 免费开通终身使用（$0）</li><li>• <strong class="text-white">第 1,001 名起：</strong> 仅需一次性终身激活费 <strong class="text-yellow-300">$5 USDT / USDC</strong></li><li>• 支持 <strong class="text-white">EVM（BEP20 / Polygon / Arbitrum / Base）</strong> 与 <strong class="text-white">TRON（TRC20）</strong></li>',
+        affTitle: '二级推广佣金计划',
+        affList: '<li>• <strong class="text-emerald-400">一级推荐：</strong> 即时获得 <strong class="text-white">20%</strong> 佣金</li><li>• <strong class="text-emerald-400">二级推荐：</strong> 持续获得 <strong class="text-white">10%</strong> 佣金</li><li>• 前往 <a href="profile.html" class="text-yellow-300 underline">个人中心</a> 获取专属邀请链接</li>',
+        conciergeSub: '全球礼券、生活服务与 eSIM 智能向导',
+        conciergeWelcome: '您好！我是 <strong>AI Concierge</strong>。您计划前往哪个国家或需要充值哪类应用？欢迎随时提问！',
+        conciergePlaceholder: '请输入您的问题...',
+        sendBtn: '发送',
+        mHome: '首页',
+        mVouchers: '全部服务',
+        mEsim: 'eSIM',
+        mWallet: '钱包'
       },
       ja: {
+        founderLabel: '★ ファウンダー特典：',
+        founderLoading: '先着1,000名様 永久無料登録（残り枠を確認中...）',
+        founderRemain: 👎 => `先着1,000名の無料枠は残り ${n.toLocaleString()} 名です！`,
+        founderFull: '先着1,000名枠は満員です（永久利用 $5）',
         heroTitle: '<span class="gold-text">USDT / USDC</span> を<br/>アジア旅行と毎日の支払いに',
         heroSubtitle: '配車・フードデリバリー・コンビニ・外食バウチャー・海外eSIMまで、タイ・中国・ベトナム・日本・韓国・インドに対応。',
-        loginBtn: 'ログイン / 登録'
+        primaryBtn: '無料登録（先着1,000名）',
+        vouchersBtn: 'すべてのバウチャーを見る',
+        esimBtn: '✈️ 海外旅行用 eSIM を購入',
+        walletBtn: 'USDT ウォレット',
+        loginBtn: 'ログイン / 登録',
+        secTitle: '国・カテゴリーからサービスを選ぶ',
+        viewAll: 'すべて見る →',
+        catThai: 'タイ',
+        catChina: '中国',
+        catVietnam: 'ベトナム',
+        catJapan: '日本',
+        catKorea: '韓国',
+        catIndia: 'インド',
+        catGlobal: 'ショッピング＆エンタメ',
+        catEsim: 'eSIM＆旅行予約',
+        catEsimDesc: '海外eSIM（中国VPN不要）、Trip.com、Agoda',
+        memTitle: 'ファウンダー＆通常メンバーシップ',
+        memList: '<li>• <strong class="text-yellow-300">先着1,000名様：</strong> 永久無料で利用可能（$0）</li><li>• <strong class="text-white">1,001名様以降：</strong> 永久アクティベーション費用 <strong class="text-yellow-300">$5 USDT / USDC</strong></li><li>• <strong class="text-white">EVM（BEP20 / Polygon / Arbitrum / Base）</strong> および <strong class="text-white">TRON（TRC20）</strong> 対応</li>',
+        affTitle: '2段階アフィリエイト報酬',
+        affList: '<li>• <strong class="text-emerald-400">第1階層：</strong> すぐに <strong class="text-white">20%</strong> の報酬を獲得</li><li>• <strong class="text-emerald-400">第2階層：</strong> 継続して <strong class="text-white">10%</strong> の報酬を獲得</li><li>• <a href="profile.html" class="text-yellow-300 underline">マイページ</a> から紹介リンクを確認できます</li>',
+        conciergeSub: '海外バウチャー・生活アプリ・eSIM アシスタント',
+        conciergeWelcome: 'こんにちは！<strong>AI Concierge</strong> です。どの国へのご旅行やどのアプリをご希望ですか？お気軽にご質問ください。',
+        conciergePlaceholder: '質問を入力してください...',
+        sendBtn: '送信',
+        mHome: 'ホーム',
+        mVouchers: 'サービス',
+        mEsim: 'eSIM',
+        mWallet: 'ウォレット'
       },
       ko: {
+        founderLabel: '★ 파운더 혜택:',
+        founderLoading: '선착순 1,000명 평생 무료 가입 (잔여 인원 확인 중...)',
+        founderRemain: 👎 => `선착순 1,000명 무료 혜택 ${n.toLocaleString()}자리 남았습니다!`,
+        founderFull: '선착순 1,000명 마감 (평생 활성화 $5 적용)',
         heroTitle: '<span class="gold-text">USDT / USDC</span> 로<br/>아시아 여행과 일상을 한 번에',
         heroSubtitle: '택시 호출, 배달 앱, 편의점, 바우처, 해외 여행용 eSIM까지 태국·중국·베트남·일본·한국·인도 완벽 지원.',
-        loginBtn: '로그인 / 가입'
+        primaryBtn: '무료 가입 (선착순 1,000명)',
+        vouchersBtn: '전체 바우처 및 앱 보기',
+        esimBtn: '✈️ 해외 여행 eSIM 구매',
+        walletBtn: 'USDT 지갑',
+        loginBtn: '로그인 / 가입',
+        secTitle: '국가 및 카테고리별 서비스 선택',
+        viewAll: '전체 보기 →',
+        catThai: '태국',
+        catChina: '중국',
+        catVietnam: '베트남',
+        catJapan: '일본',
+        catKorea: '대한민국',
+        catIndia: '인도',
+        catGlobal: '쇼핑 및 엔터테인먼트',
+        catEsim: 'eSIM 및 여행 예약',
+        catEsimDesc: '해외 eSIM (중국 VPN 불필요), Trip.com, Agoda',
+        memTitle: '파운더 및 일반 멤버십',
+        memList: '<li>• <strong class="text-yellow-300">선착순 1,000명:</strong> 평생 무료 활성화 ($0)</li><li>• <strong class="text-white">1,001번째 회원부터:</strong> 평생 1회 활성화 비용 <strong class="text-yellow-300">$5 USDT / USDC</strong></li><li>• <strong class="text-white">EVM (BEP20 / Polygon / Arbitrum / Base)</strong> 및 <strong class="text-white">TRON (TRC20)</strong> 지원</li>',
+        affTitle: '2단계 추천 리워드 프로그램',
+        affList: '<li>• <strong class="text-emerald-400">1단계 추천:</strong> 즉시 <strong class="text-white">20%</strong> 커미션 지급</li><li>• <strong class="text-emerald-400">2단계 추천:</strong> 지속 <strong class="text-white">10%</strong> 커미션 지급</li><li>• <a href="profile.html" class="text-yellow-300 underline">내 프로필</a> 에서 추천 링크를 확인하세요</li>',
+        conciergeSub: '글로벌 바우처·라이프스타일 앱·eSIM 안내',
+        conciergeWelcome: '안녕하세요! <strong>AI Concierge</strong> 입니다. 어느 나라로 여행하시거나 어떤 앱 바우처가 필요하신가요?',
+        conciergePlaceholder: '질문을 입력하세요...',
+        sendBtn: '전송',
+        mHome: '홈',
+        mVouchers: '전체 서비스',
+        mEsim: 'eSIM',
+        mWallet: '지갑'
       },
       vi: {
+        founderLabel: '★ ƯU ĐÃI FOUNDER:',
+        founderLoading: 'Đăng ký miễn phí trọn đời cho 1.000 người đầu tiên (đang kiểm tra...)',
+        founderRemain: 👎 => `Còn ${n.toLocaleString()} suất miễn phí trong số 1.000 thành viên đầu tiên!`,
+        founderFull: 'Đã hết 1.000 suất miễn phí (phí kích hoạt trọn đời $5)',
         heroTitle: 'Chi tiêu <span class="gold-text">USDT / USDC</span><br/>cho đời sống &amp; du lịch châu Á',
         heroSubtitle: 'Đặt xe, giao đồ ăn, cửa hàng tiện lợi, voucher giải trí và eSIM du lịch quốc tế tại Thái Lan, Trung Quốc, Việt Nam, Nhật Bản, Hàn Quốc, Ấn Độ &amp; toàn cầu.',
-        loginBtn: 'Đăng nhập / Đăng ký'
+        primaryBtn: 'Đăng ký miễn phí (1.000 đầu tiên)',
+        vouchersBtn: 'Xem tất cả Voucher & Ứng dụng',
+        esimBtn: '✈️ Mua eSIM du lịch quốc tế',
+        walletBtn: 'Ví USDT',
+        loginBtn: 'Đăng nhập / Đăng ký',
+        secTitle: 'Chọn dịch vụ theo quốc gia & danh mục',
+        viewAll: 'Xem tất cả →',
+        catThai: 'Thái Lan',
+        catChina: 'Trung Quốc',
+        catVietnam: 'Việt Nam',
+        catJapan: 'Nhật Bản',
+        catKorea: 'Hàn Quốc',
+        catIndia: 'Ấn Độ',
+        catGlobal: 'Mua sắm & Giải trí',
+        catEsim: 'eSIM & Đặt vé du lịch',
+        catEsimDesc: 'eSIM quốc tế (Trung Quốc không cần VPN), Trip.com, Agoda',
+        memTitle: 'Gói thành viên Founder & Tiêu chuẩn',
+        memList: '<li>• <strong class="text-yellow-300">1.000 người đầu tiên:</strong> Kích hoạt miễn phí trọn đời ($0)</li><li>• <strong class="text-white">Từ thành viên thứ 1.001:</strong> Phí kích hoạt một lần trọn đời chỉ <strong class="text-yellow-300">$5 USDT / USDC</strong></li><li>• Hỗ trợ <strong class="text-white">EVM (BEP20 / Polygon / Arbitrum / Base)</strong> &amp; <strong class="text-white">TRON (TRC20)</strong></li>',
+        affTitle: 'Chương trình hoa hồng 2 tầng',
+        affList: '<li>• <strong class="text-emerald-400">Tầng 1 (Giới thiệu trực tiếp):</strong> Nhận ngay <strong class="text-white">20%</strong> hoa hồng</li><li>• <strong class="text-emerald-400">Tầng 2 (Giới thiệu gián tiếp):</strong> Nhận tiếp <strong class="text-white">10%</strong> hoa hồng</li><li>• Lấy link giới thiệu tại mục <a href="profile.html" class="text-yellow-300 underline">Tài khoản của tôi</a></li>',
+        conciergeSub: 'Trợ lý Voucher, Ứng dụng & eSIM toàn cầu',
+        conciergeWelcome: 'Xin chào! Tôi là <strong>AI Concierge</strong>. Bạn sắp đi nước nào hoặc cần nạp ứng dụng gì? Hãy hỏi tôi nhé!',
+        conciergePlaceholder: 'Nhập câu hỏi tại đây...',
+        sendBtn: 'Gửi',
+        mHome: 'Trang chủ',
+        mVouchers: 'Dịch vụ',
+        mEsim: 'eSIM',
+        mWallet: 'Ví tiền'
       },
       hi: {
+        founderLabel: '★ फाउंडर विशेषाधिकार:',
+        founderLoading: 'पहले 1,000 सदस्यों के लिए आजीवन निःशुल्क (कोटा जांचा जा रहा है...)',
+        founderRemain: 👎 => `पहले 1,000 में से ${n.toLocaleString()} निःशुल्क स्थान शेष हैं!`,
+        founderFull: 'पहले 1,000 निःशुल्क स्थान पूर्ण ($5 आजीवन सक्रियण शुल्क)',
         heroTitle: '<span class="gold-text">USDT / USDC</span> का उपयोग करें<br/>एशिया यात्रा और रोज़मर्रा की सेवाओं में',
         heroSubtitle: 'राइड, फूड डिलीवरी, शॉपिंग वाउचर और ट्रैवल eSIM — थाईलैंड, चीन, वियतनाम, जापान, कोरिया और भारत में उपलब्ध।',
-        loginBtn: 'लॉगिन / जुड़ें'
+        primaryBtn: 'निःशुल्क जुड़ें (पहले 1,000)',
+        vouchersBtn: 'सभी वाउचर और ऐप्स देखें',
+        esimBtn: '✈️ ट्रैवल eSIM खरीदें',
+        walletBtn: 'USDT वॉलेट',
+        loginBtn: 'लॉगिन / जुड़ें',
+        secTitle: 'देश और श्रेणी के अनुसार सेवा चुनें',
+        viewAll: 'सभी देखें →',
+        catThai: 'थाईलैंड',
+        catChina: 'चीन',
+        catVietnam: 'वियतनाम',
+        catJapan: 'जापान',
+        catKorea: 'दक्षिण कोरिया',
+        catIndia: 'भारत',
+        catGlobal: 'शॉपिंग और मनोरंजन',
+        catEsim: 'eSIM और यात्रा बुकिंग',
+        catEsimDesc: 'अंतरराष्ट्रीय eSIM (चीन में VPN की आवश्यकता नहीं), Trip.com, Agoda',
+        memTitle: 'फाउंडर और मानक सदस्यता',
+        memList: '<li>• <strong class="text-yellow-300">पहले 1,000 सदस्य:</strong> आजीवन निःशुल्क सक्रियण ($0)</li><li>• <strong class="text-white">1,001वें सदस्य से आगे:</strong> एक बार का आजीवन सक्रियण शुल्क केवल <strong class="text-yellow-300">$5 USDT / USDC</strong></li><li>• <strong class="text-white">EVM (BEP20 / Polygon / Arbitrum / Base)</strong> और <strong class="text-white">TRON (TRC20)</strong> समर्थित</li>',
+        affTitle: '2-स्तरीय एफिलिएट कमीशन',
+        affList: '<li>• <strong class="text-emerald-400">स्तर 1 (प्रत्यक्ष रेफरल):</strong> तुरंत <strong class="text-white">20%</strong> कमीशन</li><li>• <strong class="text-emerald-400">स्तर 2 (द्वितीय रेफरल):</strong> निरंतर <strong class="text-white">10%</strong> कमीशन</li><li>• <a href="profile.html" class="text-yellow-300 underline">मेरी प्रोफ़ाइल</a> से अपना रेफरल लिंक लें</li>',
+        conciergeSub: 'ग्लोबल वाउचर, लाइफस्टाइल ऐप्स और eSIM सहायक',
+        conciergeWelcome: 'नमस्ते! मैं <strong>AI Concierge</strong> हूँ। आप किस देश की यात्रा कर रहे हैं या किस ऐप का वाउचर चाहिए?',
+        conciergePlaceholder: 'अपना प्रश्न यहाँ लिखें...',
+        sendBtn: 'भेजें',
+        mHome: 'होम',
+        mVouchers: 'सेवाएं',
+        mEsim: 'eSIM',
+        mWallet: 'वॉलेट'
       }
     };
 
+    function renderFounderText() {
+      const d = HOME_I18N[currentLang] || HOME_I18N.th;
+      const el = document.getElementById('founderCounterText');
+      if (!el) return;
+      if (founderRemainCount === null) {
+        el.textContent = d.founderLoading;
+      } else if (founderRemainCount > 0) {
+        el.textContent = d.founderRemain(founderRemainCount);
+      } else {
+        el.textContent = d.founderFull;
+      }
+    }
+
     function setHomeLang(lang) {
+      currentLang = HOME_I18N[lang] ? lang : 'th';
       ['th', 'en', 'zh', 'ja', 'ko', 'vi', 'hi'].forEach((l) => {
         const b = document.getElementById('hlang-' + l);
         if (!b) return;
-        b.className = l === lang
+        b.className = l === currentLang
           ? 'px-2.5 py-1 rounded-lg gold-gradient text-black font-bold'
           : 'px-2.5 py-1 rounded-lg text-gray-300 hover:text-white';
       });
-      const d = HOME_I18N[lang] || HOME_I18N.th;
+
+      const d = HOME_I18N[currentLang];
+      document.getElementById('founderBadgeLabel').textContent = d.founderLabel;
+      renderFounderText();
       document.getElementById('heroTitle').innerHTML = d.heroTitle;
       document.getElementById('heroSubtitle').textContent = d.heroSubtitle;
+
+      const primaryBtn = document.getElementById('heroPrimaryBtn');
+      if (primaryBtn && primaryBtn.getAttribute('href') === 'auth.html') {
+        primaryBtn.textContent = d.primaryBtn;
+      }
+
+      document.getElementById('heroVouchersBtn').textContent = d.vouchersBtn;
+      document.getElementById('heroEsimBtn').textContent = d.esimBtn;
+
+      const walletBtn = document.getElementById('navWalletBtn');
+      if (walletBtn) walletBtn.textContent = d.walletBtn;
+
       const loginBtn = document.getElementById('navLoginBtn');
       if (loginBtn) loginBtn.textContent = d.loginBtn;
+
+      document.getElementById('secTitle').textContent = d.secTitle;
+      document.getElementById('viewAllLink').textContent = d.viewAll;
+
+      document.getElementById('catThaiTitle').textContent = d.catThai;
+      document.getElementById('catChinaTitle').textContent = d.catChina;
+      document.getElementById('catVietnamTitle').textContent = d.catVietnam;
+      document.getElementById('catJapanTitle').textContent = d.catJapan;
+      document.getElementById('catKoreaTitle').textContent = d.catKorea;
+      document.getElementById('catIndiaTitle').textContent = d.catIndia;
+      document.getElementById('catGlobalTitle').textContent = d.catGlobal;
+      document.getElementById('catEsimTitle').textContent = d.catEsim;
+      document.getElementById('catEsimDesc').textContent = d.catEsimDesc;
+
+      document.getElementById('memTitle').textContent = d.memTitle;
+      document.getElementById('memList').innerHTML = d.memList;
+      document.getElementById('affTitle').textContent = d.affTitle;
+      document.getElementById('affList').innerHTML = d.affList;
+
+      document.getElementById('conciergeSub').textContent = d.conciergeSub;
+      const welcomeEl = document.getElementById('conciergeWelcome');
+      if (welcomeEl) welcomeEl.innerHTML = d.conciergeWelcome;
+      document.getElementById('conciergeInput').placeholder = d.conciergePlaceholder;
+      document.getElementById('conciergeSendBtn').textContent = d.sendBtn;
+
+      document.getElementById('mnavHome').textContent = d.mHome;
+      document.getElementById('mnavVouchers').textContent = d.mVouchers;
+      document.getElementById('mnavEsim').textContent = d.mEsim;
+      document.getElementById('mnavWallet').textContent = d.mWallet;
     }
 
     function toggleConcierge() {
@@ -302,11 +580,8 @@
       const sb = getSupabase();
       const { count } = await sb.from('profiles').select('*', { count: 'exact', head: true });
       const used = Number(count || 0);
-      const remain = Math.max(0, 1000 - used);
-      document.getElementById('founderCounterText').textContent =
-        remain > 0
-          ? `เหลือสิทธิ์สมัครฟรีอีก ${remain.toLocaleString()} ที่นั่ง จาก 1,000 คนแรก!`
-          : 'สิทธิ์ Founder 1,000 คนแรกเต็มแล้ว (ค่าเปิดใช้งาน $5 ตลอดชีพ)';
+      founderRemainCount = Math.max(0, 1000 - used);
+      renderFounderText();
 
       const sessionData = await getCurrentUserProfile();
       if (sessionData?.user) {
