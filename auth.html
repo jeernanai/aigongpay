@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI GONG PAY | Sign In & Register</title>
+  <style>
+    :root {
+      --bg-primary: #09090b;
+      --bg-secondary: #121216;
+      --bg-card: #17171d;
+      --bg-input: #0e0e12;
+      --text-primary: #f8f7f4;
+      --text-muted: #a1a1aa;
+      --gold-main: #eab308;
+      --gold-bright: #fde047;
+      --gold-dark: #a16207;
+      --border-gold: rgba(234, 179, 8, 0.35);
+      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.6);
+      --pill-bg: rgba(234, 179, 8, 0.12);
+    }
+
+    html[data-theme="light"] {
+      --bg-primary: #faf8f3;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-input: #f5f3ee;
+      --text-primary: #18181b;
+      --text-muted: #52525b;
+      --gold-main: #ca8a04;
+      --gold-bright: #a16207;
+      --gold-dark: #854d0e;
+      --border-gold: rgba(202, 138, 4, 0.35);
+      --shadow-card: 0 12px 30px rgba(133, 77, 14, 0.08);
+      --pill-bg: rgba(202, 138, 4, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai",
+        "Noto Sans SC", "Noto Sans", sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border-gold);
+      background: var(--bg-secondary);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .lang-group, .theme-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-pill.active, .btn-pill:hover {
+      background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .navbar {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--gold-main);
+    }
+
+    .btn-back {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .btn-back:hover {
+      border-color: var(--gold-main);
+      color: var(--gold-main);
+    }
+
+    .auth-wrapper {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px 48px;
+    }
+
+    .auth-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .auth-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-main);
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .auth-header h1 {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .auth-header p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-input);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 20px;
+      gap: 4px;
+    }
+
+    .mode-tab {
+      padding: 9px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-main), var(--gold-dark));
+      color: #111111;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--gold-main);
+    }
+
+    .ref-box {
+      background: var(--pill-bg);
+      border: 1px dashed var(--gold-main);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .ref-box strong {
+      color: var(--gold-main);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-main), var(--gold-dark));
+      color: #111111;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(234, 179, 8, 0.25);
+      margin-bottom: 12px;
+    }
+
+    .btn-wallet-connect {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-main);
+      background: transparent;
+      color: var(--gold-main);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: none;
+      background: var(--pill-bg);
+      border: 1px solid var(--gold-main);
+      color: var(--text-primary);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="lang-group">
+      <span>🌐</span>
+      <button class="btn-pill active" data-lang="th" onclick="setLang('th')">ไทย</button>
+      <button class="btn-pill" data-lang="en" onclick="setLang('en')">EN</button>
+      <button class="btn-pill" data-lang="vi" onclick="setLang('vi')">Tiếng Việt</button>
+      <button class="btn-pill" data-lang="zh" onclick="setLang('zh')">中文</button>
+    </div>
+    <div class="theme-group">
+      <button class="btn-pill active" id="btn-dark" onclick="setTheme('dark')">🖤 Gold & Black</button>
+      <button class="btn-pill" id="btn-light" onclick="setTheme('light')">🤍 Gold & White</button>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <a href="index.html" class="brand">AI GONG PAY</a>
+    <a href="index.html" class="btn-back" data-i18n="back_home">← กลับหน้าหลัก</a>
+  </header>
+
+  <!-- Auth Form -->
+  <main class="auth-wrapper">
+    <div class="auth-box">
+      <div class="auth-header">
+        <span class="auth-badge">AI GONG MEMBER ACCESS</span>
+        <h1 data-i18n="auth_title">เข้าสู่ระบบ / สมัครสมาชิก</h1>
+        <p data-i18n="auth_sub">จัดการกระเป๋า USDT, Vouchers, eSIM และค่าแนะนำ 2 ชั้น</p>
+      </div>
+
+      <div class="mode-tabs">
+        <button class="mode-tab active" id="tab-login" onclick="switchMode('login')" data-i18n="tab_login">เข้าสู่ระบบ</button>
+        <button class="mode-tab" id="tab-register" onclick="switchMode('register')" data-i18n="tab_register">สมัครสมาชิก</button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleAuth(event)">
+        <div class="form-group hidden" id="group-name">
+          <label for="fullname" data-i18n="lbl_name">ชื่อที่แสดงในระบบ (Nickname / Name)</label>
+          <input type="text" id="fullname" class="form-control" placeholder="AI GONG VIP" />
+        </div>
+
+        <div class="form-group">
+          <label for="email" data-i18n="lbl_email">อีเมล (Email)</label>
+          <input type="email" id="email" class="form-control" required placeholder="member@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="password" data-i18n="lbl_pass">รหัสผ่าน (Password)</label>
+          <input type="password" id="password" class="form-control" required placeholder="••••••••" />
+        </div>
+
+        <div class="form-group hidden" id="group-ref">
+          <label for="ref-code" data-i18n="lbl_ref">รหัสผู้แนะนำ (Referral Code — ถ้ามี)</label>
+          <input type="text" id="ref-code" class="form-control" placeholder="AIGONG888" />
+        </div>
+
+        <div class="ref-box" id="ref-banner">
+          <span data-i18n="ref_info">ระบบแนะนำเพื่อน 2 ชั้น: รับส่วนแบ่ง <strong>20% (ชั้น 1)</strong> และ <strong>10% (ชั้น 2)</strong> จากกำไรสุทธิทุกคำสั่งซื้อ</span>
+        </div>
+
+        <button type="submit" class="btn-submit" id="btn-submit" data-i18n="btn_login_submit">เข้าสู่ระบบ</button>
+        <button type="button" class="btn-wallet-connect" onclick="connectWeb3Demo()" data-i18n="btn_web3">
+          เชื่อมต่อกระเป๋า Web3 (MetaMask / Trust)
+        </button>
+
+        <div class="status-msg" id="status-msg"></div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    let currentMode = "login";
+
+    const i18n = {
+      th: {
+        back_home: "← กลับหน้าหลัก",
+        auth_title: "เข้าสู่ระบบ / สมัครสมาชิก",
+        auth_sub: "จัดการกระเป๋า USDT, Vouchers, eSIM และค่าแนะนำ 2 ชั้น",
+        tab_login: "เข้าสู่ระบบ",
+        tab_register: "สมัครสมาชิก",
+        lbl_name: "ชื่อที่แสดงในระบบ (Nickname / Name)",
+        lbl_email: "อีเมล (Email)",
+        lbl_pass: "รหัสผ่าน (Password)",
+        lbl_ref: "รหัสผู้แนะนำ (Referral Code — ถ้ามี)",
+        ref_info: 'ระบบแนะนำเพื่อน 2 ชั้น: รับส่วนแบ่ง <strong>20% (ชั้น 1)</strong> และ <strong>10% (ชั้น 2)</strong> จากกำไรสุทธิทุกคำสั่งซื้อ',
+        btn_login_submit: "เข้าสู่ระบบ",
+        btn_register_submit: "สร้างบัญชีสมาชิก",
+        btn_web3: "เชื่อมต่อกระเป๋า Web3 (MetaMask / Trust)",
+        msg_success_login: "เข้าสู่ระบบเรียบร้อย! กำลังพาไปยังหน้ากระเป๋าเงิน...",
+        msg_success_reg: "สมัครสมาชิกเรียบร้อย! ผูกรหัสผู้แนะนำ: ",
+        msg_web3: "ตรวจพบเบราว์เซอร์ที่รองรับ Web3 — พร้อมเชื่อมต่อฐานข้อมูล Supabase ในขั้นถัดไป"
+      },
+      en: {
+        back_home: "← Back to Home",
+        auth_title: "Sign In / Create Account",
+        auth_sub: "Manage USDT wallet, Vouchers, eSIMs, and 2-tier partner rewards",
+        tab_login: "Sign In",
+        tab_register: "Register",
+        lbl_name: "Display Name",
+        lbl_email: "Email Address",
+        lbl_pass: "Password",
+        lbl_ref: "Referral Code (Optional)",
+        ref_info: '2-Tier Affiliate: Earn <strong>20% (Tier 1)</strong> and <strong>10% (Tier 2)</strong> from net order profits',
+        btn_login_submit: "Sign In",
+        btn_register_submit: "Create Account",
+        btn_web3: "Connect Web3 Wallet (MetaMask / Trust)",
+        msg_success_login: "Signed in successfully! Redirecting to Wallet...",
+        msg_success_reg: "Account created! Bound referral code: ",
+        msg_web3: "Web3 wallet environment ready — will link to Supabase backend in the next step."
+      },
+      vi: {
+        back_home: "← Về trang chủ",
+        auth_title: "Đăng nhập / Đăng ký",
+        auth_sub: "Quản lý ví USDT, Voucher, eSIM và hoa hồng 2 tầng",
+        tab_login: "Đăng nhập",
+        tab_register: "Đăng ký",
+        lbl_name: "Tên hiển thị",
+        lbl_email: "Địa chỉ Email",
+        lbl_pass: "Mật khẩu",
+        lbl_ref: "Mã giới thiệu (Nếu có)",
+        ref_info: 'Liên kết 2 tầng: Nhận <strong>20% (Tầng 1)</strong> và <strong>10% (Tầng 2)</strong> từ lợi nhuận ròng mỗi đơn',
+        btn_login_submit: "Đăng nhập",
+        btn_register_submit: "Tạo tài khoản",
+        btn_web3: "Kết nối ví Web3 (MetaMask / Trust)",
+        msg_success_login: "Đăng nhập thành công! Đang chuyển tới Ví...",
+        msg_success_reg: "Đăng ký thành công! Đã gắn mã giới thiệu: ",
+        msg_web3: "Môi trường ví Web3 sẵn sàng — sẽ kết nối Supabase ở bước tiếp theo."
+      },
+      zh: {
+        back_home: "← 返回首页",
+        auth_title: "登录 / 注册账户",
+        auth_sub: "管理 USDT 钱包、礼品卡、eSIM 与二级推广返佣",
+        tab_login: "登录",
+        tab_register: "注册",
+        lbl_name: "显示昵称",
+        lbl_email: "电子邮箱",
+        lbl_pass: "密码",
+        lbl_ref: "邀请码（选填）",
+        ref_info: '二级推广：每笔订单净利润自动分配 <strong>20%（一级）</strong> 与 <strong>10%（二级）</strong>',
+        btn_login_submit: "立即登录",
+        btn_register_submit: "创建账户",
+        btn_web3: "连接 Web3 钱包 (MetaMask / Trust)",
+        msg_success_login: "登录成功！正在跳转至钱包页面...",
+        msg_success_reg: "注册成功！已绑定邀请码：",
+        msg_web3: "Web3 环境已就绪 — 下一步将接入 Supabase 数据库。"
+      }
+    };
+
+    function switchMode(mode) {
+      currentMode = mode;
+      const isReg = mode === "register";
+      document.getElementById("tab-login").classList.toggle("active", !isReg);
+      document.getElementById("tab-register").classList.toggle("active", isReg);
+      document.getElementById("group-name").classList.toggle("hidden", !isReg);
+      document.getElementById("group-ref").classList.toggle("hidden", !isReg);
+      updateSubmitLabel();
+    }
+
+    function updateSubmitLabel() {
+      const lang = localStorage.getItem("aigong_lang") || "th";
+      const dict = i18n[lang] || i18n.th;
+      document.getElementById("btn-submit").textContent =
+        currentMode === "register" ? dict.btn_register_submit : dict.btn_login_submit;
+    }
+
+    function setLang(lang) {
+      localStorage.setItem("aigong_lang", lang);
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-lang]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+      const dict = i18n[lang] || i18n.th;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+      updateSubmitLabel();
+    }
+
+    function setTheme(theme) {
+      localStorage.setItem("aigong_theme", theme);
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("btn-dark").classList.toggle("active", theme === "dark");
+      document.getElementById("btn-light").classList.toggle("active", theme === "light");
+    }
+
+    function handleAuth(e) {
+      e.preventDefault();
+      const lang = localStorage.getItem("aigong_lang") || "th";
+      const dict = i18n[lang] || i18n.th;
+      const email = document.getElementById("email").value.trim();
+      const name = document.getElementById("fullname").value.trim() || email.split("@")[0];
+      const refCode = document.getElementById("ref-code").value.trim() || "DIRECT";
+
+      localStorage.setItem("aigong_user", JSON.stringify({ email, name, refCode, loggedInAt: Date.now() }));
+
+      const box = document.getElementById("status-msg");
+      box.style.display = "block";
+
+      if (currentMode === "register") {
+        box.textContent = dict.msg_success_reg + refCode;
+      } else {
+        box.textContent = dict.msg_success_login;
+        setTimeout(() => {
+          window.location.href = "wallet.html";
+        }, 900);
+      }
+    }
+
+    function connectWeb3Demo() {
+      const lang = localStorage.getItem("aigong_lang") || "th";
+      const dict = i18n[lang] || i18n.th;
+      const box = document.getElementById("status-msg");
+      box.style.display = "block";
+      box.textContent = dict.msg_web3;
+    }
+
+    // Capture ?ref= from URL if present
+    const urlParams = new URLSearchParams(window.location.search);
+    const refParam = urlParams.get("ref");
+    if (refParam) {
+      localStorage.setItem("aigong_incoming_ref", refParam);
+      document.getElementById("ref-code").value = refParam;
+      switchMode("register");
+    } else if (localStorage.getItem("aigong_incoming_ref")) {
+      document.getElementById("ref-code").value = localStorage.getItem("aigong_incoming_ref");
+    }
+
+    setTheme(localStorage.getItem("aigong_theme") || "dark");
+    setLang(localStorage.getItem("aigong_lang") || "th");
+  </script>
+</body>
+</html>
