@@ -1,433 +1,287 @@
 <!DOCTYPE html>
-<html lang="th" data-theme="dark">
+<html lang="th">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI GONG PAY | My Account & Vault</title>
+  <title>AI GONG PAY — บัญชีสมาชิก &amp; ลิงก์แนะนำเพื่อน</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
   <style>
-    :root {
-      --bg-primary: #09090b;
-      --bg-secondary: #121216;
-      --bg-card: #17171d;
-      --bg-input: #0e0e12;
-      --text-primary: #f8f7f4;
-      --text-muted: #a1a1aa;
-      --gold-main: #eab308;
-      --gold-bright: #fde047;
-      --gold-dark: #a16207;
-      --border-gold: rgba(234, 179, 8, 0.35);
-      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.55);
-      --pill-bg: rgba(234, 179, 8, 0.12);
-    }
-
-    html[data-theme="light"] {
-      --bg-primary: #faf8f3;
-      --bg-secondary: #ffffff;
-      --bg-card: #ffffff;
-      --bg-input: #f5f3ee;
-      --text-primary: #18181b;
-      --text-muted: #52525b;
-      --gold-main: #ca8a04;
-      --gold-bright: #a16207;
-      --gold-dark: #854d0e;
-      --border-gold: rgba(202, 138, 4, 0.35);
-      --shadow-card: 0 10px 28px rgba(133, 77, 14, 0.08);
-      --pill-bg: rgba(202, 138, 4, 0.1);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai",
-        "Noto Sans SC", "Noto Sans", sans-serif;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      line-height: 1.6;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+      background-color: #070709;
+      color: #F5F5F7;
     }
-
-    a {
-      color: inherit;
-      text-decoration: none;
+    .font-luxury { font-family: 'Cinzel', serif; }
+    .gold-gradient {
+      background: linear-gradient(135deg, #F6E27A 0%, #D4AF37 50%, #AA771C 100%);
     }
-
-    .topbar {
-      border-bottom: 1px solid var(--border-gold);
-      background: var(--bg-secondary);
-      padding: 10px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      font-size: 13px;
+    .gold-text {
+      background: linear-gradient(135deg, #FFF3B0 0%, #D4AF37 55%, #B8860B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-
-    .lang-group, .theme-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .btn-pill {
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border-gold);
-      background: transparent;
-      color: var(--text-primary);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-pill.active, .btn-pill:hover {
-      background: linear-gradient(135deg, var(--gold-main), var(--gold-dark));
-      color: #ffffff;
-      border-color: transparent;
-    }
-
-    .navbar {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .brand {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--gold-main);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      font-size: 14px;
-      font-weight: 500;
-    }
-
-    .nav-links a:hover, .nav-links a.active-link {
-      color: var(--gold-main);
-      font-weight: 700;
-    }
-
-    .container {
-      max-width: 1150px;
-      margin: 12px auto 56px;
-      padding: 0 20px;
-    }
-
-    .profile-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 20px;
-      padding: 24px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .meta-badges {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
-    .badge {
-      padding: 6px 12px;
-      border-radius: 10px;
-      background: var(--pill-bg);
-      border: 1px solid var(--border-gold);
-      color: var(--gold-main);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .btn-logout {
-      padding: 10px 16px;
-      border-radius: 11px;
-      border: 1px solid var(--gold-main);
-      background: transparent;
-      color: var(--gold-main);
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .vault-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border-gold);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: var(--shadow-card);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      margin-top: 12px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 12px 10px;
-      border-bottom: 1px solid var(--border-gold);
-    }
-
-    th {
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .mono-code {
-      font-family: monospace;
-      color: var(--gold-main);
-      font-weight: 700;
+    .glass-card {
+      background: rgba(18, 18, 22, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      backdrop-filter: blur(16px);
     }
   </style>
 </head>
-<body>
-  <div class="topbar">
-    <div class="lang-group">
-      <span>🌐</span>
-      <button class="btn-pill active" data-lang="th" onclick="setLang('th')">ไทย</button>
-      <button class="btn-pill" data-lang="en" onclick="setLang('en')">EN</button>
-      <button class="btn-pill" data-lang="vi" onclick="setLang('vi')">Tiếng Việt</button>
-      <button class="btn-pill" data-lang="zh" onclick="setLang('zh')">中文</button>
-    </div>
-    <div class="theme-group">
-      <button class="btn-pill active" id="btn-dark" onclick="setTheme('dark')">🖤 Gold & Black</button>
-      <button class="btn-pill" id="btn-light" onclick="setTheme('light')">🤍 Gold & White</button>
-    </div>
-  </div>
+<body class="min-h-screen flex flex-col justify-between pb-20 sm:pb-0">
 
-  <header class="navbar">
-    <a href="index.html" class="brand">AI GONG PAY</a>
-    <nav class="nav-links">
-      <a href="index.html" data-i18n="nav_home">หน้าหลัก</a>
-      <a href="wallet.html" data-i18n="nav_wallet">กระเป๋า USDT</a>
-      <a href="vouchers.html" data-i18n="nav_vouchers">Vouchers</a>
-      <a href="esim-numbers.html" data-i18n="nav_esim">eSIM & OTP</a>
-      <a href="ai-concierge.html" data-i18n="nav_ai">AI Concierge</a>
-      <a href="affiliate.html" data-i18n="nav_aff">แนะนำเพื่อน 2 ชั้น</a>
-      <a href="profile.html" class="active-link" data-i18n="nav_profile">บัญชีของฉัน</a>
-    </nav>
+  <!-- Navbar -->
+  <header class="w-full border-b border-yellow-600/20 bg-black/80 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full gold-gradient flex items-center justify-center text-black font-bold text-lg">G</div>
+        <span class="font-luxury text-lg sm:text-xl font-bold tracking-wider gold-text">AI GONG PAY</span>
+      </a>
+      <div class="flex items-center gap-3">
+        <a id="adminNavBtn" href="admin.html" class="hidden px-3 py-1.5 rounded-lg bg-red-600/20 border border-red-500/40 text-red-300 text-xs font-semibold hover:bg-red-600/30">
+          แผงแอดมิน
+        </a>
+        <button onclick="logoutUser()" class="px-3 py-1.5 rounded-lg border border-white/15 text-xs text-gray-300 hover:border-yellow-500 hover:text-yellow-400">
+          ออกจากระบบ
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main class="container">
-    <section class="profile-card">
+  <main class="max-w-4xl w-full mx-auto px-4 py-8 space-y-6">
+
+    <!-- Profile Header Card -->
+    <div class="glass-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
-        <h1 id="p-name" style="font-size:24px;">Guest Member</h1>
-        <p id="p-email" style="font-size:13px; color:var(--text-muted);">Not signed in yet • Demo session active</p>
-        <div class="meta-badges">
-          <span class="badge" id="p-bal">Balance: 0.00 USDT</span>
-          <span class="badge" id="p-credits">AI: 50 Credits</span>
-          <span class="badge" id="p-ref">Ref: DIRECT</span>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <h1 id="userName" class="text-xl sm:text-2xl font-bold text-white">กำลังโหลดข้อมูล...</h1>
+          <span id="memberBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-yellow-500/20 text-yellow-300 border border-yellow-500/40">
+            ตรวจสอบสิทธิ์...
+          </span>
+        </div>
+        <p id="userEmail" class="text-xs sm:text-sm text-gray-400 mt-1">-</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-right">
+        <div class="bg-black/60 border border-white/10 rounded-xl px-4 py-2.5">
+          <p class="text-[11px] text-gray-400">ยอดเงินในกระเป๋า</p>
+          <p id="walletBalance" class="text-lg font-bold text-yellow-400">$0.00</p>
+        </div>
+        <div class="bg-black/60 border border-white/10 rounded-xl px-4 py-2.5">
+          <p class="text-[11px] text-gray-400">ค่าคอมฯ สะสม</p>
+          <p id="commissionBalance" class="text-lg font-bold text-emerald-400">$0.00</p>
         </div>
       </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <a href="auth.html" class="btn-pill active" data-i18n="btn_auth">เข้าสู่ระบบ / สมัครสมาชิก</a>
-        <button class="btn-logout" onclick="logoutUser()" data-i18n="btn_logout">ออกจากระบบ</button>
-      </div>
-    </section>
+    </div>
 
-    <section class="vault-panel">
-      <h2 style="font-size:20px;" data-i18n="vault_title">คลังรหัส Vouchers, eSIM & เบอร์ OTP ของฉัน</h2>
-      <p style="font-size:13px; color:var(--text-muted);" data-i18n="vault_sub">
-        รหัสคูปอง eSIM และเบอร์รับ OTP ที่แลกหรือสั่งซื้อไว้ทั้งหมดจะแสดงที่นี่
-      </p>
-
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th data-i18n="th_type">ประเภท</th>
-              <th data-i18n="th_item">รายการ</th>
-              <th data-i18n="th_code">รหัส / เบอร์ / QR Data</th>
-              <th data-i18n="th_amt">ยอดชำระ</th>
-              <th data-i18n="th_act">จัดการ</th>
-            </tr>
-          </thead>
-          <tbody id="vault-body"></tbody>
-        </table>
+    <!-- Activation Box (แสดงเฉพาะสมาชิกคนที่ 1,001+ ที่ยังไม่เปิดใช้งาน) -->
+    <div id="activationBox" class="hidden glass-card rounded-2xl p-6 border-2 border-yellow-500/50 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-yellow-400 font-bold">Account Activation Required</span>
+          <h2 class="text-lg font-bold text-white mt-1">เปิดใช้งานบัญชีสมาชิกตลอดชีพ ($5.00 USDT)</h2>
+          <p class="text-xs sm:text-sm text-gray-300 mt-1">
+            สิทธิ์ Founder ฟรี 1,000 ท่านแรกเต็มแล้ว กรุณาชำระค่าเปิดใช้งานเพียง <span class="text-yellow-300 font-bold">$5 USDT ครั้งเดียวตลอดชีพ</span> เพื่อปลดล็อกบริการสั่งอาหาร เรียกรถ จ่ายเงินในจีน และรับค่าคอมมิชชัน 2 ชั้น (20% / 10%)
+          </p>
+        </div>
       </div>
-    </section>
+
+      <div class="grid sm:grid-cols-2 gap-3 text-xs">
+        <div class="bg-black/70 border border-white/10 rounded-xl p-3.5 space-y-1.5">
+          <p class="text-yellow-400 font-semibold">ช่องทางที่ 1: EVM (BEP20 / Polygon / Arbitrum / Base)</p>
+          <p class="text-gray-400">รองรับ USDT และ USDC (ค่าธรรมเนียมถูกมาก)</p>
+          <div class="flex items-center justify-between gap-2 bg-black p-2 rounded-lg border border-white/10">
+            <code id="evmAddr" class="text-[11px] text-gray-200 truncate">0x3f1bC086A70c2F652b978aa94F883580D94Bc711</code>
+            <button onclick="copyText('evmAddr')" class="px-2.5 py-1 rounded bg-yellow-500/20 text-yellow-300 font-semibold shrink-0">คัดลอก</button>
+          </div>
+        </div>
+
+        <div class="bg-black/70 border border-white/10 rounded-xl p-3.5 space-y-1.5">
+          <p class="text-emerald-400 font-semibold">ช่องทางที่ 2: TRON (TRC20)</p>
+          <p class="text-gray-400">รองรับ USDT (TRC20)</p>
+          <div class="flex items-center justify-between gap-2 bg-black p-2 rounded-lg border border-white/10">
+            <code id="tronAddr" class="text-[11px] text-gray-200 truncate">TFitpPdAK6NpCiQXheZxRAZAzyKjxnDVtz</code>
+            <button onclick="copyText('tronAddr')" class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 font-semibold shrink-0">คัดลอก</button>
+          </div>
+        </div>
+      </div>
+
+      <form id="activationForm" class="pt-2 space-y-3">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">เครือข่ายที่โอน (Network)</label>
+            <select id="actNetwork" class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white">
+              <option value="BEP20 (BNB Chain)">BEP20 (BNB Smart Chain)</option>
+              <option value="Polygon">Polygon</option>
+              <option value="Arbitrum">Arbitrum One</option>
+              <option value="Base">Base</option>
+              <option value="TRC20 (TRON)">TRC20 (TRON)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">เลขธุรกรรม (TxID / Transaction Hash)</label>
+            <input type="text" id="actTxHash" required placeholder="วางรหัส TxID หลังโอน $5 สำเร็จ"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-sm text-white" />
+          </div>
+        </div>
+        <button type="submit" id="actSubmitBtn" class="w-full py-3 rounded-xl gold-gradient text-black font-bold text-sm">
+          ส่งหลักฐานเปิดใช้งานบัญชี ($5 USDT)
+        </button>
+        <p id="actStatusMsg" class="text-xs text-center text-yellow-300 hidden"></p>
+      </form>
+    </div>
+
+    <!-- Affiliate Referral Link Card -->
+    <div class="glass-card rounded-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-white">ลิงก์แนะนำเพื่อนรับค่าคอมมิชชัน 2 ชั้น</h2>
+          <p class="text-xs text-gray-400 mt-0.5">รับ <span class="text-yellow-400 font-semibold">20%</span> จากเพื่อนชั้นที่ 1 และ <span class="text-yellow-400 font-semibold">10%</span> จากเพื่อนชั้นที่ 2 ทุกยอดใช้งานและค่าเปิดบัญชี</p>
+        </div>
+        <span id="myRefCodeBadge" class="px-3 py-1 rounded-lg bg-white/5 border border-white/15 text-xs font-mono text-yellow-300">CODE: -</span>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input type="text" id="refLinkInput" readonly value="กำลังสร้างลิงก์..."
+          class="flex-1 px-4 py-3 rounded-xl bg-black/80 border border-yellow-500/30 text-yellow-200 text-xs sm:text-sm font-mono" />
+        <button onclick="copyRefLink()" class="px-5 py-3 rounded-xl gold-gradient text-black font-bold text-xs sm:text-sm shrink-0">
+          คัดลอกลิงก์เชิญเพื่อน
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Services Shortcut (ไทย & จีน) -->
+    <div class="glass-card rounded-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base sm:text-lg font-bold text-white">บริการยอดนิยม (ไทย &amp; จีน)</h2>
+        <a href="vouchers.html" class="text-xs text-yellow-400 hover:underline">ดูบริการทั้งหมด →</a>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+        <a href="vouchers.html?cat=thai" class="p-3.5 rounded-xl bg-black/60 border border-white/10 hover:border-yellow-500/50 transition space-y-1">
+          <p class="font-bold text-emerald-400">LINE MAN / Grab / Bolt</p>
+          <p class="text-gray-400">สั่งอาหาร &amp; เรียกรถในไทย</p>
+        </a>
+        <a href="vouchers.html?cat=china" class="p-3.5 rounded-xl bg-black/60 border border-white/10 hover:border-yellow-500/50 transition space-y-1">
+          <p class="font-bold text-sky-400">Alipay / WeChat Pay</p>
+          <p class="text-gray-400">เติมเงิน &amp; สแกนจ่ายในจีน</p>
+        </a>
+        <a href="vouchers.html?cat=china" class="p-3.5 rounded-xl bg-black/60 border border-white/10 hover:border-yellow-500/50 transition space-y-1">
+          <p class="font-bold text-orange-400">Didi / Meituan / Trip</p>
+          <p class="text-gray-400">เรียกรถ สั่งอาหาร จองโรงแรมจีน</p>
+        </a>
+        <a href="wallet.html" class="p-3.5 rounded-xl bg-black/60 border border-white/10 hover:border-yellow-500/50 transition space-y-1">
+          <p class="font-bold text-yellow-400">ฝาก USDT / USDC</p>
+          <p class="text-gray-400">เติมเงินเข้ากระเป๋า AI GONG</p>
+        </a>
+      </div>
+    </div>
+
   </main>
 
+  <!-- Mobile Bottom Nav -->
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 bg-black/95 border-t border-yellow-600/25 grid grid-cols-4 py-2 text-[11px] text-center z-40">
+    <a href="index.html" class="text-gray-400">หน้าหลัก</a>
+    <a href="vouchers.html" class="text-gray-400">ไทย/จีน</a>
+    <a href="wallet.html" class="text-gray-400">กระเป๋าเงิน</a>
+    <a href="profile.html" class="text-yellow-400 font-bold">บัญชีฉัน</a>
+  </nav>
+
   <script>
-    const i18n = {
-      th: {
-        nav_home: "หน้าหลัก",
-        nav_wallet: "กระเป๋า USDT",
-        nav_vouchers: "Vouchers",
-        nav_esim: "eSIM & OTP",
-        nav_ai: "AI Concierge",
-        nav_aff: "แนะนำเพื่อน 2 ชั้น",
-        nav_profile: "บัญชีของฉัน",
-        btn_auth: "เข้าสู่ระบบ / สมัครสมาชิก",
-        btn_logout: "ออกจากระบบ",
-        vault_title: "คลังรหัส Vouchers, eSIM & เบอร์ OTP ของฉัน",
-        vault_sub: "รหัสคูปอง eSIM และเบอร์รับ OTP ที่แลกหรือสั่งซื้อไว้ทั้งหมดจะแสดงที่นี่",
-        th_type: "ประเภท",
-        th_item: "รายการ",
-        th_code: "รหัส / เบอร์ / QR Data",
-        th_amt: "ยอดชำระ",
-        th_act: "จัดการ",
-        empty_vault: "ยังไม่มีรายการที่สั่งซื้อ — ไปที่หน้า Vouchers หรือ eSIM & OTP เพื่อทดลองแลกได้เลยครับ"
-      },
-      en: {
-        nav_home: "Home",
-        nav_wallet: "USDT Wallet",
-        nav_vouchers: "Vouchers",
-        nav_esim: "eSIM & OTP",
-        nav_ai: "AI Concierge",
-        nav_aff: "2-Tier Partner",
-        nav_profile: "My Account",
-        btn_auth: "Sign In / Register",
-        btn_logout: "Sign Out",
-        vault_title: "My Vouchers, eSIM & OTP Vault",
-        vault_sub: "All redeemed codes, eSIM activation strings, and OTP numbers appear here.",
-        th_type: "Type",
-        th_item: "Item",
-        th_code: "Code / Number / QR Data",
-        th_amt: "Paid",
-        th_act: "Action",
-        empty_vault: "No orders yet — visit Vouchers or eSIM & OTP to redeem with USDT."
-      },
-      vi: {
-        nav_home: "Trang chủ",
-        nav_wallet: "Ví USDT",
-        nav_vouchers: "Voucher",
-        nav_esim: "eSIM & OTP",
-        nav_ai: "Trợ lý AI",
-        nav_aff: "Hoa hồng 2 tầng",
-        nav_profile: "Tài khoản",
-        btn_auth: "Đăng nhập / Đăng ký",
-        btn_logout: "Đăng xuất",
-        vault_title: "Kho Voucher, eSIM & Số OTP Của Tôi",
-        vault_sub: "Tất cả mã đã đổi, mã eSIM và số nhận OTP đều được lưu tại đây.",
-        th_type: "Loại",
-        th_item: "Sản phẩm",
-        th_code: "Mã / Số / Dữ liệu QR",
-        th_amt: "Thanh toán",
-        th_act: "Thao tác",
-        empty_vault: "Chưa có đơn hàng nào — hãy vào mục Voucher hoặc eSIM & OTP để trải nghiệm."
-      },
-      zh: {
-        nav_home: "首页",
-        nav_wallet: "USDT 钱包",
-        nav_vouchers: "礼品卡",
-        nav_esim: "eSIM 与 OTP",
-        nav_ai: "AI 助手",
-        nav_aff: "二级推广",
-        nav_profile: "我的账户",
-        btn_auth: "登录 / 注册",
-        btn_logout: "退出登录",
-        vault_title: "我的卡券、eSIM 与接码保险箱",
-        vault_sub: "您兑换的所有礼品卡密、eSIM 激活串与虚拟号码均会保存在此。",
-        th_type: "类型",
-        th_item: "项目",
-        th_code: "卡密 / 号码 / QR 数据",
-        th_amt: "支付金额",
-        th_act: "操作",
-        empty_vault: "暂无订单记录——可前往礼品卡或 eSIM 与 OTP 页面体验兑换。"
-      }
-    };
+    let currentUser = null;
+    let currentProfile = null;
 
-    function renderProfile() {
-      const user = JSON.parse(localStorage.getItem("aigong_user") || "null");
-      const bal = parseFloat(localStorage.getItem("aigong_usdt_balance") || "0").toFixed(2);
-      const credits = localStorage.getItem("aigong_ai_credits") || "50";
-
-      if (user) {
-        document.getElementById("p-name").textContent = user.name || "AI GONG Member";
-        document.getElementById("p-email").textContent = user.email || "";
-        document.getElementById("p-ref").textContent = `Ref: ${user.refCode || "DIRECT"}`;
-      }
-      document.getElementById("p-bal").textContent = `Balance: ${bal} USDT`;
-      document.getElementById("p-credits").textContent = `AI: ${credits} Credits`;
+    function copyText(elementId) {
+      const text = document.getElementById(elementId).textContent;
+      navigator.clipboard.writeText(text);
+      alert('คัดลอกเรียบร้อยแล้ว: ' + text);
     }
 
-    function renderVault() {
-      const lang = localStorage.getItem("aigong_lang") || "th";
-      const dict = i18n[lang] || i18n.th;
-      const orders = JSON.parse(localStorage.getItem("aigong_orders") || "[]");
-      const tbody = document.getElementById("vault-body");
+    function copyRefLink() {
+      const input = document.getElementById('refLinkInput');
+      input.select();
+      navigator.clipboard.writeText(input.value);
+      alert('คัดลอกลิงก์แนะนำเพื่อนแล้ว! ส่งให้เพื่อนสมัครเพื่อรับค่าคอมฯ 20% + 10% ได้เลย');
+    }
 
-      if (!orders.length) {
-        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--text-muted); text-align:center; padding:24px;">${dict.empty_vault}</td></tr>`;
+    async function logoutUser() {
+      const sb = getSupabase();
+      await sb.auth.signOut();
+      window.location.href = 'auth.html';
+    }
+
+    document.getElementById('activationForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const sb = getSupabase();
+      const network = document.getElementById('actNetwork').value;
+      const txHash = document.getElementById('actTxHash').value.trim();
+      const btn = document.getElementById('actSubmitBtn');
+      const statusMsg = document.getElementById('actStatusMsg');
+
+      btn.disabled = true;
+      btn.textContent = 'กำลังส่งข้อมูล...';
+
+      const { error } = await sb.from('transactions').insert({
+        user_id: currentUser.id,
+        type: 'activation',
+        amount: AIGONG_CONFIG.ACTIVATION_FEE_USDT,
+        network: network,
+        tx_hash: txHash,
+        status: 'pending',
+        note: 'ค่าเปิดบัญชีสมาชิกตลอดชีพ $5 USDT'
+      });
+
+      if (error) {
+        alert('เกิดข้อผิดพลาด: ' + error.message);
+        btn.disabled = false;
+        btn.textContent = 'ส่งหลักฐานเปิดใช้งานบัญชี ($5 USDT)';
+      } else {
+        statusMsg.textContent = 'ส่งหลักฐานสำเร็จ! แอดมินกำลังตรวจสอบและเปิดสิทธิ์ให้ภายในไม่กี่นาที';
+        statusMsg.classList.remove('hidden');
+        btn.textContent = 'รอแอดมินอนุมัติ...';
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const sessionData = await getCurrentUserProfile();
+      if (!sessionData?.user) {
+        window.location.href = 'auth.html';
         return;
       }
 
-      tbody.innerHTML = orders
-        .map(
-          (o, idx) => `
-          <tr>
-            <td><strong>${o.type}</strong></td>
-            <td>${o.title}<div style="font-size:11px; color:var(--text-muted);">${o.time}</div></td>
-            <td><span class="mono-code" id="vault-code-${idx}">${o.code}</span></td>
-            <td>$${o.amount} USDT</td>
-            <td><button class="btn-pill" onclick="copyVaultCode(${idx})">Copy</button></td>
-          </tr>
-        `
-        )
-        .join("");
-    }
+      currentUser = sessionData.user;
+      currentProfile = sessionData.profile || {};
 
-    function copyVaultCode(idx) {
-      const el = document.getElementById(`vault-code-${idx}`);
-      if (!el) return;
-      navigator.clipboard?.writeText(el.textContent);
-      alert("Copied: " + el.textContent);
-    }
+      // แสดงปุ่มแอดมินถ้าเป็นอีเมลแอดมิน
+      if (currentUser.email?.toLowerCase() === AIGONG_CONFIG.ADMIN_EMAIL.toLowerCase()) {
+        document.getElementById('adminNavBtn').classList.remove('hidden');
+      }
 
-    function logoutUser() {
-      localStorage.removeItem("aigong_user");
-      window.location.href = "auth.html";
-    }
+      document.getElementById('userName').textContent = currentProfile.full_name || currentUser.email.split('@')[0];
+      document.getElementById('userEmail').textContent = currentUser.email;
+      document.getElementById('walletBalance').textContent = '$' + Number(currentProfile.balance || 0).toFixed(2);
+      document.getElementById('commissionBalance').textContent = '$' + Number(currentProfile.commission_earned || 0).toFixed(2);
 
-    function setLang(lang) {
-      localStorage.setItem("aigong_lang", lang);
-      document.documentElement.lang = lang;
-      document.querySelectorAll("[data-lang]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
-      });
-      const dict = i18n[lang] || i18n.th;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.dataset.i18n;
-        if (dict[key] !== undefined) el.innerHTML = dict[key];
-      });
-      renderVault();
-    }
+      // สถานะสมาชิก
+      const badge = document.getElementById('memberBadge');
+      if (currentProfile.is_founder) {
+        badge.textContent = '★ FOUNDER MEMBER (ฟรีตลอดชีพ)';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold gold-gradient text-black';
+      } else if (currentProfile.is_active) {
+        badge.textContent = '✓ ACTIVE MEMBER (เปิดใช้งานแล้ว)';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+      } else {
+        badge.textContent = 'รอเปิดใช้งานบัญชี ($5)';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-red-500/20 text-red-300 border border-red-500/40';
+        document.getElementById('activationBox').classList.remove('hidden');
+      }
 
-    function setTheme(theme) {
-      localStorage.setItem("aigong_theme", theme);
-      document.documentElement.setAttribute("data-theme", theme);
-      document.getElementById("btn-dark").classList.toggle("active", theme === "dark");
-      document.getElementById("btn-light").classList.toggle("active", theme === "light");
-    }
-
-    renderProfile();
-    setTheme(localStorage.getItem("aigong_theme") || "dark");
-    setLang(localStorage.getItem("aigong_lang") || "th");
+      // สร้างลิงก์แนะนำเพื่อน
+      const refCode = currentProfile.referral_code || currentUser.id.slice(0, 8).toUpperCase();
+      document.getElementById('myRefCodeBadge').textContent = 'CODE: ' + refCode;
+      document.getElementById('refLinkInput').value = `https://aigongpay.store/auth.html?ref=${refCode}`;
+    });
   </script>
 </body>
 </html>
