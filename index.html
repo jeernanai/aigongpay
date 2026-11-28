@@ -39,12 +39,13 @@
         <span class="font-luxury text-lg sm:text-xl font-bold tracking-wider gold-text">AI GONG PAY</span>
       </a>
 
-      <div class="flex items-center gap-1 bg-white/5 border border-white/10 rounded-xl p-1 text-[11px]">
+      <div class="flex items-center gap-1 bg-white/5 border border-white/10 rounded-xl p-1 text-[11px] flex-wrap">
         <button onclick="setHomeLang('th')" id="hlang-th" class="px-2 py-1 rounded-lg gold-gradient text-black font-bold">ไทย</button>
         <button onclick="setHomeLang('en')" id="hlang-en" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">EN</button>
         <button onclick="setHomeLang('zh')" id="hlang-zh" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">中文</button>
         <button onclick="setHomeLang('ja')" id="hlang-ja" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">日本語</button>
         <button onclick="setHomeLang('ko')" id="hlang-ko" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">한국어</button>
+        <button onclick="setHomeLang('vi')" id="hlang-vi" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">VI</button>
         <button onclick="setHomeLang('hi')" id="hlang-hi" class="px-2 py-1 rounded-lg text-gray-300 hover:text-white">हिन्दी</button>
       </div>
 
@@ -110,7 +111,7 @@
 
         <a href="vouchers.html?cat=vietnam" class="glass-card rounded-2xl p-4 hover:border-red-400 transition space-y-1.5">
           <span class="text-2xl">🇻🇳</span>
-          <h3 class="font-bold text-white text-sm sm:text-base">เวียดนาม</h3>
+          <h3 class="font-bold text-white text-sm sm:text-base">เวียดนาม (Tiếng Việt)</h3>
           <p class="text-xs text-gray-400">Grab VN, Xanh SM (VinFast), Be, MoMo, ZaloPay</p>
         </a>
 
@@ -238,6 +239,11 @@
         heroSubtitle: '택시 호출, 배달 앱, 편의점, 바우처, 해외 여행용 eSIM까지 태국·중국·베트남·일본·한국·인도 완벽 지원.',
         loginBtn: '로그인 / 가입'
       },
+      vi: {
+        heroTitle: 'Chi tiêu <span class="gold-text">USDT / USDC</span><br/>cho đời sống &amp; du lịch châu Á',
+        heroSubtitle: 'Đặt xe, giao đồ ăn, cửa hàng tiện lợi, voucher giải trí và eSIM du lịch quốc tế tại Thái Lan, Trung Quốc, Việt Nam, Nhật Bản, Hàn Quốc, Ấn Độ &amp; toàn cầu.',
+        loginBtn: 'Đăng nhập / Đăng ký'
+      },
       hi: {
         heroTitle: '<span class="gold-text">USDT / USDC</span> का उपयोग करें<br/>एशिया यात्रा और रोज़मर्रा की सेवाओं में',
         heroSubtitle: 'राइड, फूड डिलीवरी, शॉपिंग वाउचर और ट्रैवल eSIM — थाईलैंड, चीन, वियतनाम, जापान, कोरिया और भारत में उपलब्ध।',
@@ -246,7 +252,7 @@
     };
 
     function setHomeLang(lang) {
-      ['th', 'en', 'zh', 'ja', 'ko', 'hi'].forEach((l) => {
+      ['th', 'en', 'zh', 'ja', 'ko', 'vi', 'hi'].forEach((l) => {
         const b = document.getElementById('hlang-' + l);
         if (!b) return;
         b.className = l === lang
